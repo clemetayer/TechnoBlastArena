@@ -30,7 +30,13 @@ func test_action_devices_created_on_init():
 			)
 			var original_events = InputMap.action_get_events(action)
 			for event in device_events:
-				assert_eq(event.device, device)
+				if (
+					device == InputEvent.DEVICE_ID_KEYBOARD
+					and action in LocalMultiplayerControllers.SPECIAL_MOUSE_ACTIONS
+				):
+					assert_eq(event.device, InputEvent.DEVICE_ID_MOUSE)
+				else:
+					assert_eq(event.device, device)
 				assert_true(has_event_in_events(event, original_events))
 
 

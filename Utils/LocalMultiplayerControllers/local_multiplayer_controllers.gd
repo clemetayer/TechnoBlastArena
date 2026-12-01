@@ -1,5 +1,5 @@
 extends Node
-# Singleton class to setup multiplayer actions for each controlers
+# Singleton class to setup multiplayer actions for each controler
 
 ##### ENUMS #####
 enum Devices {
@@ -30,6 +30,8 @@ const ACTIONS_TO_MAP := [
 	"powerup",
 ]
 
+const SPECIAL_MOUSE_ACTIONS := ["shield", "fire"]
+
 
 ##### PROCESSING #####
 # Called when the node enters the scene tree for the first time.
@@ -48,17 +50,24 @@ func to_device_action(action: String, device_id: int) -> String:
 func _create_devices_actions() -> void:
 	for device_id in Devices.values():
 		for action in ACTIONS_TO_MAP:
-			var currentAction = DEVICE_ACTION_FORMAT % [action, device_id]
-			InputMap.add_action(currentAction)
-			var actionEvents = InputMap.action_get_events(action)
-			for event in actionEvents:
-				var currentEvent = event.duplicate(true)
-				currentEvent.set_device(device_id)
+			var current_action = DEVICE_ACTION_FORMAT % [action, device_id]
+			InputMap.add_action(current_action)
+			var action_events = InputMap.action_get_events(action)
+			for event in action_events:
+				var current_event = copy_event(event, device_id, action)
 				if (
 					_are_both_non_joysticks(event.device, device_id)
 					or _are_both_joysticks(event.device, device_id)
 				):
-					InputMap.action_add_event(currentAction, currentEvent)
+					InputMap.action_add_event(current_action, current_event)
+
+
+func copy_event(event: InputEvent, device_id: int, action: String) -> InputEvent:
+	var current_event = event.duplicate(true)
+	current_event.set_device(device_id)
+	if (_are_both_non_joysticks(event.device, device_id) and action in SPECIAL_MOUSE_ACTIONS):
+		current_event.set_device(InputEvent.DEVICE_ID_MOUSE)
+	return current_event
 
 
 func _are_both_non_joysticks(device1: int, device2: int) -> bool:

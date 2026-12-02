@@ -21,8 +21,9 @@ func _process(_delta):
 
 
 ##### PUBLIC METHODS #####
-func set_action_handler(handler: StaticActionHandler.handlers) -> void:
+func set_action_handler(handler: StaticActionHandler.handlers, device_id: int = -1) -> void:
 	paths.action_handler = StaticActionHandler.get_handler(handler)
 	paths.action_handler.name = "ActionHandler"
 	paths.action_handler.set_player(paths.player_root)
+	paths.action_handler.set_device(device_id)
 	paths.player_root.add_child(paths.action_handler)

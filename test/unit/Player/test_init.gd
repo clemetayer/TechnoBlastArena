@@ -64,16 +64,22 @@ func test_initialize():
 	assert_not_null(paths.primary_weapon)
 	assert_not_null(paths.movement_bonus)
 	assert_not_null(paths.powerup_manager)
-	assert_true(player_root.abilities_toggled.is_connected(
-			paths.primary_weapon._on_player_abilities_toggled
-		))
-	assert_true(player_root.abilities_toggled.is_connected(
-			paths.movement_bonus._on_player_abilities_toggled
-		))
-	assert_true(player_root.abilities_toggled.is_connected(
-			paths.powerup_manager._on_player_abilities_toggled
-		))
-	assert_called(input_synchronizer, "set_action_handler", [config.ACTION_HANDLER])
+	assert_true(
+		player_root
+		.abilities_toggled
+		.is_connected(paths.primary_weapon._on_player_abilities_toggled)
+	)
+	assert_true(
+		player_root
+		.abilities_toggled
+		.is_connected(paths.movement_bonus._on_player_abilities_toggled)
+	)
+	assert_true(
+		player_root
+		.abilities_toggled
+		.is_connected(paths.powerup_manager._on_player_abilities_toggled)
+	)
+	assert_called(input_synchronizer, "set_action_handler", [config.ACTION_HANDLER, 1])
 	assert_eq(paths.movement_bonus.player, player_root)
 	assert_eq(paths.primary_weapon.projectile_owner, player_root)
 	assert_called(damage_label, "init_damage")
@@ -103,4 +109,5 @@ func generate_test_config() -> PlayerConfig:
 	config.POWERUP_HANDLER = StaticPowerupHandler.handlers.SPLITTER
 	config.SPRITE_CUSTOMIZATION = sprite_customization
 	config.ELIMINATION_TEXT = "haha"
+	config.DEVICE_ID = 1
 	return config

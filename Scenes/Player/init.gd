@@ -27,7 +27,7 @@ func initialize(config: PlayerConfig) -> void:
 	paths.player_root.abilities_toggled.connect(paths.movement_bonus._on_player_abilities_toggled)
 	paths.powerup_manager = StaticPowerupHandler.get_powerup_manager(POWERUP_HANDLER)
 	paths.player_root.abilities_toggled.connect(paths.powerup_manager._on_player_abilities_toggled)
-	paths.input_synchronizer.set_action_handler(ACTION_HANDLER)
+	paths.input_synchronizer.set_action_handler(ACTION_HANDLER, config.DEVICE_ID)
 	paths.movement_bonus.player = paths.player_root
 	paths.primary_weapon.projectile_owner = paths.player_root
 	paths.damage_label.init_damage()

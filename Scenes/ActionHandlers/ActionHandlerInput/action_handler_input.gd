@@ -5,9 +5,6 @@ class_name ActionHandlerInput
 
 ##### VARIABLES #####
 #---- STANDARD -----
-#==== PUBLIC ====
-var device = InputEvent.DEVICE_ID_KEYBOARD
-
 #==== PRIVATE ====
 var _input := Input
 var _enable_mouse_input := true # mostly to avoid capturing the mouse for the integration tests
@@ -31,7 +28,7 @@ func _process(_delta):
 
 ##### PROTECTED METHODS #####
 func _generic_get_action_state(input_action: String) -> states:
-	var local_action = LocalMultiplayerControllers.to_device_action(input_action, device)
+	var local_action = LocalMultiplayerControllers.to_device_action(input_action, _device)
 	if _input.is_action_just_pressed(local_action):
 		return states.JUST_ACTIVE
 	elif _input.is_action_pressed(local_action):
@@ -42,26 +39,26 @@ func _generic_get_action_state(input_action: String) -> states:
 
 
 func _debug_show_states() -> void:
-	DebugInterface.set_debug_text("jump_%d" % device, _action_states[actions.JUMP])
-	DebugInterface.set_debug_text("left_%d" % device, _action_states[actions.LEFT])
-	DebugInterface.set_debug_text("right_%d" % device, _action_states[actions.RIGHT])
-	DebugInterface.set_debug_text("up_%d" % device, _action_states[actions.UP])
-	DebugInterface.set_debug_text("down_%d" % device, _action_states[actions.DOWN])
-	DebugInterface.set_debug_text("fire_%d" % device, _action_states[actions.FIRE])
+	DebugInterface.set_debug_text("jump_%d" % _device, _action_states[actions.JUMP])
+	DebugInterface.set_debug_text("left_%d" % _device, _action_states[actions.LEFT])
+	DebugInterface.set_debug_text("right_%d" % _device, _action_states[actions.RIGHT])
+	DebugInterface.set_debug_text("up_%d" % _device, _action_states[actions.UP])
+	DebugInterface.set_debug_text("down_%d" % _device, _action_states[actions.DOWN])
+	DebugInterface.set_debug_text("fire_%d" % _device, _action_states[actions.FIRE])
 	DebugInterface.set_debug_text(
-		"movement_bonus_%d" % device,
+		"movement_bonus_%d" % _device,
 		_action_states[actions.MOVEMENT_BONUS],
 	)
-	DebugInterface.set_debug_text("shield_%d" % device, _action_states[actions.SHIELD])
-	DebugInterface.set_debug_text("powerup_%d" % device, _action_states[actions.POWERUP])
+	DebugInterface.set_debug_text("shield_%d" % _device, _action_states[actions.SHIELD])
+	DebugInterface.set_debug_text("powerup_%d" % _device, _action_states[actions.POWERUP])
 
 
 func _set_relative_aim_position() -> void:
 	if _enable_mouse_input:
-		if device == InputEvent.DEVICE_ID_KEYBOARD:
+		if _device == InputEvent.DEVICE_ID_KEYBOARD:
 			relative_aim_position = get_global_mouse_position() - global_position
 		else:
 			relative_aim_position = Vector2(
-				Input.get_joy_axis(device, JOY_AXIS_RIGHT_X),
-				Input.get_joy_axis(device, JOY_AXIS_RIGHT_Y),
+				Input.get_joy_axis(_device, JOY_AXIS_RIGHT_X),
+				Input.get_joy_axis(_device, JOY_AXIS_RIGHT_Y),
 			)

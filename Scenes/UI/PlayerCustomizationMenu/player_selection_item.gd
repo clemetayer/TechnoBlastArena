@@ -25,7 +25,9 @@ func get_config():
 
 
 func get_device_id() -> int:
-	return user_menu.player_config.DEVICE_ID
+	if user_menu.visible:
+		return user_menu.player_config.DEVICE_ID
+	return -1
 
 
 func add_user(device_id: int) -> void:

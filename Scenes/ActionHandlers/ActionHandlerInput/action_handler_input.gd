@@ -58,7 +58,29 @@ func _set_relative_aim_position() -> void:
 		if _device == InputEvent.DEVICE_ID_KEYBOARD:
 			relative_aim_position = get_global_mouse_position() - global_position
 		else:
-			relative_aim_position = Vector2(
-				Input.get_joy_axis(_device, JOY_AXIS_RIGHT_X),
-				Input.get_joy_axis(_device, JOY_AXIS_RIGHT_Y),
+			var left_joy_axes = _get_left_joy_axes()
+			var right_joy_axes = _get_right_joy_axes()
+			DebugInterface.set_debug_text("left_joy_axes_%d" % _device, left_joy_axes)
+			DebugInterface.set_debug_text("right_joy_axes_%d" % _device, right_joy_axes)
+			DebugInterface.set_debug_text(
+				"right_joy_axes_length_%d" % _device,
+				right_joy_axes.length(),
 			)
+			if right_joy_axes.length() >= 0.1:
+				relative_aim_position = right_joy_axes
+				return
+			relative_aim_position = left_joy_axes
+
+
+func _get_right_joy_axes() -> Vector2:
+	return Vector2(
+		Input.get_joy_axis(_device, JOY_AXIS_RIGHT_X),
+		Input.get_joy_axis(_device, JOY_AXIS_RIGHT_Y),
+	)
+
+
+func _get_left_joy_axes() -> Vector2:
+	return Vector2(
+		Input.get_joy_axis(_device, JOY_AXIS_LEFT_X),
+		Input.get_joy_axis(_device, JOY_AXIS_LEFT_Y),
+	)

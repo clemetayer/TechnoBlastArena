@@ -10,6 +10,7 @@ ratio = 8.0
 
 [sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_j3pel"]
 resource_name = "LowPassFilter"
+cutoff_hz = 20500.0
 
 [sub_resource type="AudioEffectHardLimiter" id="AudioEffectHardLimiter_u7qpe"]
 resource_name = "HardLimiter"

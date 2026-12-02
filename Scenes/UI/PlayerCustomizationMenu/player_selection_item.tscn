@@ -37,7 +37,7 @@ theme_override_constants/separation = 16
 
 [node name="AddUserLabel" type="Label" parent="Panel/EmptyMenu" unique_id=743515597]
 layout_mode = 2
-text = "Press A or space
+text = "Press start or space
 to add a player"
 horizontal_alignment = 1
 

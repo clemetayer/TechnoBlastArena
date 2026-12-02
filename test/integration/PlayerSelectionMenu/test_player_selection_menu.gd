@@ -38,13 +38,15 @@ func test_add_remove_players():
 	# then
 	for item in items:
 		assert_true(helper.is_empty_menu_visible(item))
+	var device_id = 0
 	for item in items:
 		# when
-		helper.add_player_on_item(item)
+		helper.add_player_on_item(item, device_id)
 		await wait_process_frames(3)
 		# then
 		assert_false(helper.is_empty_menu_visible(item))
 		assert_true(helper.is_user_menu_visible(item))
+		device_id += 1
 	assert_false(helper.is_start_button_disabled())
 	for item in items:
 		# when

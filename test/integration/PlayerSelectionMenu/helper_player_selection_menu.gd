@@ -59,8 +59,8 @@ func remove_preset_with_name(pname: String) -> void:
 	dir_access.remove(pname + StaticUtils.GODOT_RESOURCE_FILE_EXTENSION)
 
 
-func add_player_on_item(item: Node) -> void:
-	item.add_user_button.pressed.emit()
+func add_player_on_item(item: Node, device_id: int = InputEvent.DEVICE_ID_KEYBOARD) -> void:
+	item.add_user(device_id)
 
 
 func add_ai_player_on_item(item: Node) -> void:

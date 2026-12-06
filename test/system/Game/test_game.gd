@@ -52,11 +52,17 @@ func test_game():
 	# checks if can move but not use abilities
 	assert_true(scene.get_player(1)._truce_active)
 	assert_true(scene.get_player(2)._truce_active)
-	_sender.action_down("fire").hold_for(.05)
+	_sender.action_down(LocalMultiplayerControllers.to_device_action(
+		"fire",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)).hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
 	assert_eq(scene.get_projectiles_count(), 0)
-	_sender.action_down("powerup").hold_for(.05)
+	_sender.action_down(LocalMultiplayerControllers.to_device_action(
+		"powerup",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)).hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
 	assert_eq(scene.get_powerups_count(), 0)
@@ -64,7 +70,16 @@ func test_game():
 	var p1_ori_pos = scene.get_player(1).global_position
 	# checks the countdown
 	await wait_seconds(1)
-	_sender.action_down("jump").action_down("right").hold_for(.25)
+	_sender \
+			.action_down(LocalMultiplayerControllers.to_device_action(
+		"jump",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)) \
+			.action_down(LocalMultiplayerControllers.to_device_action(
+		"right",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)) \
+			.hold_for(.25)
 	await _sender.idle
 	_sender.release_all()
 	assert_gt(scene.get_player(1).global_position.x, p1_ori_pos.x)
@@ -78,25 +93,43 @@ func test_game():
 	assert_eq(scene.get_game_message(), "Shoot !")
 	await wait_seconds(1)
 	# ==== check movement and abilities ====
-	_sender.action_down("fire").hold_for(.05)
+	_sender.action_down(LocalMultiplayerControllers.to_device_action(
+		"fire",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)).hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
 	await wait_process_frames(2)
 	assert_eq(scene.get_projectiles_count(), 1)
-	_sender.action_down("powerup").hold_for(.05)
+	_sender.action_down(LocalMultiplayerControllers.to_device_action(
+		"powerup",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)).hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
 	await wait_process_frames(2)
 	assert_eq(scene.get_powerups_count(), 1)
 	p1_ori_pos = scene.get_player(1).global_position
-	_sender.action_down("left").action_down("movement_bonus").hold_for(.05)
+	_sender \
+			.action_down(LocalMultiplayerControllers.to_device_action(
+		"left",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)) \
+			.action_down(LocalMultiplayerControllers.to_device_action(
+		"movement_bonus",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)) \
+			.hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
 	await wait_seconds(0.25)
 	assert_lt(scene.get_player(1).global_position.x, p1_ori_pos.x)
 	# ==== check kill other player ====
 	for i in range(0, 8):
-		_sender.action_down("fire").hold_for(.05)
+		_sender.action_down(LocalMultiplayerControllers.to_device_action(
+			"fire",
+			LocalMultiplayerControllers.Devices.KEYBOARD,
+		)).hold_for(.05)
 		await _sender.idle
 		_sender.release_all()
 		await wait_seconds(1.5)

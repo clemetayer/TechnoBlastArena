@@ -164,7 +164,10 @@ func test_counter_movement_bonus(params = use_parameters(counter_movement_bonus_
 	assert_eq(p2_movement.tokens.get_child_count(), 3)
 	assert_eq(_count_visible_tokens(p2_movement.tokens), max_actions)
 	assert_eq(p2_movement.overflow.text, "")
-	_sender.action_down("movement_bonus").hold_for(.1)
+	_sender.action_down(LocalMultiplayerControllers.to_device_action(
+		"movement_bonus",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)).hold_for(.1)
 	await _sender.idle
 	await wait_seconds(0.5)
 	assert_eq(p1_movement.QUANTITY, max_actions - 1)
@@ -217,7 +220,10 @@ func test_powerup_counter(params = use_parameters(powerup_counter_params)):
 	assert_eq(p2_powerup.QUANTITY, max_actions)
 	assert_eq(p1_powerup.tokens.get_child_count(), 3)
 	assert_eq(_count_visible_tokens(p2_powerup.tokens), max_actions)
-	_sender.action_down("powerup").hold_for(.1)
+	_sender.action_down(LocalMultiplayerControllers.to_device_action(
+		"powerup",
+		LocalMultiplayerControllers.Devices.KEYBOARD,
+	)).hold_for(.1)
 	await _sender.idle
 	await wait_seconds(0.5)
 	assert_eq(p1_powerup.QUANTITY, max_actions - 1)

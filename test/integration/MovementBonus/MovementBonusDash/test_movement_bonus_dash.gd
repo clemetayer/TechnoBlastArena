@@ -32,24 +32,12 @@ func test_dash():
 	await wait_seconds(1.0)
 	scene.disable_truce()
 	# when / then
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"jump",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for("3f").wait("10f")
+	_sender.action_down(TestUtils.to_test_action("jump")).hold_for("3f").wait("10f")
 	await _sender.idle
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"right",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"up",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("right")) \
+			.action_down(TestUtils.to_test_action("up")) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
 			.hold_for("3f") \
 			.wait("10f")
 	await _sender.idle
@@ -58,18 +46,9 @@ func test_dash():
 	_sender.release_all()
 	await wait_seconds(0.25)
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"up",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("left")) \
+			.action_down(TestUtils.to_test_action("up")) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
 			.hold_for("3f") \
 			.wait("10f")
 	await _sender.idle
@@ -78,18 +57,9 @@ func test_dash():
 	_sender.release_all()
 	await wait_seconds(0.25)
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"right",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"down",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("right")) \
+			.action_down(TestUtils.to_test_action("down")) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
 			.hold_for("3f") \
 			.wait("10f")
 	await _sender.idle
@@ -99,14 +69,8 @@ func test_dash():
 	# this one should not trigger ( waiting for the cooldown)
 	await wait_seconds(0.1)
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"up",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
+			.action_down(TestUtils.to_test_action("up")) \
 			.hold_for("3f") \
 			.wait("10f")
 	await _sender.idle
@@ -115,14 +79,8 @@ func test_dash():
 	# after the cooldown, should activate again
 	await wait_seconds(2.0)
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"up",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
+			.action_down(TestUtils.to_test_action("up")) \
 			.hold_for("3f") \
 			.wait("10f")
 	await _sender.idle

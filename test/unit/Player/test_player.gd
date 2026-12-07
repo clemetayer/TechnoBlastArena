@@ -70,9 +70,10 @@ func test_physics_process_movement_stopped():
 
 
 var physics_process_falling_params := [
-	[Vector2.ZERO, false],
-	[Vector2.RIGHT, false],
-	[Vector2.ZERO, true],
+	[Vector2.ZERO, false, false],
+	[Vector2.RIGHT, false, false],
+	[Vector2.ZERO, true, false],
+	[Vector2.ZERO, true, true],
 ]
 
 
@@ -95,6 +96,7 @@ func test_physics_process_falling(params = use_parameters(physics_process_fallin
 	mock_player._movement_stopped = false
 	mock_player.direction = params[0]
 	mock_player.jump_triggered = params[1]
+	mock_player.can_double_jump = params[2]
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = false
@@ -112,6 +114,8 @@ func test_physics_process_falling(params = use_parameters(physics_process_fallin
 			params[0].x * mock_player.TARGET_SPEED,
 			mock_player.AIR_ACCELERATION * 1.0 / 60.0,
 		)
+	if params[2]:
+		expected_velocity.y = mock_player.JUMP_VELOCITY
 	# when
 	mock_player._physics_process(1.0 / 60.0)
 	# then
@@ -148,6 +152,7 @@ func test_physics_process_on_floor(params = use_parameters(physics_process_on_fl
 	mock_player._movement_stopped = false
 	mock_player.direction = params[0]
 	mock_player.velocity = params[1]
+	mock_player.can_double_jump = false
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = false
@@ -168,6 +173,7 @@ func test_physics_process_on_floor(params = use_parameters(physics_process_on_fl
 	assert_eq(mock_player.velocity, expected_velocity)
 	assert_not_called(mock_player, "_predict_bounces")
 	assert_called(mock_player, "_buffer_velocity", [expected_velocity])
+	assert_true(mock_player.can_double_jump)
 	# cleanup
 	hitstun_manager.free()
 	paths_node.free()

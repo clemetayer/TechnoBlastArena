@@ -89,10 +89,7 @@ func test_handle_aim():
 	paths.free()
 
 
-var handle_jump_params := [
-	[true],
-	[false],
-]
+var handle_jump_params := [[true], [false]]
 
 
 func test_handle_jump(params = use_parameters(handle_jump_params)):
@@ -101,7 +98,7 @@ func test_handle_jump(params = use_parameters(handle_jump_params)):
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	paths.player_root = player_root
 	action_manager.paths = paths
-	stub(action_manager, "_is_action_active").to_return(params[0])
+	stub(action_manager, "_is_action_just_active").to_return(params[0])
 	# when
 	action_manager._handle_jump()
 	# then
@@ -111,10 +108,7 @@ func test_handle_jump(params = use_parameters(handle_jump_params)):
 	paths.free()
 
 
-var handle_fire_params := [
-	[true],
-	[false],
-]
+var handle_fire_params := [[true], [false]]
 
 
 func test_handle_fire(params = use_parameters(handle_fire_params)):
@@ -140,16 +134,15 @@ func test_handle_fire(params = use_parameters(handle_fire_params)):
 	paths.free()
 
 
-var handle_movement_params := [
-	[true],
-	[false],
-]
+var handle_movement_params := [[true], [false]]
 
 
 func test_handle_movement_bonus(params = use_parameters(handle_movement_params)):
 	# given
 	stub(action_manager, "_is_action_just_active").to_return(params[0])
-	var movement_bonus = double(load("res://Scenes/Movement/MovementBonusDash/movement_bonus_dash.gd")).new()
+	var movement_bonus = double(
+		load("res://Scenes/Movement/MovementBonusDash/movement_bonus_dash.gd")
+	).new()
 	stub(movement_bonus, "activate").to_do_nothing()
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	paths.movement_bonus = movement_bonus
@@ -165,10 +158,7 @@ func test_handle_movement_bonus(params = use_parameters(handle_movement_params))
 	paths.free()
 
 
-var handle_shield_params := [
-	[true],
-	[false],
-]
+var handle_shield_params := [[true], [false]]
 
 
 func test_handle_shield(params = use_parameters(handle_shield_params)):
@@ -205,10 +195,7 @@ func test_handle_parry():
 	assert_called(shield, "activate_parry")
 
 
-var handle_powerup_params := [
-	[true],
-	[false],
-]
+var handle_powerup_params := [[true], [false]]
 
 
 func test_handle_powerup(params = use_parameters(handle_powerup_params)):
@@ -230,10 +217,7 @@ func test_handle_powerup(params = use_parameters(handle_powerup_params)):
 	paths.free()
 
 
-var is_action_active_params = [
-	[true],
-	[false],
-]
+var is_action_active_params = [[true], [false]]
 
 
 func test_is_action_active(params = use_parameters(is_action_active_params)):
@@ -241,7 +225,9 @@ func test_is_action_active(params = use_parameters(is_action_active_params)):
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	var input_synchronizer = load("res://Scenes/Player/input_synchronizer.gd").new()
 	var action_states = {
-		ActionHandlerBase.actions.JUMP: ActionHandlerBase.states.ACTIVE if params[0] else ActionHandlerBase.states.INACTIVE,
+		ActionHandlerBase.actions.JUMP: ActionHandlerBase.states.ACTIVE if params[0] else ActionHandlerBase
+		.states
+		.INACTIVE,
 	}
 	input_synchronizer.action_states = action_states
 	paths.input_synchronizer = input_synchronizer
@@ -255,10 +241,7 @@ func test_is_action_active(params = use_parameters(is_action_active_params)):
 	paths.free()
 
 
-var is_action_just_active_params = [
-	[true],
-	[false],
-]
+var is_action_just_active_params = [[true], [false]]
 
 
 func test_is_action_just_active(params = use_parameters(is_action_just_active_params)):
@@ -266,7 +249,9 @@ func test_is_action_just_active(params = use_parameters(is_action_just_active_pa
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	var input_synchronizer = load("res://Scenes/Player/input_synchronizer.gd").new()
 	var action_states = {
-		ActionHandlerBase.actions.JUMP: ActionHandlerBase.states.JUST_ACTIVE if params[0] else ActionHandlerBase.states.INACTIVE,
+		ActionHandlerBase.actions.JUMP: ActionHandlerBase.states.JUST_ACTIVE if params[0] else ActionHandlerBase
+		.states
+		.INACTIVE,
 	}
 	input_synchronizer.action_states = action_states
 	paths.input_synchronizer = input_synchronizer

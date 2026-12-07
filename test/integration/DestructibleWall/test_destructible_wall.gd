@@ -44,21 +44,12 @@ func test_hit_wall_not_destroyed(params = use_parameters(hit_wall_not_destroyed_
 	assert_false(scene.is_spawn_animation_playing(scene.DIRECTION.RIGHT))
 	if jump:
 		_sender \
-				.action_down(LocalMultiplayerControllers.to_device_action(
-			action,
-			LocalMultiplayerControllers.Devices.KEYBOARD,
-		)) \
-				.action_down(LocalMultiplayerControllers.to_device_action(
-			"jump",
-			LocalMultiplayerControllers.Devices.KEYBOARD,
-		)) \
+				.action_down(TestUtils.to_test_action(action)) \
+				.action_down(TestUtils.to_test_action("jump")) \
 				.hold_for(1.5)
 		await (_sender.idle)
 	else:
-		_sender.action_down(LocalMultiplayerControllers.to_device_action(
-			action,
-			LocalMultiplayerControllers.Devices.KEYBOARD,
-		)).hold_for(1.5)
+		_sender.action_down(TestUtils.to_test_action(action)).hold_for(1.5)
 		await (_sender.idle)
 	var wall = scene.get_wall(wall_direction)
 	assert_lt(wall.onready_paths.health_manager.HEALTH, wall.BASE_HEALTH)
@@ -80,14 +71,8 @@ func test_hit_wall_destroyed(): # with wall respawn
 	scene.set_wall_life(wall_direction, 1)
 	# when / then
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"jump",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("left")) \
+			.action_down(TestUtils.to_test_action("jump")) \
 			.hold_for(1.5)
 	await (_sender.idle)
 	var wall = scene.get_wall(wall_direction)

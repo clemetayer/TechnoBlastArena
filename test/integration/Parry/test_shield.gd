@@ -28,7 +28,7 @@ func test_shield_bullet():
 	bullet.init_position = scene.get_fire_position()
 	bullet.init_rotation = 0.0
 	# when
-	_sender.action_down("shield").hold_for(2.0)
+	_sender.action_down(TestUtils.to_test_action("shield")).hold_for(2.0)
 	await wait_seconds(0.5)
 	scene.fire_projectile(bullet)
 	await (_sender.idle)
@@ -54,7 +54,7 @@ func test_break_shield():
 	bullet.init_position = scene.get_fire_position()
 	bullet.init_rotation = 0.0
 	# when
-	_sender.action_down("shield").hold_for(2.0)
+	_sender.action_down(TestUtils.to_test_action("shield")).hold_for(2.0)
 	await wait_seconds(0.5)
 	scene.fire_projectile(bullet)
 	await (_sender.idle)
@@ -76,7 +76,7 @@ func test_shield_broken_hit():
 	bullet.init_position = scene.get_fire_position()
 	bullet.init_rotation = 0.0
 	# when
-	_sender.action_down("shield").hold_for(2.0)
+	_sender.action_down(TestUtils.to_test_action("shield")).hold_for(2.0)
 	await wait_seconds(0.5)
 	scene.fire_projectile(bullet)
 	await (_sender.idle)
@@ -98,7 +98,7 @@ func test_parry_bullet():
 	scene.fire_projectile(bullet)
 	# when
 	await wait_seconds(0.08)
-	_sender.action_down("shield").hold_for(.1)
+	_sender.action_down(TestUtils.to_test_action("shield")).hold_for(.1)
 	await (_sender.idle)
 	await wait_seconds(0.25)
 	# then

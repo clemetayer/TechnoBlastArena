@@ -42,10 +42,7 @@ func test_death_message():
 	scene.toggle_truce(false)
 	assert_eq(scene.get_game_message(), "Ready ?")
 	await wait_seconds(5)
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"fire",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for(.1)
+	_sender.action_down(TestUtils.to_test_action("fire")).hold_for(.1)
 	await _sender.idle
 	await wait_seconds(0.5)
 	scene.get_player(2).kill()

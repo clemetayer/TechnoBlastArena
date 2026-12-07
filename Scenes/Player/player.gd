@@ -36,6 +36,7 @@ const WEIGHT := 2.5 # multiplier for the gravity
 #==== PUBLIC ====
 var direction := Vector2.ZERO
 var jump_triggered := false
+var can_double_jump := true
 var can_hit_destructible_wall := true # disables or enables collisions with the destructible wall, usefull for some movement bonus
 
 #==== PRIVATE ====
@@ -69,8 +70,14 @@ func _physics_process(delta: float) -> void:
 			velocity = _velocity_override
 			_velocity_override = Vector2.ZERO
 
+		if _is_on_floor():
+			can_double_jump = true
+
 		if jump_triggered and _is_on_floor():
 			velocity.y = JUMP_VELOCITY
+		elif jump_triggered and can_double_jump:
+			velocity.y = JUMP_VELOCITY
+			can_double_jump = false
 
 		velocity += _additional_vector
 		_additional_vector = Vector2.ZERO

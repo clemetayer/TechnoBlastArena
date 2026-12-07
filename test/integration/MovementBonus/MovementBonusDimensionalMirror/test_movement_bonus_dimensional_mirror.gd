@@ -31,10 +31,7 @@ func test_activate_on_floor():
 	scene.disable_truce()
 	var base_position = player.global_position
 	# when
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for("10f")
+	_sender.action_down(TestUtils.to_test_action("movement_bonus")).hold_for("10f")
 	await wait_seconds(0.25)
 	# then
 	assert_lt(player.global_position.y, base_position.y)
@@ -54,25 +51,13 @@ func test_activate_on_wall():
 	var base_position = player.global_position
 	# when
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"jump",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("jump")) \
+			.action_down(TestUtils.to_test_action("left")) \
 			.hold_for("10f")
 	await _sender.idle
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("left")) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
 			.hold_for("10f")
 	await wait_seconds(0.25)
 	# then
@@ -93,25 +78,13 @@ func test_activate_on_destructible_wall():
 	var base_position = player.global_position
 	# when
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"jump",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("jump")) \
+			.action_down(TestUtils.to_test_action("left")) \
 			.hold_for("10f")
 	await _sender.idle
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("left")) \
+			.action_down(TestUtils.to_test_action("movement_bonus")) \
 			.hold_for("10f")
 	await wait_seconds(0.25)
 	# then
@@ -131,10 +104,7 @@ func test_activate_floor_no_ceiling():
 	scene.disable_truce()
 	var base_position = player.global_position
 	# when
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for("10f")
+	_sender.action_down(TestUtils.to_test_action("movement_bonus")).hold_for("10f")
 	await wait_seconds(0.25)
 	# then
 	assert_eq(player.global_position, base_position)
@@ -153,15 +123,9 @@ func test_activate_no_collision():
 	scene.disable_truce()
 	var base_position = player.global_position
 	# when
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"jump",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for("3f")
+	_sender.action_down(TestUtils.to_test_action("jump")).hold_for("3f")
 	await _sender.idle
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"movement_bonus",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for("10f")
+	_sender.action_down(TestUtils.to_test_action("movement_bonus")).hold_for("10f")
 	await wait_seconds(2.0)
 	# then
 	assert_almost_eq(player.global_position.y, base_position.y, 0.1)

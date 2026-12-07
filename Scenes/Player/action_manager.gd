@@ -49,7 +49,7 @@ func _handle_aim() -> void:
 
 
 func _handle_jump() -> void:
-	paths.player_root.jump_triggered = _is_action_active(_action_handler_base.actions.JUMP)
+	paths.player_root.jump_triggered = _is_action_just_active(_action_handler_base.actions.JUMP)
 
 
 func _handle_fire() -> void:
@@ -85,7 +85,9 @@ func _is_action_active(action: ActionHandlerBase.actions) -> bool:
 # mostly to improve readability
 func _is_action_just_active(action: ActionHandlerBase.actions) -> bool:
 	if paths.input_synchronizer.action_states.has(action):
-		return _action_handler_base.is_just_active(paths.input_synchronizer.action_states.get(action))
+		return _action_handler_base.is_just_active(
+			paths.input_synchronizer.action_states.get(action)
+		)
 	return false
 
 

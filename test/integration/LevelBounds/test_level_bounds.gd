@@ -25,14 +25,8 @@ func test_out_of_bounds():
 	# given
 	# when/then
 	_sender \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"left",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
-			.action_down(LocalMultiplayerControllers.to_device_action(
-		"jump",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)) \
+			.action_down(TestUtils.to_test_action("left")) \
+			.action_down(TestUtils.to_test_action("jump")) \
 			.hold_for(1.5)
 	await _sender.idle
 	assert_false(scene.get_player().paths.sprites.visible) # queue_free does not work well with GUT, so we check other things.

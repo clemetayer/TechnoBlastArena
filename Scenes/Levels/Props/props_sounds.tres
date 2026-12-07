@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://b7g6fneplnc32"]
+
+[ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_jfwmr"]
+[ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="2_eqxqu"]
+[ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_k1rg7"]
+[ext_resource type="AudioStream" uid="uid://c7itd4vsj02ag" path="res://Scenes/Levels/Props/Bumper/bumper.ogg" id="2_klc2b"]
+
+[sub_resource type="Resource" id="Resource_klc2b"]
+script = ExtResource("2_eqxqu")
+stationary = true
+playback_bus = "Effects"
+min_pitch = 0.7999999999999999
+
+[sub_resource type="Resource" id="Resource_rcjmy"]
+script = ExtResource("1_jfwmr")
+audio_streams = Array[AudioStream]([ExtResource("2_klc2b")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "bumper"
+playback_settings = SubResource("Resource_klc2b")
+
+[resource]
+script = ExtResource("2_k1rg7")
+entries = Array[ExtResource("1_jfwmr")]([SubResource("Resource_rcjmy")])
+metadata/_custom_type_script = "uid://cims8oultqjyt"

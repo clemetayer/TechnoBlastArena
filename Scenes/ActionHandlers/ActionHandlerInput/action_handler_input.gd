@@ -8,6 +8,8 @@ class_name ActionHandlerInput
 #==== PRIVATE ====
 var _input := Input
 var _enable_mouse_input := true # mostly to avoid capturing the mouse for the integration tests
+var _player: Node2D
+var _autoaim_enabled := true
 
 
 ##### PROCESSING #####
@@ -22,8 +24,17 @@ func _process(_delta):
 	_action_states[actions.MOVEMENT_BONUS] = _generic_get_action_state("movement_bonus")
 	_action_states[actions.SHIELD] = _generic_get_action_state("shield")
 	_action_states[actions.POWERUP] = _generic_get_action_state("powerup")
+	if Input.is_action_just_pressed(
+		LocalMultiplayerControllers.to_device_action("toggle_autoaim", _device)
+	):
+		_autoaim_enabled = !_autoaim_enabled
 	_set_relative_aim_position()
 	_debug_show_states()
+
+
+##### PUBLIC METHODS #####
+func set_player(player: Node2D) -> void:
+	_player = player
 
 
 ##### PROTECTED METHODS #####
@@ -54,22 +65,27 @@ func _debug_show_states() -> void:
 
 
 func _set_relative_aim_position() -> void:
-	if _enable_mouse_input:
-		if _device == InputEvent.DEVICE_ID_KEYBOARD:
-			relative_aim_position = get_global_mouse_position() - global_position
-		else:
-			var left_joy_axes = _get_left_joy_axes()
-			var right_joy_axes = _get_right_joy_axes()
-			DebugInterface.set_debug_text("left_joy_axes_%d" % _device, left_joy_axes)
-			DebugInterface.set_debug_text("right_joy_axes_%d" % _device, right_joy_axes)
-			DebugInterface.set_debug_text(
-				"right_joy_axes_length_%d" % _device,
-				right_joy_axes.length(),
-			)
-			if right_joy_axes.length() >= 0.1:
-				relative_aim_position = right_joy_axes
+	if not _enable_mouse_input:
+		return
+	if _autoaim_enabled:
+		var players = get_tree().get_nodes_in_group(GroupUtils.PLAYER_GROUP_NAME)
+		for player in players:
+			if player != _player:
+				relative_aim_position = player.get_global_position() - global_position
 				return
-			relative_aim_position = left_joy_axes
+
+	if _device == InputEvent.DEVICE_ID_KEYBOARD:
+		relative_aim_position = get_global_mouse_position() - global_position
+	else:
+		var left_joy_axes = _get_left_joy_axes()
+		var right_joy_axes = _get_right_joy_axes()
+		DebugInterface.set_debug_text("left_joy_axes_%d" % _device, left_joy_axes)
+		DebugInterface.set_debug_text("right_joy_axes_%d" % _device, right_joy_axes)
+		DebugInterface.set_debug_text("right_joy_axes_length_%d" % _device, right_joy_axes.length())
+		if right_joy_axes.length() >= 0.1:
+			relative_aim_position = right_joy_axes
+			return
+		relative_aim_position = left_joy_axes
 
 
 func _get_right_joy_axes() -> Vector2:

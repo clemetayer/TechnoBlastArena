@@ -28,6 +28,7 @@ const ACTIONS_TO_MAP := [
 	"movement_bonus",
 	"shield",
 	"powerup",
+	"toggle_autoaim",
 ]
 
 const SPECIAL_MOUSE_ACTIONS := ["shield", "fire"]

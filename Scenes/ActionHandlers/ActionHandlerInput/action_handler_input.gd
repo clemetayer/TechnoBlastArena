@@ -21,7 +21,6 @@ func _process(_delta):
 	_action_states[actions.FIRE] = _generic_get_action_state("fire")
 	_action_states[actions.MOVEMENT_BONUS] = _generic_get_action_state("movement_bonus")
 	_action_states[actions.SHIELD] = _generic_get_action_state("shield")
-	_action_states[actions.POWERUP] = _generic_get_action_state("powerup")
 	_set_relative_aim_position()
 	_debug_show_states()
 
@@ -50,7 +49,6 @@ func _debug_show_states() -> void:
 		_action_states[actions.MOVEMENT_BONUS],
 	)
 	DebugInterface.set_debug_text("shield_%d" % _device, _action_states[actions.SHIELD])
-	DebugInterface.set_debug_text("powerup_%d" % _device, _action_states[actions.POWERUP])
 
 
 func _set_relative_aim_position() -> void:

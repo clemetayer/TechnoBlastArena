@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="3_ai2cv"]
 [ext_resource type="Texture2D" uid="uid://1jtgnfgq03qx" path="res://Scenes/UI/PlayerCustomizationMenu/close.svg" id="4_4utso"]
 [ext_resource type="Texture2D" uid="uid://5q8q7xma7uqd" path="res://Misc/Inkscape/dash.svg" id="4_38f18"]
-[ext_resource type="Texture2D" uid="uid://cvnhgdu8kddk7" path="res://Scenes/Weapons/Powerups/Splitter/splitter.png" id="5_4utso"]
 
 [node name="AIVisualisation" type="MarginContainer" unique_id=1976591982]
 anchors_preset = 15
@@ -57,14 +56,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("4_38f18")
-expand_mode = 3
-stretch_mode = 5
-
-[node name="Powerup" type="TextureRect" parent="HBoxContainer/Weapons/MarginContainer/HBoxContainer" unique_id=821545668]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = ExtResource("5_4utso")
 expand_mode = 3
 stretch_mode = 5
 

@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="1_x86rv"]
 [ext_resource type="PackedScene" uid="uid://cahnfa2crcpxt" path="res://Scenes/UI/PlayerCustomizationMenu/PresetsMenu/ai_level.tscn" id="2_105tn"]
 [ext_resource type="Texture2D" uid="uid://5q8q7xma7uqd" path="res://Misc/Inkscape/dash.svg" id="2_gxwv7"]
-[ext_resource type="Texture2D" uid="uid://cvnhgdu8kddk7" path="res://Scenes/Weapons/Powerups/Splitter/splitter.png" id="3_fct7l"]
 [ext_resource type="PackedScene" uid="uid://bppk2gscfhj62" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerSprite/player_sprite.tscn" id="6_fct7l"]
 [ext_resource type="Texture2D" uid="uid://mv2emnccs1pa" path="res://Scenes/UI/PlayerCustomizationMenu/trash.svg" id="7_105tn"]
 
@@ -59,13 +58,6 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("2_gxwv7")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Powerup" type="TextureRect" parent="Button/VBoxContainer/Elements" unique_id=1441964174]
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("3_fct7l")
 expand_mode = 1
 stretch_mode = 5
 

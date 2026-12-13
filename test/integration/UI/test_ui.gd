@@ -60,24 +60,16 @@ func test_init_two_players():
 	var p2_movement_icon_path = StaticMovementBonusHandler.get_icon_path(
 		player_2_config.MOVEMENT_BONUS_HANDLER
 	)
-	var p1_powerup_icon_path = StaticPowerupHandler.get_icon_path(player_1_config.POWERUP_HANDLER)
-	var p2_powerup_icon_path = StaticPowerupHandler.get_icon_path(player_2_config.POWERUP_HANDLER)
 	var p1_movement = ui._players[1]._movement_ui
-	var p1_powerup = ui._players[1]._powerup_ui
 	var p1_lives = ui._players[1]._lives_ui
 	var p2_movement = ui._players[2]._movement_ui
-	var p2_powerup = ui._players[2]._powerup_ui
 	var p2_lives = ui._players[2]._lives_ui
 	assert_not_null(p1_movement)
 	assert_eq(p1_movement.DATA_ICON, p1_movement_icon_path)
-	assert_not_null(p1_powerup)
-	assert_eq(p1_powerup.DATA_ICON, p1_powerup_icon_path)
 	assert_not_null(p1_lives)
 	assert_eq(p1_lives.LIVES, 3)
 	assert_not_null(p2_movement)
 	assert_eq(p2_movement.DATA_ICON, p2_movement_icon_path)
-	assert_not_null(p2_powerup)
-	assert_eq(p2_powerup.DATA_ICON, p2_powerup_icon_path)
 	assert_not_null(p2_lives)
 	assert_eq(p2_lives.LIVES, 3)
 
@@ -176,60 +168,6 @@ func test_counter_movement_bonus(params = use_parameters(counter_movement_bonus_
 	assert_eq(p2_movement.QUANTITY, max_actions)
 	assert_eq(_count_visible_tokens(p2_movement.tokens), max_actions)
 	assert_eq(p2_movement.overflow.text, "")
-
-
-var powerup_counter_params := [
-	[StaticPowerupHandler.handlers.SPLITTER, 3],
-	[StaticPowerupHandler.handlers.CHAIN, 3],
-]
-
-
-func test_powerup_counter(params = use_parameters(powerup_counter_params)):
-	# given
-	var handler = params[0]
-	var max_actions = params[1]
-	var default_level = load(DEFAULT_LEVEL_CONFIG_PATH)
-	var player_1_config = load(PLAYER_1_DEFAULT_CONFIG_PATH)
-	var player_2_config = load(PLAYER_2_DEFAULT_CONFIG_PATH)
-	player_1_config.POWERUP_HANDLER = handler
-	player_2_config.POWERUP_HANDLER = handler
-	scene.set_level_data(default_level)
-	scene.set_player_data(1, player_1_config)
-	scene.set_player_data(2, player_2_config)
-	scene.init_players_data()
-	scene.init_level_data()
-	scene.add_game_elements()
-	scene.init_game_elements()
-	await wait_seconds(3)
-	scene.toggle_truce(false)
-	# when / then
-	var ui = scene.get_ui()
-	await wait_process_frames(1)
-	var p1_powerup_icon_path = StaticPowerupHandler.get_icon_path(player_1_config.POWERUP_HANDLER)
-	var p2_powerup_icon_path = StaticPowerupHandler.get_icon_path(player_2_config.POWERUP_HANDLER)
-	var p1_powerup = ui._players[1]._powerup_ui
-	var p2_powerup = ui._players[2]._powerup_ui
-	ui.update_powerup(1, max_actions)
-	ui.update_powerup(2, max_actions)
-	await wait_process_frames(1)
-	assert_eq(p1_powerup.DATA_ICON, p1_powerup_icon_path)
-	assert_eq(p2_powerup.DATA_ICON, p2_powerup_icon_path)
-	assert_eq(p1_powerup.QUANTITY, max_actions)
-	assert_eq(p1_powerup.tokens.get_child_count(), 3)
-	assert_eq(_count_visible_tokens(p1_powerup.tokens), max_actions)
-	assert_eq(p2_powerup.QUANTITY, max_actions)
-	assert_eq(p1_powerup.tokens.get_child_count(), 3)
-	assert_eq(_count_visible_tokens(p2_powerup.tokens), max_actions)
-	_sender.action_down(LocalMultiplayerControllers.to_device_action(
-		"powerup",
-		LocalMultiplayerControllers.Devices.KEYBOARD,
-	)).hold_for(.1)
-	await _sender.idle
-	await wait_seconds(0.5)
-	assert_eq(p1_powerup.QUANTITY, max_actions - 1)
-	assert_eq(_count_visible_tokens(p1_powerup.tokens), max_actions - 1)
-	assert_eq(p2_powerup.QUANTITY, max_actions)
-	assert_eq(_count_visible_tokens(p2_powerup.tokens), max_actions)
 
 
 ##### UTILS #####

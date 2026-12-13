@@ -9,7 +9,6 @@ extends Node
 @export var ACTION_HANDLER: StaticActionHandler.handlers
 @export var PRIMARY_WEAPON: StaticPrimaryWeaponHandler.handlers
 @export var MOVEMENT_BONUS_HANDLER: StaticMovementBonusHandler.handlers
-@export var POWERUP_HANDLER: StaticPowerupHandler.handlers
 
 
 ##### PUBLIC METHODS #####
@@ -19,13 +18,11 @@ func initialize(config: PlayerConfig) -> void:
 	ACTION_HANDLER = config.ACTION_HANDLER
 	PRIMARY_WEAPON = config.PRIMARY_WEAPON
 	MOVEMENT_BONUS_HANDLER = config.MOVEMENT_BONUS_HANDLER
-	POWERUP_HANDLER = config.POWERUP_HANDLER
 	paths.crosshair.set_color(RuntimeUtils.PLAYER_INDICATOR_COLORS[paths.player_root.PLAYER_ID])
 	paths.primary_weapon = StaticPrimaryWeaponHandler.get_weapon(PRIMARY_WEAPON)
 	paths.player_root.abilities_toggled.connect(paths.primary_weapon._on_player_abilities_toggled)
 	paths.movement_bonus = StaticMovementBonusHandler.get_handler(MOVEMENT_BONUS_HANDLER)
 	paths.player_root.abilities_toggled.connect(paths.movement_bonus._on_player_abilities_toggled)
-	paths.powerup_manager = StaticPowerupHandler.get_powerup_manager(POWERUP_HANDLER)
 	paths.player_root.abilities_toggled.connect(paths.powerup_manager._on_player_abilities_toggled)
 	paths.input_synchronizer.set_action_handler(ACTION_HANDLER, config.DEVICE_ID)
 	paths.movement_bonus.player = paths.player_root

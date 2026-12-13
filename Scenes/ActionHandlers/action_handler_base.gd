@@ -20,7 +20,6 @@ enum actions {
 	FIRE,
 	MOVEMENT_BONUS,
 	SHIELD,
-	POWERUP,
 }
 
 ##### VARIABLES #####
@@ -39,7 +38,6 @@ var _action_states := {
 	actions.FIRE: states.INACTIVE,
 	actions.MOVEMENT_BONUS: states.INACTIVE,
 	actions.SHIELD: states.INACTIVE,
-	actions.POWERUP: states.INACTIVE,
 }
 
 

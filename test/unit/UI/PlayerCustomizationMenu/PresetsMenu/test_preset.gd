@@ -23,7 +23,6 @@ func test_set_preset():
 	config.PLAYER_NAME = "name"
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
 	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
-	config.POWERUP_HANDLER = StaticPowerupHandler.handlers.SPLITTER
 	config.SPRITE_CUSTOMIZATION = SpriteCustomizationResource.new() # when
 	config.DESCRIPTION = "description of the preset"
 	preset.set_preset("test", config)
@@ -105,6 +104,5 @@ func _create_default_config() -> PlayerConfig:
 	config.PLAYER_NAME = "name"
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
 	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
-	config.POWERUP_HANDLER = StaticPowerupHandler.handlers.SPLITTER
 	config.SPRITE_CUSTOMIZATION = SpriteCustomizationResource.new() # when
 	return config

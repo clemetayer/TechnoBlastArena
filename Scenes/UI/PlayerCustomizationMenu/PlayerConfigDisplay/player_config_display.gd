@@ -34,23 +34,25 @@ const NAME_FONT_SIZE_BIG := 32
 func update_player(player_config: PlayerConfig) -> void:
 	name_edit.text = player_config.PLAYER_NAME
 	player_sprite_config.update_config(player_config.SPRITE_CUSTOMIZATION)
-	primary_weapon.icon = load(StaticPrimaryWeaponHandler.get_icon_path(player_config.PRIMARY_WEAPON))
-	powerup.icon = load(StaticPowerupHandler.get_icon_path(player_config.POWERUP_HANDLER))
-	movement_bonus.icon = load(StaticMovementBonusHandler.get_icon_path(player_config.MOVEMENT_BONUS_HANDLER))
+	primary_weapon.icon = load(
+		StaticPrimaryWeaponHandler.get_icon_path(player_config.PRIMARY_WEAPON)
+	)
+	movement_bonus.icon = load(
+		StaticMovementBonusHandler.get_icon_path(player_config.MOVEMENT_BONUS_HANDLER)
+	)
 
 
 func toggle_is_small(is_small: bool) -> void:
 	player_sprite_config.toggle_is_small(is_small)
-	name_edit.add_theme_font_size_override("font_size", NAME_FONT_SIZE_SMALL if is_small else NAME_FONT_SIZE_BIG)
+	name_edit.add_theme_font_size_override(
+		"font_size",
+		NAME_FONT_SIZE_SMALL if is_small else NAME_FONT_SIZE_BIG,
+	)
 
 
 ##### SIGNAL MANAGEMENT #####
 func _on_primary_pressed() -> void:
 	primary_weapon_change_requested.emit()
-
-
-func _on_powerup_pressed() -> void:
-	powerup_change_requested.emit()
 
 
 func _on_movement_bonus_pressed() -> void:

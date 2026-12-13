@@ -27,8 +27,10 @@ func test_tick_not_common_blackboard():
 
 var trigger_action_params := [
 	[ActionTriggerAction.TRIGGERABLE_ACTIONS.FIRE, CommonBlackboard.FIRE_TRIGGERED_KEY],
-	[ActionTriggerAction.TRIGGERABLE_ACTIONS.MOVEMENT_BONUS, CommonBlackboard.MOVEMENT_BONUS_TRIGGERED_KEY],
-	[ActionTriggerAction.TRIGGERABLE_ACTIONS.POWERUP, CommonBlackboard.POWERUP_TRIGGERED_KEY],
+	[
+		ActionTriggerAction.TRIGGERABLE_ACTIONS.MOVEMENT_BONUS,
+		CommonBlackboard.MOVEMENT_BONUS_TRIGGERED_KEY,
+	],
 	[ActionTriggerAction.TRIGGERABLE_ACTIONS.PARRY, CommonBlackboard.SHIELD_KEY],
 ]
 

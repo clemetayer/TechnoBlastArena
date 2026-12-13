@@ -107,11 +107,6 @@ func is_config_equals_display(config: PlayerConfig) -> bool:
 	)
 	res = (
 		res
-		and _get_player_config_diplay().powerup.icon.resource_path
-		== StaticPowerupHandler.get_icon_path(config.POWERUP_HANDLER)
-	)
-	res = (
-		res
 		and _get_player_config_diplay().movement_bonus.icon.resource_path
 		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
 	)
@@ -155,11 +150,6 @@ func is_preset_equal(preset: Control, config: PlayerConfig) -> bool:
 		res
 		and preset.movement_bonus.texture.resource_path
 		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
-	)
-	res = (
-		res
-		and preset.powerup.texture.resource_path
-		== StaticPowerupHandler.get_icon_path(config.POWERUP_HANDLER)
 	)
 	res = (
 		res

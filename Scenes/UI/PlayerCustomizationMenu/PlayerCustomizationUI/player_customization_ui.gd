@@ -59,7 +59,6 @@ func _randomize_preset() -> void:
 	player_config.SPRITE_CUSTOMIZATION.EYES_TEXTURE_PATH = _random_eye_texture().resource_path
 	player_config.SPRITE_CUSTOMIZATION.MOUTH_TEXTURE_PATH = _random_mouth_texture().resource_path
 	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.values().pick_random()
-	player_config.POWERUP_HANDLER = StaticPowerupHandler.handlers.values().pick_random()
 	player_config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler \
 			.handlers \
 			.values() \
@@ -169,12 +168,6 @@ func _on_menus_mouth_selected(sprite_path: String) -> void:
 
 func _on_menus_movement_bonus_selected(handler: StaticMovementBonusHandler.handlers) -> void:
 	player_config.MOVEMENT_BONUS_HANDLER = handler
-	player_config_display.update_player(player_config)
-	main_window.show()
-
-
-func _on_menus_powerup_selected(handler: StaticPowerupHandler.handlers) -> void:
-	player_config.POWERUP_HANDLER = handler
 	player_config_display.update_player(player_config)
 	main_window.show()
 

@@ -148,11 +148,6 @@ func is_config_equals_display(config: PlayerConfig, item: Node) -> bool:
 	)
 	res = (
 		res
-		and _get_player_config_diplay(item).powerup.icon.resource_path
-		== StaticPowerupHandler.get_icon_path(config.POWERUP_HANDLER)
-	)
-	res = (
-		res
 		and _get_player_config_diplay(item).movement_bonus.icon.resource_path
 		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
 	)
@@ -191,11 +186,6 @@ func is_preset_equal(preset: Control, config: PlayerConfig) -> bool:
 		res
 		and preset.movement_bonus.texture.resource_path
 		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
-	)
-	res = (
-		res
-		and preset.powerup.texture.resource_path
-		== StaticPowerupHandler.get_icon_path(config.POWERUP_HANDLER)
 	)
 	res = (
 		res
@@ -267,22 +257,6 @@ func is_movement_bonus_selected(
 	item: Node,
 ) -> bool:
 	return item.get_config().MOVEMENT_BONUS_HANDLER == movement_bonus
-
-
-func select_powerup_menu(item: Node) -> void:
-	_get_player_config_diplay(item).powerup.pressed.emit()
-
-
-func select_powerup(idx: int, item: Node) -> void:
-	_get_menus(item).full_menus.powerup.items.get_child(idx).pressed.emit()
-
-
-func is_powerup_menu_visible(item: Node) -> bool:
-	return _get_menus(item).full_menus.powerup.visible
-
-
-func is_powerup_selected(powerup: StaticPowerupHandler.handlers, item: Node) -> bool:
-	return item.get_config().POWERUP_HANDLER == powerup
 
 
 func set_game_time(minutes: int, seconds: int) -> void:

@@ -59,7 +59,6 @@ func test_initialize():
 	assert_eq(init.ACTION_HANDLER, config.ACTION_HANDLER)
 	assert_eq(init.PRIMARY_WEAPON, config.PRIMARY_WEAPON)
 	assert_eq(init.MOVEMENT_BONUS_HANDLER, config.MOVEMENT_BONUS_HANDLER)
-	assert_eq(init.POWERUP_HANDLER, config.POWERUP_HANDLER)
 	assert_called(crosshair, "set_color", [RuntimeUtils.PLAYER_INDICATOR_COLORS[0]])
 	assert_not_null(paths.primary_weapon)
 	assert_not_null(paths.movement_bonus)
@@ -106,7 +105,6 @@ func generate_test_config() -> PlayerConfig:
 	config.ACTION_HANDLER = StaticActionHandler.handlers.INPUT
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
 	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
-	config.POWERUP_HANDLER = StaticPowerupHandler.handlers.SPLITTER
 	config.SPRITE_CUSTOMIZATION = sprite_customization
 	config.ELIMINATION_TEXT = "haha"
 	config.DEVICE_ID = 1

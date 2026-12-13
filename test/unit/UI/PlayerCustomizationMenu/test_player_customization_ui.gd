@@ -135,28 +135,14 @@ func test_powerup_change_triggered(params = use_parameters(powerup_change_trigge
 	assert_eq(ui.main_window.visible, not is_small)
 
 
-var powerup_changed_params := [[true], [false]]
-
-
-func test_powerup_changed(params = use_parameters(powerup_changed_params)):
-	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
-	var player_config_display = mock_player_config_display()
-	stub(player_config_display, "update_player").to_do_nothing()
-	# when
-	ui.menus.powerup_selected.emit(StaticPowerupHandler.handlers.SPLITTER)
-	# then
-	assert_eq(ui.player_config.POWERUP_HANDLER, StaticPowerupHandler.handlers.SPLITTER)
-	assert_called(player_config_display, "update_player")
-	assert_true(ui.main_window.visible)
-
-
 func test_main_color_changed():
 	# given
-	assert_true(ui.player_config_display.main_color_changed.is_connected(
-			ui._on_player_config_display_main_color_changed
-		))
+	assert_true(
+		ui
+		.player_config_display
+		.main_color_changed
+		.is_connected(ui._on_player_config_display_main_color_changed)
+	)
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	ui.player_config_display.main_color_changed.connect(
@@ -171,9 +157,12 @@ func test_main_color_changed():
 
 func test_secondary_color_changed():
 	# given
-	assert_true(ui.player_config_display.secondary_color_changed.is_connected(
-			ui._on_player_config_display_secondary_color_changed
-		))
+	assert_true(
+		ui
+		.player_config_display
+		.secondary_color_changed
+		.is_connected(ui._on_player_config_display_secondary_color_changed)
+	)
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	ui.player_config_display.secondary_color_changed.connect(
@@ -254,9 +243,12 @@ func test_mouth_selected(params = use_parameters(mouth_selected_params)):
 
 func test_eyes_color_changed():
 	# given
-	assert_true(ui.player_config_display.eyes_color_changed.is_connected(
-			ui._on_player_config_display_eyes_color_changed
-		))
+	assert_true(
+		ui
+		.player_config_display
+		.eyes_color_changed
+		.is_connected(ui._on_player_config_display_eyes_color_changed)
+	)
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	player_config_display.eyes_color_changed.connect(
@@ -271,9 +263,12 @@ func test_eyes_color_changed():
 
 func test_mouth_color_changed():
 	# given
-	assert_true(ui.player_config_display.mouth_color_changed.is_connected(
-			ui._on_player_config_display_mouth_color_changed
-		))
+	assert_true(
+		ui
+		.player_config_display
+		.mouth_color_changed
+		.is_connected(ui._on_player_config_display_mouth_color_changed)
+	)
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	player_config_display.mouth_color_changed.connect(
@@ -320,9 +315,9 @@ func test_elimination_text_changed(params = use_parameters(elimination_text_chan
 
 func test_randomize():
 	# given
-	assert_true(ui.player_config_display.randomize.is_connected(
-			ui._on_player_config_display_randomize
-		))
+	assert_true(
+		ui.player_config_display.randomize.is_connected(ui._on_player_config_display_randomize)
+	)
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	player_config_display.randomize.connect(ui._on_player_config_display_randomize)
@@ -337,7 +332,6 @@ func test_randomize():
 	assert_ne(ui.player_config.SPRITE_CUSTOMIZATION.MOUTH_COLOR, Color.BLACK)
 	assert_not_null(ui.player_config.PRIMARY_WEAPON)
 	assert_not_null(ui.player_config.MOVEMENT_BONUS_HANDLER)
-	assert_not_null(ui.player_config.POWERUP_HANDLER)
 	assert_called(player_config_display, "update_player")
 
 
@@ -369,7 +363,6 @@ func test_preset_selected(params = use_parameters(preset_selected_params)):
 	preset.DESCRIPTION = "description"
 	preset.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
 	preset.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
-	preset.POWERUP_HANDLER = StaticPowerupHandler.handlers.SPLITTER
 	preset.ELIMINATION_TEXT = "elimination text"
 	var sprite = SpriteCustomizationResource.new()
 	sprite.BODY_COLOR = Color.BLUE

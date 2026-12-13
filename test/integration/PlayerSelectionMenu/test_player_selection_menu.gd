@@ -85,10 +85,6 @@ func test_add_remove_ai_players():
 			helper.get_ai_movement_bonus_image_path(item),
 			StaticMovementBonusHandler.get_icon_path(ai_config.MOVEMENT_BONUS_HANDLER),
 		)
-		assert_eq(
-			helper.get_ai_powerup_image_path(item),
-			StaticPowerupHandler.get_icon_path(ai_config.POWERUP_HANDLER),
-		)
 	assert_false(helper.is_start_button_disabled())
 	for item in items:
 		# when

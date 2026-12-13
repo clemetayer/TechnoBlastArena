@@ -5,7 +5,11 @@ class_name CommonBlackboard
 # Common blackboard for all AIs to work
 
 ##### ENUMS #####
-enum DIRECTION { LEFT = -1, NONE = 0, RIGHT = 1 }
+enum DIRECTION {
+	LEFT = -1,
+	NONE = 0,
+	RIGHT = 1,
+}
 
 ##### VARIABLES #####
 #---- CONSTANTS -----
@@ -17,7 +21,6 @@ const MOVEMENT_BONUS_TRIGGERED_KEY := "movement_bonus_triggered"
 const MOVEMENT_DIRECTION_KEY := "movement_direction"
 const OPPONENTS_KEY := "opponents"
 const PLAYER_KEY := "player"
-const POWERUP_TRIGGERED_KEY := "powerup_triggered"
 const PROJECTILES_KEY := "projectiles"
 const RELATIVE_AIM_POSITION_KEY := "relative_aim_position"
 const TARGET_KEY := "target"
@@ -41,11 +44,16 @@ func _process(_delta):
 
 ##### PROTECTED METHODS #####
 func _set_projectiles() -> void:
-	set_value(PROJECTILES_KEY, get_tree_callable.call().get_nodes_in_group(GroupUtils.PROJECTILE_GROUP_NAME))
+	set_value(
+		PROJECTILES_KEY,
+		get_tree_callable.call().get_nodes_in_group(GroupUtils.PROJECTILE_GROUP_NAME),
+	)
 
 
 func _set_level_bounds() -> void:
-	var level_bounds = get_tree_callable.call().get_nodes_in_group(GroupUtils.LEVEL_BOUNDS_GROUP_NAME)
+	var level_bounds = get_tree_callable.call().get_nodes_in_group(
+		GroupUtils.LEVEL_BOUNDS_GROUP_NAME
+	)
 	set_value(LEVEL_BOUNDS_KEY, level_bounds[0].get_bounds())
 
 

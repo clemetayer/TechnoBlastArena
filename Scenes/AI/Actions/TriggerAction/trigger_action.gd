@@ -3,7 +3,11 @@ class_name ActionTriggerAction
 extends ActionLeaf
 
 ##### ENUMS #####
-enum TRIGGERABLE_ACTIONS { FIRE, MOVEMENT_BONUS, POWERUP, PARRY }
+enum TRIGGERABLE_ACTIONS {
+	FIRE,
+	MOVEMENT_BONUS,
+	PARRY,
+}
 
 ##### VARIABLES #####
 #---- CONSTANTS -----
@@ -11,7 +15,6 @@ const HOLD_FIRE_KEY_TIME := 0.1 # seconds
 const ACTION_TO_BLACKBOARD_MAP := {
 	TRIGGERABLE_ACTIONS.FIRE: CommonBlackboard.FIRE_TRIGGERED_KEY,
 	TRIGGERABLE_ACTIONS.MOVEMENT_BONUS: CommonBlackboard.MOVEMENT_BONUS_TRIGGERED_KEY,
-	TRIGGERABLE_ACTIONS.POWERUP: CommonBlackboard.POWERUP_TRIGGERED_KEY,
 	TRIGGERABLE_ACTIONS.PARRY: CommonBlackboard.SHIELD_KEY,
 }
 
@@ -40,5 +43,8 @@ func _create_hold_trigger_timer(blackboard: CommonBlackboard) -> void:
 		return
 	_hold_trigger_timer = Timer.new()
 	_hold_trigger_timer.wait_time = HOLD_FIRE_KEY_TIME
-	_hold_trigger_timer.timeout.connect(func(): blackboard.set_value(ACTION_TO_BLACKBOARD_MAP[ACTION], false))
+	_hold_trigger_timer.timeout.connect(
+		func():
+			blackboard.set_value(ACTION_TO_BLACKBOARD_MAP[ACTION], false),
+	)
 	add_child(_hold_trigger_timer)

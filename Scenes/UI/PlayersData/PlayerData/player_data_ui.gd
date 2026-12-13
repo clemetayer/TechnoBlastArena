@@ -13,10 +13,13 @@ const LIVES_UI_COLOR := Color.RED
 
 #---- STANDARD -----
 #==== PRIVATE ====
-var _lives_ui_load = preload("res://Scenes/UI/PlayersData/PlayerData/LivesDataUIBlock/lives_data_ui_block.tscn")
-var _separator = preload("res://Scenes/UI/PlayersData/PlayerData/Templates/player_data_ui_separator.tscn")
+var _lives_ui_load = preload(
+	"res://Scenes/UI/PlayersData/PlayerData/LivesDataUIBlock/lives_data_ui_block.tscn"
+)
+var _separator = preload(
+	"res://Scenes/UI/PlayersData/PlayerData/Templates/player_data_ui_separator.tscn"
+)
 var _movement_ui
-var _powerup_ui
 var _lives_ui
 
 #==== ONREADY ====
@@ -31,13 +34,17 @@ var _lives_ui
 
 
 ##### PUBLIC METHODS #####
-func init(sprites: SpriteCustomizationResource, movement: int, powerup: int, p_player_name: String, player_idx: int, lives: int) -> void:
+func init(
+	sprites: SpriteCustomizationResource,
+	movement: int,
+	p_player_name: String,
+	player_idx: int,
+	lives: int,
+) -> void:
 	_clean()
 	_init_sprites(sprites)
 	_init_player_outline(player_idx)
 	_init_movement(movement)
-	_add_h_separator()
-	_init_powerup(powerup)
 	_add_h_separator()
 	_init_lives(lives)
 	_init_name(p_player_name)
@@ -46,11 +53,6 @@ func init(sprites: SpriteCustomizationResource, movement: int, powerup: int, p_p
 func update_movement(value) -> void:
 	if is_instance_valid(_movement_ui):
 		_movement_ui.set_value(value)
-
-
-func update_powerup(value) -> void:
-	if is_instance_valid(_powerup_ui):
-		_powerup_ui.set_value(value)
 
 
 func update_lives(value: int) -> void:
@@ -88,14 +90,6 @@ func _init_movement(handler: int) -> void:
 	important_data.add_child(ui, true)
 	ui.set_icon(StaticMovementBonusHandler.get_icon_path(handler))
 	ui.modulate = MOVEMENT_UI_COLOR
-
-
-func _init_powerup(powerup: int) -> void:
-	var ui = StaticPowerupHandler.get_ui_scene(powerup)
-	_powerup_ui = ui
-	important_data.add_child(ui, true)
-	ui.set_icon(StaticPowerupHandler.get_icon_path(powerup))
-	ui.modulate = POWERUP_UI_COLOR
 
 
 func _init_lives(lives: int) -> void:

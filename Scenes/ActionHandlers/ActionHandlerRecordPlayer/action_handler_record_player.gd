@@ -64,7 +64,10 @@ func _record_frame() -> void:
 	record.inputs.append(frame)
 
 
-func _add_action_input_if_needed(action: ActionHandlerBase.actions, frame: FrameInputRecord) -> void:
+func _add_action_input_if_needed(
+	action: ActionHandlerBase.actions,
+	frame: FrameInputRecord,
+) -> void:
 	if _action_states[action] != ActionHandlerBase.states.INACTIVE:
 		var single_input_record := SingleInputRecord.new()
 		single_input_record.action = action
@@ -81,7 +84,6 @@ func _listen_to_inputs() -> void:
 	_action_states[actions.FIRE] = _generic_get_action_state("fire")
 	_action_states[actions.MOVEMENT_BONUS] = _generic_get_action_state("movement_bonus")
 	_action_states[actions.SHIELD] = _generic_get_action_state("shield")
-	_action_states[actions.POWERUP] = _generic_get_action_state("powerup")
 	_set_relative_aim_position()
 
 
@@ -103,7 +105,10 @@ func _find_closest_frame() -> FrameInputRecord:
 			record = null
 	else:
 		# find the next closest frame
-		while _current_frame_time > record.inputs[_current_frame_index].frame_time and _current_frame_index < record.inputs.size() - 1: # oooh, dangerous !
+		while (
+			_current_frame_time > record.inputs[_current_frame_index].frame_time
+			and _current_frame_index < record.inputs.size() - 1
+		): # oooh, dangerous !
 			_current_frame_index += 1
 	return null if record == null else record.inputs[_current_frame_index]
 

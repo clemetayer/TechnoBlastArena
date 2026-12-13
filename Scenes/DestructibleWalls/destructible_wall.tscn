@@ -15,12 +15,12 @@
 [ext_resource type="Script" uid="uid://cif8k5ee2blk" path="res://Scenes/DestructibleWalls/respawn_manager.gd" id="8_v2ebb"]
 [ext_resource type="AudioStream" uid="uid://di4b47ufm34ow" path="res://Scenes/DestructibleWalls/wall_hit.mp3" id="8_wwj4h"]
 [ext_resource type="AudioStream" uid="uid://c07531stev7wx" path="res://Scenes/DestructibleWalls/wall_hit_break_trebble.mp3" id="9_kwvrj"]
-[ext_resource type="AudioStream" uid="uid://cpms6atcqxp1b" path="res://Scenes/DestructibleWalls/wall_break.mp3" id="10_7vn65"]
 [ext_resource type="Script" uid="uid://dk6hvh846p5s4" path="res://Scenes/DestructibleWalls/particles.gd" id="12_4kfsc"]
 [ext_resource type="Texture2D" uid="uid://defsg2qoo1m2f" path="res://Misc/Particles/kenney_particle-pack/spark_05.png" id="12_c1uyt"]
 [ext_resource type="Texture2D" uid="uid://b4t0oogv0yrr8" path="res://Misc/Particles/kenney_particle-pack/spark_02.png" id="13_1oe48"]
 [ext_resource type="Script" uid="uid://cf8hh2im4rr1y" path="res://Scenes/DestructibleWalls/player_interactions_manager.gd" id="14_jedvq"]
-[ext_resource type="AudioStream" uid="uid://bj8mwit43p5q4" path="res://Scenes/DestructibleWalls/wall_spawn.mp3" id="15_0lr1d"]
+[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="18_jedvq"]
+[ext_resource type="Resource" uid="uid://cncdxwk5mtfjk" path="res://Scenes/DestructibleWalls/destructible_wall_sounds.tres" id="19_k5ou3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yaxuf"]
 texture = ExtResource("1_megce")
@@ -433,6 +433,11 @@ size = Vector2(32, 32)
 tile_set = SubResource("TileSet_50xy0")
 script = ExtResource("1_8dscf")
 
+[node name="EAEventBankMounter" type="Node" parent="." unique_id=1268851202]
+script = ExtResource("18_jedvq")
+_audio_bank_resource = ExtResource("19_k5ou3")
+metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
+
 [node name="HealthManager" type="Node" parent="." unique_id=1534582272]
 script = ExtResource("3_5dy7q")
 
@@ -468,10 +473,6 @@ script = ExtResource("4_2peem")
 [node name="SpawnAnimation" type="Node" parent="VisualEffectsManager" unique_id=2115737940]
 script = ExtResource("3_jis8i")
 
-[node name="SpawnSound" type="AudioStreamPlayer" parent="VisualEffectsManager/SpawnAnimation" unique_id=1048281793]
-stream = ExtResource("15_0lr1d")
-bus = &"Effects"
-
 [node name="PlayerInteractionsManager" type="Node" parent="." unique_id=1021424381]
 script = ExtResource("14_jedvq")
 
@@ -491,18 +492,12 @@ shape = SubResource("RectangleShape2D_iceyh")
 [node name="AudioManager" type="Node" parent="." unique_id=1590325410]
 script = ExtResource("7_k68wi")
 
-[node name="WallHit" type="AudioStreamPlayer" parent="AudioManager" unique_id=583560851]
-stream = ExtResource("8_wwj4h")
-volume_db = -3.0
-bus = &"EffectsBGMSidechain"
-
 [node name="WallHitBreakTrebble" type="AudioStreamPlayer" parent="AudioManager" unique_id=365858587]
 stream = ExtResource("9_kwvrj")
 bus = &"EffectsBGMSidechain"
 
-[node name="WallBreak" type="AudioStreamPlayer" parent="AudioManager" unique_id=1265437328]
-stream = ExtResource("10_7vn65")
-volume_db = -3.0
+[node name="WallHit" type="AudioStreamPlayer" parent="AudioManager" unique_id=1427501250]
+stream = ExtResource("8_wwj4h")
 bus = &"EffectsBGMSidechain"
 
 [node name="RespawnManager" type="Node2D" parent="." unique_id=1090911787]

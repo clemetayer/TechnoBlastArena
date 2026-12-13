@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://xhy2ww4gh42d"]
+
+[ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_yh6el"]
+[ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_6q2wb"]
+[ext_resource type="AudioStream" uid="uid://cr3hksdioy3ea" path="res://Scenes/Player/Shield/shield_break.mp3" id="2_lcxsh"]
+[ext_resource type="AudioStream" uid="uid://ukj7rgv5cmco" path="res://Scenes/Player/Shield/parry.mp3" id="2_u0cn1"]
+[ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_u0cn1"]
+[ext_resource type="AudioStream" uid="uid://b158fy1ot1ms7" path="res://Scenes/Player/Shield/shield_broken.mp3" id="4_3pj0y"]
+[ext_resource type="AudioStream" uid="uid://c1udonf0u7721" path="res://Scenes/Player/Shield/shield_hit.mp3" id="5_vs8se"]
+[ext_resource type="AudioStream" uid="uid://dowi2bd6clwcm" path="res://Scenes/Player/Shield/shield_init.mp3" id="6_psbdi"]
+[ext_resource type="AudioStream" uid="uid://470hk37ccq4k" path="res://Scenes/Player/Shield/shield_loop.mp3" id="7_0vigx"]
+[ext_resource type="AudioStream" uid="uid://dllqgmgx5fbpn" path="res://Scenes/Player/Shield/shield_regenerated.mp3" id="8_r2i56"]
+
+[sub_resource type="Resource" id="Resource_lcxsh"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_u0cn1"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("2_u0cn1")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "parry"
+playback_settings = SubResource("Resource_lcxsh")
+
+[sub_resource type="Resource" id="Resource_clyb6"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_vttyq"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("2_lcxsh")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "shield_break"
+playback_settings = SubResource("Resource_clyb6")
+
+[sub_resource type="Resource" id="Resource_mbvag"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_5i3a4"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("4_3pj0y")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "shield_broken"
+playback_settings = SubResource("Resource_mbvag")
+
+[sub_resource type="Resource" id="Resource_xdxat"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_fyw0g"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("5_vs8se")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "shield_hit"
+playback_settings = SubResource("Resource_xdxat")
+
+[sub_resource type="Resource" id="Resource_x78dd"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_auqbb"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("6_psbdi")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "shield_init"
+playback_settings = SubResource("Resource_x78dd")
+
+[sub_resource type="Resource" id="Resource_kk1mv"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_x1yoh"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("7_0vigx")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "shield_loop"
+playback_settings = SubResource("Resource_kk1mv")
+
+[sub_resource type="Resource" id="Resource_kcs76"]
+script = ExtResource("3_u0cn1")
+stop_when_source_dies = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_xc0pe"]
+script = ExtResource("1_yh6el")
+audio_streams = Array[AudioStream]([ExtResource("8_r2i56")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "shield_regenerated"
+playback_settings = SubResource("Resource_kcs76")
+
+[resource]
+script = ExtResource("2_6q2wb")
+entries = Array[ExtResource("1_yh6el")]([SubResource("Resource_u0cn1"), SubResource("Resource_vttyq"), SubResource("Resource_5i3a4"), SubResource("Resource_fyw0g"), SubResource("Resource_auqbb"), SubResource("Resource_x1yoh"), SubResource("Resource_xc0pe")])
+metadata/_custom_type_script = "uid://cims8oultqjyt"

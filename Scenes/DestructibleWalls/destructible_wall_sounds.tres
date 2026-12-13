@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://cncdxwk5mtfjk"]
+
+[ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_mhi5g"]
+[ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_spx3r"]
+[ext_resource type="AudioStream" uid="uid://cpms6atcqxp1b" path="res://Scenes/DestructibleWalls/wall_break.mp3" id="2_y4gvo"]
+[ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_rtdgj"]
+[ext_resource type="AudioStream" uid="uid://di4b47ufm34ow" path="res://Scenes/DestructibleWalls/wall_hit.mp3" id="4_rtdgj"]
+[ext_resource type="AudioStream" uid="uid://bj8mwit43p5q4" path="res://Scenes/DestructibleWalls/wall_spawn.mp3" id="5_7af30"]
+
+[sub_resource type="Resource" id="Resource_7af30"]
+script = ExtResource("3_rtdgj")
+stationary = true
+playback_bus = "EffectsBGMSidechain"
+volume_db = 3.0
+
+[sub_resource type="Resource" id="Resource_dx6kq"]
+script = ExtResource("1_mhi5g")
+audio_streams = Array[AudioStream]([ExtResource("2_y4gvo")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "wall_break"
+playback_settings = SubResource("Resource_7af30")
+
+[sub_resource type="Resource" id="Resource_sl0oh"]
+script = ExtResource("3_rtdgj")
+stationary = true
+playback_bus = "EffectsBGMSidechain"
+volume_db = 4.0
+
+[sub_resource type="Resource" id="Resource_3w755"]
+script = ExtResource("1_mhi5g")
+audio_streams = Array[AudioStream]([ExtResource("4_rtdgj")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "wall_hit"
+playback_settings = SubResource("Resource_sl0oh")
+
+[sub_resource type="Resource" id="Resource_h632d"]
+script = ExtResource("3_rtdgj")
+stationary = true
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_y6dtf"]
+script = ExtResource("1_mhi5g")
+audio_streams = Array[AudioStream]([ExtResource("5_7af30")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "wall_spawn"
+playback_settings = SubResource("Resource_h632d")
+
+[resource]
+script = ExtResource("2_spx3r")
+entries = Array[ExtResource("1_mhi5g")]([SubResource("Resource_dx6kq"), SubResource("Resource_3w755"), SubResource("Resource_y6dtf")])
+metadata/_custom_type_script = "uid://cims8oultqjyt"

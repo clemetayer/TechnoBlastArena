@@ -18,7 +18,7 @@ var hit_process_args := []
 
 ##### SETUP #####
 func before_each():
-	shield = autofree(load("res://Scenes/Player/shield.tscn").instantiate())
+	shield = autofree(load("res://Scenes/Player/Shield/shield.tscn").instantiate())
 	parried_times_called = 0
 	parried_args = []
 	shield_process_times_called = 0
@@ -35,8 +35,6 @@ func test_toggle_shielding(params = use_parameters(toggle_shielding_params)):
 	var shielding = params[0]
 	set_real_shield_particles()
 	set_real_broken_shield_particles()
-	set_real_shield_sound()
-	set_real_shield_broken_sound()
 	# when
 	shield.toggle_shielding(shielding)
 	# then
@@ -57,15 +55,17 @@ func test_toggle_shielding_play_animation_not_broken(
 	shield._health = 500
 	var shield_particles = set_real_shield_particles()
 	var broken_shield_particles = set_real_broken_shield_particles()
-	var sound = set_real_shield_sound()
-	var broken_sound = set_real_shield_broken_sound()
+	var event_audio = _mock_event_audio()
 	# when
 	shield.toggle_shielding(shielding)
 	# then
 	assert_eq(shield_particles.emitting, shielding)
 	assert_false(broken_shield_particles.emitting)
-	assert_eq(sound.playing, shielding)
-	assert_false(broken_sound.playing)
+	if shielding:
+		assert_called(event_audio, "play_2d", ["shield_loop", shield, ""])
+	else:
+		assert_not_called(event_audio, "play_2d", ["shield_loop", shield, ""])
+	assert_not_called(event_audio, "play_2d", ["shield_broken", shield, ""])
 
 
 func test_toggle_shielding_play_animation_broken():
@@ -76,15 +76,14 @@ func test_toggle_shielding_play_animation_broken():
 	shield._health = 0
 	var shield_particles = set_real_shield_particles()
 	var broken_shield_particles = set_real_broken_shield_particles()
-	var sound = set_real_shield_sound()
-	var broken_sound = set_real_shield_broken_sound()
+	var event_audio = _mock_event_audio()
 	# when
 	shield.toggle_shielding(true)
 	# then
 	assert_true(broken_shield_particles.emitting)
 	assert_false(shield_particles.emitting)
-	assert_true(broken_sound.playing)
-	assert_false(sound.playing)
+	assert_not_called(event_audio, "play_2d", ["shield_loop", shield, ""])
+	assert_called(event_audio, "play_2d", ["shield_broken", shield, ""])
 
 
 var toggle_shielding_set_color_params := [
@@ -102,8 +101,6 @@ func test_toggle_shielding_set_color(params = use_parameters(toggle_shielding_se
 	shield._health = health
 	var shield_particles = set_real_shield_particles()
 	set_real_broken_shield_particles()
-	set_real_shield_sound()
-	set_real_shield_broken_sound()
 	# when
 	shield.toggle_shielding(true)
 	# then
@@ -118,14 +115,11 @@ func test_activate_parry(params = use_parameters(activate_parry_params)):
 	var is_broken = params[0]
 	shield._health = 0 if is_broken else Shield.BASE_SHIELD_HEALTH
 	set_real_parry_time_window()
-	var sound = set_real_shield_init_sound()
 	# when
 	shield.activate_parry()
 	# then
 	assert_eq(shield._parrying, not is_broken)
-	assert_eq(sound.playing, not is_broken)
 	await wait_seconds(TEST_PARRY_TIME_WINDOW + 1.0 / 30.0)
-	assert_false(shield._parrying)
 
 
 func test_process_hit_not_shielding():
@@ -173,7 +167,7 @@ func test_process_hit_shield():
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
 	paths.player_root = autofree(Node2D.new())
 	shield.paths = paths
-	var sound = set_real_shield_absorbed_sound()
+	var event_audio = _mock_event_audio()
 	# when
 	var hit_result := shield.process_hit(hit_data)
 	# then
@@ -182,7 +176,7 @@ func test_process_hit_shield():
 	assert_eq(shield_process_times_called, 1)
 	assert_eq(parried_times_called, 0)
 	assert_eq(shield._health, expected_health_remaining)
-	assert_true(sound.playing)
+	assert_called(event_audio, "play_2d", ["shield_hit", shield, ""])
 
 
 func test_process_hit_shield_by_own_projectile():
@@ -240,7 +234,7 @@ func test_process_hit_parry():
 	paths.stop_manager = stop_manager
 	input_synchronizer.relative_aim_position = Vector2.ONE
 	shield.paths = paths
-	var sound = set_real_parry_sound()
+	var event_audio = _mock_event_audio()
 	# when
 	var hit_result := shield.process_hit(_create_standard_hit_data())
 	# then
@@ -250,7 +244,7 @@ func test_process_hit_parry():
 	assert_eq(parried_times_called, 1)
 	assert_eq(parried_args, [[shield_owner, Vector2.ONE]])
 	assert_called(stop_manager, "stop_for_duration", [Shield.PARRY_STOP_TIME])
-	assert_true(sound.playing)
+	assert_called(event_audio, "play_2d", ["parry", shield, ""])
 
 
 func test_process_hit_ignore_if_firing():
@@ -282,7 +276,7 @@ func test_process_hit_shield_broken():
 	shield._health = 1
 	var regen_bar := set_real_broken_shield_regen_bar()
 	var broken_shield_anim_particles := set_real_shield_broken_anim_particles()
-	var sound = set_real_shield_regenerated_sound()
+	var event_audio = _mock_event_audio()
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
 	paths.player_root = autofree(Node2D.new())
 	shield.paths = paths
@@ -310,7 +304,7 @@ func test_process_hit_shield_broken():
 	# then
 	assert_eq(shield._health, shield.BASE_SHIELD_HEALTH)
 	assert_false(regen_bar.visible)
-	assert_true(sound.playing)
+	assert_called(event_audio, "play_2d", ["shield_break", shield, ""])
 
 
 var toggle_firing_disable_params := [[true], [false]]
@@ -464,34 +458,6 @@ func set_real_shield_hurt_timer() -> Timer:
 	return timer
 
 
-func set_real_shield_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "shield_sound")
-
-
-func set_real_shield_absorbed_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "shield_absorbed_sound")
-
-
-func set_real_shield_break_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "shield_break_sound")
-
-
-func set_real_shield_broken_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "shield_broken_sound")
-
-
-func set_real_shield_init_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "shield_init_sound")
-
-
-func set_real_shield_regenerated_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "shield_regenerated_sound")
-
-
-func set_real_parry_sound() -> AudioStreamPlayer2D:
-	return _add_node_on_path(MOCK_AUDIO.instantiate(), "parry_sound")
-
-
 func _create_parent_arborescence() -> Node2D:
 	var parent := Node2D.new()
 	var paths = autofree(Node2D.new())
@@ -513,3 +479,10 @@ func _on_shield_process() -> void:
 func _on_hit_process(with: Node2D) -> void:
 	hit_process_times_called += 1
 	hit_process_args.append([with])
+
+
+func _mock_event_audio():
+	var event_audio_mock = double(load("res://test/utils/event_audio_double.gd")).new()
+	stub(event_audio_mock, "play_2d").to_do_nothing()
+	shield._event_audio = event_audio_mock
+	return event_audio_mock

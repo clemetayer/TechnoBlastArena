@@ -14,12 +14,12 @@ const FIRE_ANIM_TIME := 0.2
 #==== PRIVATE ====
 var _on_cooldown := false
 var _fire_anim_tween: Tween
+var _event_audio = EventAudio # for test purposes
 
 #==== ONREADY ====
 @onready var line_of_sight := $"Line2D"
 @onready var shoot_cooldown_timer := $"ShootCooldown"
 @onready var sprite := $"Sprite2D"
-@onready var gunshot := $"Gunshot"
 
 
 ##### PROCESSING #####
@@ -69,7 +69,7 @@ func _fire_anim() -> void:
 
 
 func _play_gunshot() -> void:
-	gunshot.play()
+	_event_audio.play_2d("revolver", self)
 
 
 func _set_los_init_modulate() -> void:

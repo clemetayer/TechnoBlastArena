@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 # Script to manage the death animation of the player
 
@@ -10,27 +10,32 @@ const CAMERA_DEATH_IMPACT_TIME := 1 #s
 #==== PRIVATE ====
 var _last_hit_owner: Node2D = null
 var _camera_effects := CameraEffects
+var _event_audio = EventAudio # for test purposes
 
 #==== ONREADY ====
 @onready var paths := $"../Paths"
-@onready var onready_paths := {
-	"particles": $"DeathParticles",
-	"sound": $"DeathSound",
-	"death_anim_time": $"DeathAnimTime",
-}
+@onready var particles := $"DeathParticles"
+@onready var death_anim_time := $"DeathAnimTime"
 
 
 ##### PUBLIC METHODS #####
 func set_particles_color(color: Color) -> void:
-	onready_paths.particles.modulate = color
+	particles.modulate = color
 
 
 # Triggers the death animation
 func kill() -> void:
-	_camera_effects.emit_signal_start_camera_impact(CAMERA_DEATH_IMPACT_TIME, CameraEffects.CAMERA_IMPACT_INTENSITY.HIGH, CameraEffects.CAMERA_IMPACT_PRIORITY.HIGH)
+	_camera_effects.emit_signal_start_camera_impact(
+		CAMERA_DEATH_IMPACT_TIME,
+		CameraEffects.CAMERA_IMPACT_INTENSITY.HIGH,
+		CameraEffects.CAMERA_IMPACT_PRIORITY.HIGH,
+	)
 	if is_instance_valid(_last_hit_owner):
-		paths.player_root.emit_signal("game_message_triggered", _get_last_hit_owner_id(_last_hit_owner))
-	onready_paths.particles.emitting = true
+		paths.player_root.emit_signal(
+			"game_message_triggered",
+			_get_last_hit_owner_id(_last_hit_owner),
+		)
+	particles.emitting = true
 	paths.stop_manager.toggle_stop(true)
 	# disables the collisions, just in case
 	paths.player_root.set_collision_layer(0)
@@ -40,10 +45,9 @@ func kill() -> void:
 	paths.shield.hide()
 	paths.hitstun_manager.hide()
 	paths.primary_weapon.hide()
-	if onready_paths.sound.is_inside_tree():
-		onready_paths.sound.play()
-	if onready_paths.death_anim_time.is_inside_tree():
-		onready_paths.death_anim_time.start()
+	_event_audio.play_2d("death", self)
+	if death_anim_time.is_inside_tree():
+		death_anim_time.start()
 	paths.player_root.toggle_truce(true)
 
 

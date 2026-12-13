@@ -4,17 +4,17 @@
 [ext_resource type="TileSet" uid="uid://c8i1jwmobi66o" path="res://Scenes/Levels/Tilesets/tileset.tres" id="1_ulw0s"]
 [ext_resource type="Script" uid="uid://brsde6g7hbpm" path="res://test/integration/Parry/scene_shield.gd" id="1_w14dx"]
 
-[node name="SceneParry" type="Node2D"]
+[node name="SceneParry" type="Node2D" unique_id=5171290]
 script = ExtResource("1_w14dx")
 
-[node name="Player" parent="." instance=ExtResource("1_minhf")]
+[node name="Player" parent="." unique_id=644368025 instance=ExtResource("1_minhf")]
 position = Vector2(181, -43)
 
-[node name="TileMap" type="TileMapLayer" parent="."]
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=2066162118]
 tile_map_data = PackedByteArray("AAAKAAAAAAALAAAAAAAJAAAAAAAKAAAAAAAIAAAAAAAKAAAAAAAHAAAAAAAKAAAAAAAGAAAAAAAKAAAAAAAFAAAAAAAKAAAAAAAEAAAAAAAKAAAAAAADAAAAAAAKAAAAAAACAAAAAAAKAAAAAAABAAAAAAAKAAAAAAAAAAAAAAAKAAAAAAD//wAAAAAKAAAAAAD+/wAAAAAKAAAAAAD9/wAAAAAKAAAAAAD8/wAAAAAKAAAAAAD7/wAAAAAKAAAAAAD6/wAAAAAKAAAAAAD5/wAAAAAKAAAAAAD4/wAAAAAKAAAAAAD3/wAAAAAKAAAAAAD2/wAAAAAIAAAAAAAKAAEAAAALAAMAAAAJAAEAAAAJAAMAAAAIAAEAAAAJAAMAAAAHAAEAAAAJAAMAAAAGAAEAAAAJAAMAAAAFAAEAAAAJAAMAAAAEAAEAAAAJAAMAAAADAAEAAAAJAAMAAAACAAEAAAAJAAMAAAABAAEAAAAJAAMAAAAAAAEAAAAJAAMAAAD//wEAAAAJAAMAAAD+/wEAAAAJAAMAAAD9/wEAAAAJAAMAAAD8/wEAAAAJAAMAAAD7/wEAAAAJAAMAAAD6/wEAAAAJAAMAAAD5/wEAAAAJAAMAAAD4/wEAAAAJAAMAAAD3/wEAAAAJAAMAAAD2/wEAAAAIAAMAAAA=")
 tile_set = ExtResource("1_ulw0s")
 
-[node name="FirePosition" type="Node2D" parent="."]
+[node name="FirePosition" type="Node2D" parent="." unique_id=1001627730]
 position = Vector2(-211, -49)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1736791094]

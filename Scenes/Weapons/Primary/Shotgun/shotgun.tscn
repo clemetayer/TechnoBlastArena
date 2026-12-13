@@ -2,7 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bbhkw1ufioq3k" path="res://Scenes/Weapons/Primary/Shotgun/shotgun.png" id="1_1aooy"]
 [ext_resource type="Script" uid="uid://s86yoe7f7tmf" path="res://Scenes/Weapons/Primary/Shotgun/shotgun.gd" id="1_uljml"]
-[ext_resource type="AudioStream" uid="uid://drq44e664ddqm" path="res://Scenes/Weapons/Primary/Shotgun/shotgun.ogg" id="3_fa5iu"]
+[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_vn1dc"]
+[ext_resource type="Resource" uid="uid://b01a7fi754e31" path="res://Scenes/Weapons/Primary/primary_weapon_sounds.tres" id="3_huwvk"]
 
 [sub_resource type="Gradient" id="Gradient_1aooy"]
 offsets = PackedFloat32Array(0, 0.01, 1)
@@ -10,6 +11,11 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Shotgun" type="Node2D" unique_id=1004104895]
 script = ExtResource("1_uljml")
+
+[node name="EAEventBankMounter" type="Node" parent="." unique_id=657204440]
+script = ExtResource("2_vn1dc")
+_audio_bank_resource = ExtResource("3_huwvk")
+metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1684691577]
 scale = Vector2(0.66, 0.66)
@@ -21,9 +27,5 @@ width = 8.0
 gradient = SubResource("Gradient_1aooy")
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=383034623]
-
-[node name="Gunshot" type="AudioStreamPlayer2D" parent="." unique_id=1747811662]
-stream = ExtResource("3_fa5iu")
-bus = &"Effects"
 
 [connection signal="timeout" from="ShootCooldown" to="." method="_on_shoot_cooldown_timeout"]

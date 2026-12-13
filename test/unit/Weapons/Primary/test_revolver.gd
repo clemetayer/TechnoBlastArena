@@ -7,15 +7,13 @@ var revolver
 
 ##### SETUP #####
 func before_each():
-	revolver = add_child_autofree(load("res://Scenes/Weapons/Primary/Revolver/revolver.tscn").instantiate())
+	revolver = add_child_autofree(
+		load("res://Scenes/Weapons/Primary/Revolver/revolver.tscn").instantiate()
+	)
+
 
 ##### TESTS #####
-var fire_params := [
-	[true, true],
-	[false, true],
-	[true, false],
-	[true, true],
-]
+var fire_params := [[true, true], [false, true], [true, false], [true, true]]
 
 
 func test_fire(params = use_parameters(fire_params)):
@@ -23,24 +21,23 @@ func test_fire(params = use_parameters(fire_params)):
 	var root = _mock_runtime_utils_and_game_root()
 	var on_cooldown = params[0]
 	var active = params[1]
+	var event_audio = _mock_event_audio()
 	revolver._on_cooldown = on_cooldown
 	revolver.active = active
 	# when
 	revolver.fire()
 	# then
 	assert_eq(revolver._fire_anim_tween != null, not on_cooldown and active)
-	assert_eq(revolver.gunshot.playing, not on_cooldown and active)
 	assert_eq(revolver.shoot_cooldown_timer.is_stopped(), on_cooldown or not active)
 	if not on_cooldown and active:
+		assert_called(event_audio, "play_2d", ["revolver", revolver, ""])
 		assert_called(root, "spawn_projectile")
 	else:
+		assert_not_called(event_audio, "play_2d", ["revolver", revolver, ""])
 		assert_not_called(root, "spawn_projectile")
 
 
-var aim_params := [
-	[Vector2.RIGHT],
-	[Vector2.LEFT],
-]
+var aim_params := [[Vector2.RIGHT], [Vector2.LEFT]]
 
 
 func test_aim(params = use_parameters(aim_params)):
@@ -94,6 +91,14 @@ func test_on_shoot_cooldown_timeout():
 	revolver._on_shoot_cooldown_timeout()
 	# then
 	assert_false(revolver._on_cooldown)
+
+
+##### UTILS #####
+func _mock_event_audio():
+	var event_audio_mock = double(load("res://test/utils/event_audio_double.gd")).new()
+	stub(event_audio_mock, "play_2d").to_do_nothing()
+	revolver._event_audio = event_audio_mock
+	return event_audio_mock
 
 
 func _mock_runtime_utils_and_game_root():

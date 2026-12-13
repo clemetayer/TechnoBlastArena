@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://bscgcqlkl4i5i"]
+
+[ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_j0fwv"]
+[ext_resource type="AudioStream" uid="uid://ddmvud7r6r4ap" path="res://Scenes/Player/death.mp3" id="2_4ytbl"]
+[ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_k3aqv"]
+[ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_usuj2"]
+[ext_resource type="AudioStream" uid="uid://d12a5q1fgxygm" path="res://Scenes/Player/hitsound.mp3" id="4_ghqyd"]
+
+[sub_resource type="Resource" id="Resource_682oy"]
+script = ExtResource("3_usuj2")
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_rgdma"]
+script = ExtResource("1_j0fwv")
+audio_streams = Array[AudioStream]([ExtResource("2_4ytbl")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "death"
+playback_settings = SubResource("Resource_682oy")
+
+[sub_resource type="Resource" id="Resource_0vaty"]
+script = ExtResource("3_usuj2")
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_k1nd2"]
+script = ExtResource("1_j0fwv")
+audio_streams = Array[AudioStream]([ExtResource("4_ghqyd")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "hitsound"
+playback_settings = SubResource("Resource_0vaty")
+
+[resource]
+script = ExtResource("2_k3aqv")
+entries = Array[ExtResource("1_j0fwv")]([SubResource("Resource_rgdma"), SubResource("Resource_k1nd2")])
+metadata/_custom_type_script = "uid://cims8oultqjyt"

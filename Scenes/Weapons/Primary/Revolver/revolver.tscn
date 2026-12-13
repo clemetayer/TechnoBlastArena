@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://kgy8wqspjowj" path="res://Scenes/Weapons/Primary/Revolver/revolver.gd" id="1_71ky4"]
 [ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="2_di3r8"]
-[ext_resource type="AudioStream" uid="uid://d3nn6s81f3og5" path="res://Scenes/Weapons/Primary/Revolver/gunshot.mp3" id="3_105xf"]
+[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_qs133"]
+[ext_resource type="Resource" uid="uid://b01a7fi754e31" path="res://Scenes/Weapons/Primary/primary_weapon_sounds.tres" id="3_degyq"]
 
 [sub_resource type="Gradient" id="Gradient_5vcv6"]
 offsets = PackedFloat32Array(0, 0.01, 1)
@@ -10,6 +11,11 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Revolver" type="Node2D" unique_id=1083447546]
 script = ExtResource("1_71ky4")
+
+[node name="EAEventBankMounter" type="Node" parent="." unique_id=1021941805]
+script = ExtResource("2_qs133")
+_audio_bank_resource = ExtResource("3_degyq")
+metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1201147951]
 scale = Vector2(0.25, 0.25)
@@ -22,9 +28,5 @@ gradient = SubResource("Gradient_5vcv6")
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=961176986]
 wait_time = 0.5
-
-[node name="Gunshot" type="AudioStreamPlayer2D" parent="." unique_id=1256980991]
-stream = ExtResource("3_105xf")
-bus = &"Effects"
 
 [connection signal="timeout" from="ShootCooldown" to="." method="_on_shoot_cooldown_timeout"]

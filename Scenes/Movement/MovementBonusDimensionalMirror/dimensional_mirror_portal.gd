@@ -20,6 +20,7 @@ func _process(delta):
 
 ##### PUBLIC METHODS #####
 func appear(is_in: bool, appear_position: Vector2) -> void:
+	EventAudio.play_2d("dismensional_mirror", self)
 	global_position = appear_position
 	animation_player.play(APPEAR_IN_ANIMATION if is_in else APPEAR_OUT_ANIMATION)
 	await animation_player.animation_finished

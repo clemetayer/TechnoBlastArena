@@ -116,7 +116,7 @@ func test_handle_fire(params = use_parameters(handle_fire_params)):
 	stub(action_manager, "_is_action_active").to_return(params[0])
 	var primary_weapon = double(load("res://Scenes/Weapons/Primary/Revolver/revolver.gd")).new()
 	stub(primary_weapon, "fire").to_do_nothing()
-	var shield = double(load("res://Scenes/Player/shield.gd")).new()
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
 	stub(shield, "toggle_firing_disable").to_do_nothing()
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	paths.primary_weapon = primary_weapon
@@ -165,7 +165,7 @@ func test_handle_shield(params = use_parameters(handle_shield_params)):
 	# given
 	stub(action_manager, "_is_action_active").to_return(params[0])
 	stub(action_manager, "_is_action_just_active").to_return(false)
-	var shield = double(load("res://Scenes/Player/shield.gd")).new()
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
 	stub(shield, "toggle_shielding").to_do_nothing()
 	stub(shield, "activate_parry").to_do_nothing()
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
@@ -182,7 +182,7 @@ func test_handle_parry():
 	# given
 	stub(action_manager, "_is_action_active").to_return(true)
 	stub(action_manager, "_is_action_just_active").to_return(true)
-	var shield = double(load("res://Scenes/Player/shield.gd")).new()
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
 	stub(shield, "toggle_shielding").to_do_nothing()
 	stub(shield, "activate_parry").to_do_nothing()
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
@@ -225,9 +225,11 @@ func test_is_action_active(params = use_parameters(is_action_active_params)):
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	var input_synchronizer = load("res://Scenes/Player/input_synchronizer.gd").new()
 	var action_states = {
-		ActionHandlerBase.actions.JUMP: ActionHandlerBase.states.ACTIVE if params[0] else ActionHandlerBase
-		.states
-		.INACTIVE,
+		ActionHandlerBase.actions.JUMP: (
+			ActionHandlerBase.states.ACTIVE
+			if params[0]
+			else ActionHandlerBase.states.INACTIVE
+		),
 	}
 	input_synchronizer.action_states = action_states
 	paths.input_synchronizer = input_synchronizer
@@ -249,9 +251,11 @@ func test_is_action_just_active(params = use_parameters(is_action_just_active_pa
 	var paths = load("res://Scenes/Player/paths.gd").new()
 	var input_synchronizer = load("res://Scenes/Player/input_synchronizer.gd").new()
 	var action_states = {
-		ActionHandlerBase.actions.JUMP: ActionHandlerBase.states.JUST_ACTIVE if params[0] else ActionHandlerBase
-		.states
-		.INACTIVE,
+		ActionHandlerBase.actions.JUMP: (
+			ActionHandlerBase.states.JUST_ACTIVE
+			if params[0]
+			else ActionHandlerBase.states.INACTIVE
+		),
 	}
 	input_synchronizer.action_states = action_states
 	paths.input_synchronizer = input_synchronizer

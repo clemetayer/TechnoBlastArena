@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://0fviikt4atpx" path="res://Scenes/Movement/MovementBonusDash/movement_bonus_dash.gd" id="1_eshou"]
 [ext_resource type="Texture2D" uid="uid://btcmiq31qee7d" path="res://Scenes/Player/CharacterBody.png" id="2_3l0pl"]
-[ext_resource type="AudioStream" uid="uid://dwc7ot08hwsnf" path="res://Scenes/Movement/MovementBonusDash/dash.mp3" id="3_yj5pv"]
+[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_huctd"]
+[ext_resource type="Resource" uid="uid://cd005okf0t5wn" path="res://Scenes/Movement/movement_bonus_sounds.tres" id="3_ok4ue"]
 
 [sub_resource type="Gradient" id="Gradient_wrnua"]
 offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
@@ -22,16 +23,17 @@ color_ramp = SubResource("GradientTexture1D_kj2cf")
 script = ExtResource("1_eshou")
 handler_type = 1
 
+[node name="EAEventBankMounter" type="Node" parent="." unique_id=1595310616]
+script = ExtResource("2_huctd")
+_audio_bank_resource = ExtResource("3_ok4ue")
+metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
+
 [node name="DashParticles" type="GPUParticles2D" parent="." unique_id=1865040120]
 emitting = false
 texture = ExtResource("2_3l0pl")
 lifetime = 0.33
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_k6q73")
-
-[node name="DashSound" type="AudioStreamPlayer2D" parent="." unique_id=661392056]
-stream = ExtResource("3_yj5pv")
-volume_db = -3.0
 
 [node name="ReloadDashTimer" type="Timer" parent="." unique_id=267351545]
 wait_time = 2.0

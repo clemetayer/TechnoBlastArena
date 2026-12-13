@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://fgxha8wl55pa"]
 
 [ext_resource type="Script" uid="uid://bxq3finp4gfep" path="res://Scenes/Player/player.gd" id="1_b1dbg"]
+[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_1agin"]
 [ext_resource type="Script" uid="uid://bq2rya8sinnf" path="res://Scenes/Player/paths.gd" id="2_8lsum"]
 [ext_resource type="Texture2D" uid="uid://btcmiq31qee7d" path="res://Scenes/Player/CharacterBody.png" id="2_pi5cj"]
+[ext_resource type="Resource" uid="uid://bscgcqlkl4i5i" path="res://Scenes/Player/player_sounds.tres" id="3_2jnj1"]
 [ext_resource type="Texture2D" uid="uid://dy0q7mppvj7j1" path="res://Scenes/Player/CharacterOutline.png" id="3_b0wk1"]
 [ext_resource type="Script" uid="uid://cxgx4xa4np0of" path="res://Scenes/Player/action_manager.gd" id="4_cguhm"]
 [ext_resource type="Script" uid="uid://boqrq2bt7pf5v" path="res://Scenes/Player/bounce_area.gd" id="4_d6e7m"]
@@ -12,11 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://ld64hwbce6bf" path="res://Scenes/Player/stop_manager.tscn" id="6_4no11"]
 [ext_resource type="Script" uid="uid://vpgyhxg8g8t4" path="res://Scenes/Player/hitstun_manager.gd" id="6_lv0e8"]
 [ext_resource type="Script" uid="uid://c6kakxwjhbf38" path="res://Scenes/Player/death_manager.gd" id="7_aqm4k"]
-[ext_resource type="AudioStream" uid="uid://ddmvud7r6r4ap" path="res://Scenes/Player/death.mp3" id="9_aqm4k"]
 [ext_resource type="Script" uid="uid://bavwj5rl8wew2" path="res://Scenes/Player/player_audio.gd" id="10_1agin"]
-[ext_resource type="AudioStream" uid="uid://d12a5q1fgxygm" path="res://Scenes/Player/hitsound.mp3" id="10_rukb4"]
 [ext_resource type="PackedScene" uid="uid://ete32krtenc4" path="res://Scenes/Weapons/Primary/crosshair.tscn" id="12_0h0ho"]
-[ext_resource type="PackedScene" uid="uid://bk432pjh3l74b" path="res://Scenes/Player/shield.tscn" id="12_2ahak"]
+[ext_resource type="PackedScene" uid="uid://bk432pjh3l74b" path="res://Scenes/Player/Shield/shield.tscn" id="12_2ahak"]
 [ext_resource type="SystemFont" uid="uid://25yexk2q7ssr" path="res://Misc/InterDisplayLight.tres" id="17_h8ma5"]
 [ext_resource type="Script" uid="uid://b77r2c5lue24w" path="res://Scenes/Player/damage_text.gd" id="17_rcvs5"]
 [ext_resource type="Script" uid="uid://1bmf2lndpaei" path="res://Scenes/Player/rich_text_hit.gd" id="18_eksi1"]
@@ -457,6 +457,11 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_b1dbg")
 
+[node name="EAEventBankMounter" type="Node" parent="." unique_id=279887784]
+script = ExtResource("2_1agin")
+_audio_bank_resource = ExtResource("3_2jnj1")
+metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
+
 [node name="InputSynchronizer" type="Node" parent="." unique_id=554876520]
 script = ExtResource("5_uow23")
 
@@ -513,10 +518,6 @@ explosiveness = 0.75
 randomness = 0.5
 process_material = SubResource("ParticleProcessMaterial_ks1b7")
 
-[node name="DeathSound" type="AudioStreamPlayer" parent="DeathManager" unique_id=524519735]
-stream = ExtResource("9_aqm4k")
-bus = &"EffectsBGMSidechain"
-
 [node name="DeathAnimTime" type="Timer" parent="DeathManager" unique_id=752512361]
 wait_time = 2.0
 one_shot = true
@@ -527,11 +528,6 @@ shape = SubResource("RectangleShape2D_2ahak")
 
 [node name="Audio" type="Node2D" parent="." unique_id=623764203]
 script = ExtResource("10_1agin")
-
-[node name="Hit" type="AudioStreamPlayer2D" parent="Audio" unique_id=709807897]
-stream = ExtResource("10_rukb4")
-volume_db = 10.0
-bus = &"Effects"
 
 [node name="BounceArea" type="Area2D" parent="." unique_id=1936910212]
 collision_layer = 2

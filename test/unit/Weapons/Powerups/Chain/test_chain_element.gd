@@ -9,9 +9,6 @@ var chain_element
 func before_each():
 	chain_element = load("res://Scenes/Weapons/Powerups/Chain/chain_element.tscn").instantiate()
 
-# TODO : mettre un délai où c'est actif et où ça
-# peut rediriger tous les projectiles sans cramer d'utilisations
-
 
 ##### TESTS #####
 func test_spawn():
@@ -50,6 +47,7 @@ func test_projectile_entered_not_destroyed():
 	# given
 	watch_signals(chain_element)
 	mock_game_root()
+	var event_audio = _mock_event_audio()
 	var projectile = mock_projectile()
 	chain_element.spawn(Vector2.ONE, Vector2.ZERO, 0)
 	await wait_process_frames(1)
@@ -60,7 +58,7 @@ func test_projectile_entered_not_destroyed():
 	assert_eq(projectile._direction, Vector2.ONE.normalized())
 	assert_called(counter, "decrease")
 	assert_signal_not_emitted(chain_element.destroyed)
-	assert_true(chain_element.hitsound.playing)
+	assert_called(event_audio, "play_2d", ["chain", chain_element, ""])
 	assert_true(chain_element.particles.emitting)
 
 
@@ -69,6 +67,7 @@ func test_projectile_entered_destroyed():
 	watch_signals(chain_element)
 	mock_game_root()
 	var projectile = mock_projectile()
+	var event_audio = _mock_event_audio()
 	chain_element.spawn(Vector2(2, 3), Vector2.ZERO, 0)
 	await wait_process_frames(1)
 	for _hit_idx in range(chain_element.counter.BASE_AMOUNT - 1):
@@ -78,7 +77,7 @@ func test_projectile_entered_destroyed():
 	chain_element.area_entered.emit(projectile)
 	# then
 	assert_eq(projectile._direction, Vector2(2, 3).normalized())
-	assert_true(chain_element.hitsound.playing)
+	assert_called(event_audio, "play_2d", ["chain", chain_element, ""])
 	assert_true(chain_element.particles.emitting)
 	assert_signal_not_emitted(chain_element.destroyed)
 	await wait_for_signal(chain_element.particles.finished, 1.0)
@@ -105,3 +104,10 @@ func mock_projectile():
 		load("res://test/unit/Weapons/Powerups/Common/projectile_mock.tscn").instantiate()
 	)
 	return projectile
+
+
+func _mock_event_audio():
+	var event_audio_mock = double(load("res://test/utils/event_audio_double.gd")).new()
+	stub(event_audio_mock, "play_2d").to_do_nothing()
+	chain_element._event_audio = event_audio_mock
+	return event_audio_mock

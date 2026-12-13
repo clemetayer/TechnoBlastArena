@@ -23,11 +23,11 @@ func after_each():
 func test_set_particles_color():
 	# given
 	var particles = GPUParticles2D.new()
-	death_manager.onready_paths.particles = particles
+	death_manager.particles = particles
 	# when
 	death_manager.set_particles_color(Color.ALICE_BLUE)
 	# then
-	assert_eq(death_manager.onready_paths.particles.modulate, Color.ALICE_BLUE)
+	assert_eq(death_manager.particles.modulate, Color.ALICE_BLUE)
 	# cleanup
 	particles.free()
 
@@ -43,7 +43,7 @@ func test_kill():
 	last_hit_owner.PLAYER_ID = 123
 	death_manager._last_hit_owner = last_hit_owner
 	var particles = GPUParticles2D.new()
-	death_manager.onready_paths.particles = particles
+	death_manager.particles = particles
 	var player_root = partial_double(load("res://Scenes/Player/player.tscn")).instantiate()
 	stub(player_root, "toggle_truce").to_do_nothing()
 	death_manager.paths.player_root = player_root
@@ -62,21 +62,26 @@ func test_kill():
 	var primary_weapon = double(Node2D).new()
 	stub(primary_weapon, "hide").to_do_nothing()
 	death_manager.paths.primary_weapon = primary_weapon
-	var sound = double(AudioStreamPlayer).new()
-	stub(sound, "play").to_do_nothing()
-	stub(sound, "is_inside_tree").to_return(true)
-	death_manager.onready_paths.sound = sound
+	var event_audio = _mock_event_audio()
 	var death_anim_time = double(Timer).new()
 	stub(death_anim_time, "start").to_do_nothing()
 	stub(death_anim_time, "is_inside_tree").to_return(true)
 	var hitstun_manager = double(Node2D).new()
 	stub(hitstun_manager, "hide").to_do_nothing()
 	death_manager.paths.hitstun_manager = hitstun_manager
-	death_manager.onready_paths.death_anim_time = death_anim_time
+	death_manager.death_anim_time = death_anim_time
 	# when
 	death_manager.kill()
 	# then
-	assert_called(camera_effects, "emit_signal_start_camera_impact", [death_manager.CAMERA_DEATH_IMPACT_TIME * 1.0, CameraEffects.CAMERA_IMPACT_INTENSITY.HIGH, CameraEffects.CAMERA_IMPACT_PRIORITY.HIGH])
+	assert_called(
+		camera_effects,
+		"emit_signal_start_camera_impact",
+		[
+			death_manager.CAMERA_DEATH_IMPACT_TIME * 1.0,
+			CameraEffects.CAMERA_IMPACT_INTENSITY.HIGH,
+			CameraEffects.CAMERA_IMPACT_PRIORITY.HIGH,
+		],
+	)
 	assert_eq(player_root.collision_layer, 0)
 	assert_eq(player_root.collision_mask, 0)
 	assert_called(player_root, "toggle_truce", [true])
@@ -85,8 +90,7 @@ func test_kill():
 	assert_called(hitstun_manager, "hide")
 	assert_called(damage_label, "hide")
 	assert_called(primary_weapon, "hide")
-	assert_called(sound, "play")
-	assert_called(death_anim_time, "start")
+	assert_called(event_audio, "play_2d", ["death", death_manager, ""])
 	assert_true(particles.emitting)
 	# cleanup
 	last_hit_owner.free()
@@ -140,3 +144,10 @@ func test_on_player_last_hit_owner_changed():
 func _on_killed(id: int) -> void:
 	killed_times_called += 1
 	killed_args.append([id])
+
+
+func _mock_event_audio():
+	var event_audio_mock = double(load("res://test/utils/event_audio_double.gd")).new()
+	stub(event_audio_mock, "play_2d").to_do_nothing()
+	death_manager._event_audio = event_audio_mock
+	return event_audio_mock

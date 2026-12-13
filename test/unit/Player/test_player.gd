@@ -362,7 +362,7 @@ var hit_params := [[false, 400, 400], [true, 400, 900.0], [true, 600, 999.0]]
 func test_hit_no_shield(params = use_parameters(hit_params)):
 	# given
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
-	var shield = double(load("res://Scenes/Player/shield.gd")).new()
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
 	stub(shield, "process_hit").to_return(Shield.HitResult.IGNORED)
 	paths.shield = shield
 	var stop_manager = double(load("res://Scenes/Player/stop_manager.gd")).new()
@@ -399,7 +399,7 @@ func test_hit_no_shield(params = use_parameters(hit_params)):
 
 func test_hit_shielded():
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
-	var shield = double(load("res://Scenes/Player/shield.gd")).new()
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
 	stub(shield, "process_hit").to_return(Shield.HitResult.SHIELDED)
 	paths.shield = shield
 	player.paths = paths
@@ -421,7 +421,7 @@ func test_hit_shielded():
 
 func test_hit_parried():
 	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
-	var shield = double(load("res://Scenes/Player/shield.gd")).new()
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
 	stub(shield, "process_hit").to_return(Shield.HitResult.PARRIED)
 	paths.shield = shield
 	player.paths = paths

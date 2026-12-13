@@ -20,7 +20,6 @@ var _bullet_dup_cnt := 0
 
 #==== ONREADY ====
 @onready var hitbox := $"Hitbox"
-@onready var audio := $"AudioStreamPlayer2D"
 @onready var collision := $"Hitbox/CollisionShape2D"
 @onready var sprite := $"Sprite2D"
 @onready var hit_effect := $"HitEffect"
@@ -62,14 +61,12 @@ func _duplicate_projectile_with_angle(
 
 func _handle_feedback() -> void:
 	hit_effect.emitting = true
-	audio.play()
+	EventAudio.play_2d("splitter", self)
 
 
 func _prepare_for_deletion() -> void:
 	collision.set_deferred("disabled", true)
 	sprite.hide()
-	if audio.playing:
-		await audio.finished
 	emit_signal("destroyed", self)
 	queue_free()
 

@@ -13,13 +13,11 @@ const MAX_DASHES := 3
 #---- STANDARD -----
 #==== PRIVATE ====
 var _init_ui_done := false # just to update the UI once on the first frame
+var _event_audio = EventAudio # for test purposes
 
 #==== ONREADY ====
-@onready var onready_paths := {
-	"reload_timer": $"ReloadDashTimer",
-	"dash_particles": $"DashParticles",
-	"sound": $"DashSound",
-}
+@onready var reload_timer := $"ReloadDashTimer"
+@onready var dash_particles := $"DashParticles"
 
 
 ##### PROCESSING #####
@@ -32,13 +30,13 @@ func _process(_delta):
 
 ##### PROTECTED METHODS #####
 func _emit_particles() -> void:
-	if onready_paths.dash_particles.emitting:
-		onready_paths.dash_particles.restart()
-	onready_paths.dash_particles.emitting = true
+	if dash_particles.emitting:
+		dash_particles.restart()
+	dash_particles.emitting = true
 
 
 func _play_sound() -> void:
-	onready_paths.sound.play()
+	_event_audio.play_2d("dash", self)
 
 
 ##### PUBLIC METHODS #####
@@ -49,8 +47,8 @@ func activate() -> void:
 		emit_signal("value_updated", DASHES_AVAILABLE)
 		_emit_particles()
 		_play_sound()
-		if onready_paths.reload_timer.is_stopped():
-			onready_paths.reload_timer.start()
+		if reload_timer.is_stopped():
+			reload_timer.start()
 
 
 ##### SIGNAL MANAGEMENT #####
@@ -58,4 +56,4 @@ func _on_reload_dash_timer_timeout():
 	DASHES_AVAILABLE += 1
 	emit_signal("value_updated", DASHES_AVAILABLE)
 	if DASHES_AVAILABLE < MAX_DASHES:
-		onready_paths.reload_timer.start()
+		reload_timer.start()

@@ -12,11 +12,11 @@ var idx: int
 #==== PRIVATE ====
 var _direction: Vector2
 var _active := false
+var _event_audio = EventAudio # for test purposes
 
 #==== ONREADY ====
 @onready var counter := $"ElementCounter"
 @onready var particles := $"HitEffect"
-@onready var hitsound := $"Hitsound"
 
 
 ##### PUBLIC METHODS #####
@@ -45,7 +45,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if GroupUtils.is_projectile(area):
 		area.change_direction(_direction)
 		if not _active and is_instance_valid(counter):
-			hitsound.play()
+			_event_audio.play_2d("chain", self)
 			particles.emitting = true
 			counter.decrease()
 			_active = true

@@ -28,6 +28,9 @@ var _parrying := false
 var _firing := false
 var _health := BASE_SHIELD_HEALTH
 var _regen_tween: Tween
+var _shield_loop_emitter: EventAudioAPI.AudioEmitter2D = null
+var _broken_shield_loop_emitter: EventAudioAPI.AudioEmitter2D = null
+var _event_audio = EventAudio # for test purposes
 
 #==== ONREADY ====
 @onready var paths := $"../Paths"
@@ -37,13 +40,6 @@ var _regen_tween: Tween
 @onready var broken_shield_particles := $"BrokenShieldParticles"
 @onready var broken_shield_anim_particles := $"BrokenShieldAnimParticles"
 @onready var broken_shield_regen_bar := $"BrokenShieldRegenBar"
-@onready var shield_sound := $"ShieldLoop"
-@onready var shield_absorbed_sound := $"ShieldHit"
-@onready var shield_break_sound := $"ShieldBreak"
-@onready var shield_broken_sound := $"ShieldBroken"
-@onready var shield_init_sound := $"ShieldInit"
-@onready var shield_regenerated_sound := $"ShieldRegenerated"
-@onready var parry_sound := $"ParrySound"
 
 
 ##### PUBLIC METHODS #####
@@ -59,7 +55,7 @@ func toggle_shielding(active: bool) -> void:
 func activate_parry() -> void:
 	if not _is_broken():
 		_parrying = true
-		shield_init_sound.play()
+		_event_audio.play_2d("shield_init", self)
 		parry_time_window.start()
 
 
@@ -79,18 +75,20 @@ func toggle_firing_disable(firing: bool) -> void:
 
 ##### PROTECTED METHODS #####
 func _handle_normal_shield(active: bool) -> void:
-	if not shield_sound.playing and _should_show_shield(active):
-		shield_sound.play()
-	elif not _should_show_shield(active):
-		shield_sound.stop()
+	if not _shield_loop_emitter and _should_show_shield(active):
+		_shield_loop_emitter = _event_audio.play_2d("shield_loop", self)
+	elif not _should_show_shield(active) and _shield_loop_emitter:
+		_event_audio.stop(_shield_loop_emitter)
+		_shield_loop_emitter = null
 	shield_particles.emitting = _should_show_shield(active)
 
 
 func _handle_broken_shield(active: bool) -> void:
-	if not shield_broken_sound.playing and _should_show_broken_shield(active):
-		shield_broken_sound.play()
-	elif not _should_show_broken_shield(active):
-		shield_broken_sound.stop()
+	if not _broken_shield_loop_emitter and _should_show_broken_shield(active):
+		_broken_shield_loop_emitter = _event_audio.play_2d("shield_broken", self)
+	elif not _should_show_broken_shield(active) and _broken_shield_loop_emitter:
+		_event_audio.stop(_broken_shield_loop_emitter)
+		_broken_shield_loop_emitter = null
 	broken_shield_particles.emitting = _should_show_broken_shield(active)
 
 
@@ -111,7 +109,7 @@ func _hit(hit_data: PlayerHitData) -> HitResult:
 func _parry(hit_data: PlayerHitData) -> HitResult:
 	paths.stop_manager.stop_for_duration(PARRY_STOP_TIME)
 	hit_data.parry_process.call(paths.player_root, paths.input_synchronizer.relative_aim_position)
-	parry_sound.play()
+	_event_audio.play_2d("parry", self)
 	return HitResult.PARRIED
 
 
@@ -119,7 +117,7 @@ func _shield(hit_data: PlayerHitData) -> HitResult:
 	if hit_data.owner == paths.player_root:
 		return HitResult.SHIELDED
 	_health = clampf(_health - hit_data.shield_damage, 0.0, BASE_SHIELD_HEALTH)
-	shield_absorbed_sound.play()
+	_event_audio.play_2d("shield_hit", self)
 	hit_data.shield_process.call()
 	if _health <= 0:
 		_shield_broken()
@@ -135,7 +133,7 @@ func _shield_broken() -> void:
 	broken_shield_regen_bar.value = 0
 	broken_shield_regen_bar.visible = true
 	broken_shield_anim_particles.emitting = true
-	shield_break_sound.play()
+	_event_audio.play_2d("shield_break", self)
 	if _regen_tween:
 		_regen_tween.kill()
 	_regen_tween = create_tween()
@@ -147,7 +145,7 @@ func _shield_broken() -> void:
 ##### SIGNAL MANAGEMENT #####
 func _on_shield_regenerated() -> void:
 	broken_shield_regen_bar.visible = false
-	shield_regenerated_sound.play()
+	_event_audio.play_2d("shield_regenerated", self)
 	_health = BASE_SHIELD_HEALTH
 
 

@@ -29,8 +29,6 @@ func test_update_ai():
 	visualisation.primary_weapon = primary_weapon
 	var movement_bonus = autofree(TextureRect.new())
 	visualisation.movement_bonus = movement_bonus
-	var powerup = autofree(TextureRect.new())
-	visualisation.powerup = powerup
 	var player_name = autofree(Label.new())
 	visualisation.player_name = player_name
 	# when
@@ -44,10 +42,6 @@ func test_update_ai():
 	assert_eq(
 		movement_bonus.texture.resource_path,
 		StaticMovementBonusHandler.get_icon_path(StaticMovementBonusHandler.handlers.DASH),
-	)
-	assert_eq(
-		powerup.texture.resource_path,
-		StaticPowerupHandler.get_icon_path(StaticPowerupHandler.handlers.SPLITTER),
 	)
 	assert_eq(player_name.text, "test")
 

@@ -21,11 +21,6 @@ func add_game_elements() -> void:
 	players.add_players()
 
 
-func spawn_powerup(powerup: Node) -> void:
-	powerup.name = "powerup_%d" % powerups.get_child_count()
-	powerups.call_deferred("add_child", powerup, true)
-
-
 func spawn_projectile(projectile: Node) -> void:
 	projectiles.call_deferred("add_child", projectile, true)
 

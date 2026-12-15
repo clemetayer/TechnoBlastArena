@@ -61,10 +61,6 @@ func update_movement(player_id: int, value) -> void:
 	game_ui.update_movement(player_id, value)
 
 
-func update_powerup(player_id: int, value) -> void:
-	game_ui.update_powerup(player_id, value)
-
-
 func update_lives(idx: int, lives: int) -> void:
 	game_ui.update_lives(idx, lives)
 

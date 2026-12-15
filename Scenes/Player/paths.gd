@@ -8,7 +8,6 @@ extends Node
 @export var DAMAGE_LABEL_PATH: NodePath
 @export var SHIELD_PATH: NodePath
 @export var BOUNCE_AREA_PATH: NodePath
-@export var POWERUP_COOLDOWN_PATH: NodePath
 @export var INPUT_SYNCHRONIZER_PATH: NodePath
 @export var HITSTUN_TIMER_PATH: NodePath
 @export var ANIMATION_PLAYER_PATH: NodePath
@@ -29,13 +28,11 @@ extends Node
 #==== PUBLIC ====
 var primary_weapon
 var movement_bonus
-var powerup_manager
 var action_handler
 @onready var player_root := get_node(PLAYER_ROOT_PATH)
 @onready var damage_label := get_node(DAMAGE_LABEL_PATH)
 @onready var shield := get_node(SHIELD_PATH)
 @onready var bounce_area := get_node(BOUNCE_AREA_PATH)
-@onready var powerup_cooldown := get_node(POWERUP_COOLDOWN_PATH)
 @onready var input_synchronizer := get_node(INPUT_SYNCHRONIZER_PATH)
 @onready var hitstun_timer := get_node(HITSTUN_TIMER_PATH)
 @onready var animation_player := get_node(ANIMATION_PLAYER_PATH)

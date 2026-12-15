@@ -57,11 +57,6 @@ func init_game_elements(time: int) -> void:
 	_init_start_game_animation()
 
 
-func spawn_powerup(powerup: Node) -> void:
-	powerup.name = "powerup_%d" % powerups.get_child_count()
-	powerups.add_child(powerup, true)
-
-
 func spawn_projectile(projectile: Node) -> void:
 	projectiles.call_deferred("add_child", projectile)
 
@@ -112,10 +107,6 @@ func _on_players_lives_updated(player_id: int, new_value: int) -> void:
 
 func _on_players_movement_updated(player_id: int, value) -> void:
 	ui.update_movement(player_id, value)
-
-
-func _on_players_powerup_updated(player_id: int, value) -> void:
-	ui.update_powerup(player_id, value)
 
 
 func _on_players_game_message_triggered(message: String) -> void:

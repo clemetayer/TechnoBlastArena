@@ -25,7 +25,6 @@ func _handle_actions() -> void:
 	_handle_fire()
 	_handle_movement_bonus()
 	_handle_shield()
-	_handle_powerup()
 
 
 func _handle_direction() -> void:
@@ -68,11 +67,6 @@ func _handle_shield() -> void:
 	if _is_action_just_active(_action_handler_base.actions.SHIELD):
 		paths.shield.activate_parry()
 	paths.shield.toggle_shielding(_is_action_active(_action_handler_base.actions.SHIELD))
-
-
-func _handle_powerup() -> void:
-	if _is_action_just_active(_action_handler_base.actions.POWERUP):
-		paths.powerup_manager.use()
 
 
 # mostly to improve readability

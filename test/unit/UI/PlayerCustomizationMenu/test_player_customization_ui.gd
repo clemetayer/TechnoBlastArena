@@ -119,22 +119,6 @@ func test_movement_bonus_changed(params = use_parameters(movement_bonus_changed_
 	assert_true(ui.main_window.visible)
 
 
-var powerup_change_triggered_params := [[true], [false]]
-
-
-func test_powerup_change_triggered(params = use_parameters(powerup_change_triggered_params)):
-	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
-	var menus = mock_menus()
-	stub(menus, "open_powerup").to_do_nothing()
-	# when
-	ui.player_config_display.powerup_change_requested.emit()
-	# then
-	assert_called(menus, "open_powerup")
-	assert_eq(ui.main_window.visible, not is_small)
-
-
 func test_main_color_changed():
 	# given
 	assert_true(

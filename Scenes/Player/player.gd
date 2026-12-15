@@ -8,8 +8,6 @@ signal killed(id: int)
 @warning_ignore("unused_signal")
 signal movement_updated(id: int, value)
 @warning_ignore("unused_signal")
-signal powerup_updated(id: int, value)
-@warning_ignore("unused_signal")
 signal game_message_triggered(id: int)
 signal damage_received(old_damage: float, new_damage: float, knockback: Vector2)
 signal last_hit_owner_changed(hit_owner: Node2D)
@@ -128,7 +126,7 @@ func toggle_movement(active: bool) -> void:
 	_movement_stopped = not active
 
 
-# Activates the player's abilities (fire, powerup, movement). Especially usefull waiting for the game startup screen to end
+# Activates the player's abilities (fire, movement). Especially usefull waiting for the game startup screen to end
 func toggle_abilities(active: bool) -> void:
 	if not _truce_active:
 		abilities_toggled.emit(active)

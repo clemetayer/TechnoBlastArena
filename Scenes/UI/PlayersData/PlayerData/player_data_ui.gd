@@ -5,7 +5,6 @@ extends Control
 ##### VARIABLES #####
 #---- CONSTANTS -----
 const MOVEMENT_UI_COLOR := Color.YELLOW
-const POWERUP_UI_COLOR := Color.CYAN
 const LIVES_UI_COLOR := Color.RED
 
 #---- EXPORTS -----

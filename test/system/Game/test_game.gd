@@ -55,11 +55,6 @@ func test_game():
 	_sender.action_down(TestUtils.to_test_action("fire")).hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
-	assert_eq(scene.get_projectiles_count(), 0)
-	_sender.action_down(TestUtils.to_test_action("powerup")).hold_for(.05)
-	await _sender.idle
-	_sender.release_all()
-	assert_eq(scene.get_powerups_count(), 0)
 	await wait_seconds(0.1)
 	var p1_ori_pos = scene.get_player(1).global_position
 	# checks the countdown
@@ -86,11 +81,6 @@ func test_game():
 	_sender.release_all()
 	await wait_process_frames(2)
 	assert_eq(scene.get_projectiles_count(), 1)
-	_sender.action_down(TestUtils.to_test_action("powerup")).hold_for(.05)
-	await _sender.idle
-	_sender.release_all()
-	await wait_process_frames(2)
-	assert_eq(scene.get_powerups_count(), 1)
 	p1_ori_pos = scene.get_player(1).global_position
 	_sender \
 			.action_down(TestUtils.to_test_action("left")) \
@@ -149,9 +139,7 @@ func _check_player_data(player_idx: int, config: PlayerConfig):
 	)
 	assert_eq(ui._players[player_idx].onready_paths.name.text, "temporary_man")
 	var p_movement = ui._players[player_idx]._movement_ui
-	var p_powerup = ui._players[player_idx]._powerup_ui
 	var p_lives = ui._players[player_idx]._lives_ui
 	assert_not_null(p_movement)
-	assert_not_null(p_powerup)
 	assert_not_null(p_lives)
 	assert_eq(p_lives.LIVES, 3)

@@ -39,10 +39,6 @@ func test_update_player():
 		display.movement_bonus.icon.resource_path,
 		StaticMovementBonusHandler.get_icon_path(StaticMovementBonusHandler.handlers.DASH),
 	)
-	assert_eq(
-		display.powerup.icon.resource_path,
-		StaticPowerupHandler.get_icon_path(StaticPowerupHandler.handlers.SPLITTER),
-	)
 
 
 var set_size_params := [[true], [false]]
@@ -70,15 +66,6 @@ func test_press_primary_weapon_sends_signal():
 	display.primary_weapon.pressed.emit()
 	# then
 	assert_signal_emitted(display.primary_weapon_change_requested)
-
-
-func test_press_powerup_sends_signal():
-	# given
-	watch_signals(display)
-	# when
-	display.powerup.pressed.emit()
-	# then
-	assert_signal_emitted(display.powerup_change_requested)
 
 
 func test_press_movement_bonus_sends_signal():

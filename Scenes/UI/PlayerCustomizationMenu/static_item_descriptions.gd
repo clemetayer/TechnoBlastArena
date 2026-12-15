@@ -27,17 +27,6 @@ const MOVEMENT_BONUS := {
 	},
 }
 
-const POWERUPS := {
-	StaticPowerupHandler.handlers.SPLITTER: {
-		"name": "Splitter",
-		"description": "Splits a projectile in a spread of smaller variant. Usefull to cover a large area.",
-	},
-	StaticPowerupHandler.handlers.CHAIN: {
-		"name": "Chain",
-		"description": "Redirects a projectile when interacting with it, either to the last aim direction or to the next chain element",
-	},
-}
-
 
 ##### PUBLIC METHODS #####
 static func get_primary_weapons_descriptions() -> Array:
@@ -46,10 +35,6 @@ static func get_primary_weapons_descriptions() -> Array:
 
 static func get_movement_bonus_descriptions() -> Array:
 	return _get_descriptions_generic(MOVEMENT_BONUS, StaticMovementBonusHandler)
-
-
-static func get_powerups_descriptions() -> Array:
-	return _get_descriptions_generic(POWERUPS, StaticPowerupHandler)
 
 
 ##### PROTECTED METHODS #####

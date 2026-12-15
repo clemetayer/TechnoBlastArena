@@ -129,11 +129,6 @@ func _on_player_config_display_name_changed(new_name: String) -> void:
 	main_window.show()
 
 
-func _on_player_config_display_powerup_change_requested() -> void:
-	menus.open_powerup()
-	main_window.visible = not IS_SMALL
-
-
 func _on_player_config_display_primary_weapon_change_requested() -> void:
 	menus.open_primary_weapon()
 	main_window.visible = not IS_SMALL

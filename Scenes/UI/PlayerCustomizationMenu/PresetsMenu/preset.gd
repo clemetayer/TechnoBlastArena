@@ -15,7 +15,6 @@ var _preset_path: String
 @onready var name_label := $"Button/VBoxContainer/Elements/Name"
 @onready var primary_weapon := $"Button/VBoxContainer/Elements/PrimaryWeapon"
 @onready var movement_bonus := $"Button/VBoxContainer/Elements/MovementBonus"
-@onready var powerup := $"Button/VBoxContainer/Elements/Powerup"
 @onready var level := $"Button/VBoxContainer/Elements/AILevel"
 @onready var sprite := $"Button/VBoxContainer/Elements/Sprite"
 @onready var delete_button := $"RemoveButton"

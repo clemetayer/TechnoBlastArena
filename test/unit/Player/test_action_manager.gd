@@ -27,7 +27,6 @@ func test_handle_actions():
 	stub(action_manager, "_handle_fire").to_do_nothing()
 	stub(action_manager, "_handle_movement_bonus").to_do_nothing()
 	stub(action_manager, "_handle_shield").to_do_nothing()
-	stub(action_manager, "_handle_powerup").to_do_nothing()
 	# when
 	action_manager._handle_actions()
 	# then
@@ -37,7 +36,6 @@ func test_handle_actions():
 	assert_called(action_manager, "_handle_fire")
 	assert_called(action_manager, "_handle_movement_bonus")
 	assert_called(action_manager, "_handle_shield")
-	assert_called(action_manager, "_handle_powerup")
 
 
 var handle_direction_params := [
@@ -193,28 +191,6 @@ func test_handle_parry():
 	# then
 	assert_called(shield, "toggle_shielding", [true])
 	assert_called(shield, "activate_parry")
-
-
-var handle_powerup_params := [[true], [false]]
-
-
-func test_handle_powerup(params = use_parameters(handle_powerup_params)):
-	# given
-	stub(action_manager, "_is_action_just_active").to_return(params[0])
-	var powerup_manager = double(load("res://Scenes/Weapons/Powerups/Splitter/splitter_manager.gd")).new()
-	stub(powerup_manager, "use").to_do_nothing()
-	var paths = load("res://Scenes/Player/paths.gd").new()
-	paths.powerup_manager = powerup_manager
-	action_manager.paths = paths
-	# when
-	action_manager._handle_powerup()
-	# then
-	if params[0]:
-		assert_called(powerup_manager, "use")
-	else:
-		assert_not_called(powerup_manager, "use")
-	# cleanup
-	paths.free()
 
 
 var is_action_active_params = [[true], [false]]

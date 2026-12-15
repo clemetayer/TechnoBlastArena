@@ -18,13 +18,14 @@ func after_each():
 ##### TESTS #####
 func test_init():
 	# given
-	var mock_player_data = partial_double(load("res://Scenes/UI/PlayersData/PlayerData/player_data_ui.gd")).new()
+	var mock_player_data = partial_double(
+		load("res://Scenes/UI/PlayersData/PlayerData/player_data_ui.gd")
+	).new()
 	stub(mock_player_data, "_clean").to_do_nothing()
 	stub(mock_player_data, "_init_sprites").to_do_nothing()
 	stub(mock_player_data, "_init_player_outline").to_do_nothing()
 	stub(mock_player_data, "_init_movement").to_do_nothing()
 	stub(mock_player_data, "_add_h_separator").to_do_nothing()
-	stub(mock_player_data, "_init_powerup").to_do_nothing()
 	stub(mock_player_data, "_init_lives").to_do_nothing()
 	stub(mock_player_data, "_init_name").to_do_nothing()
 	var sprites = SpriteCustomizationResource.new()
@@ -40,31 +41,21 @@ func test_init():
 	assert_called(mock_player_data, "_init_player_outline", [1])
 	assert_called(mock_player_data, "_init_movement", [1])
 	assert_called(mock_player_data, "_add_h_separator")
-	assert_called(mock_player_data, "_init_powerup", [2])
 	assert_called(mock_player_data, "_init_lives", [3])
 	assert_called(mock_player_data, "_init_name", ["Funky Franklin"])
 
 
 func test_update_movement():
 	# given
-	var movement_ui = double(load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")).new()
+	var movement_ui = double(
+		load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")
+	).new()
 	stub(movement_ui, "set_value")
 	player_data._movement_ui = movement_ui
 	# when
 	player_data.update_movement(2)
 	# then
 	assert_called(movement_ui, "set_value", [2])
-
-
-func test_update_powerup():
-	# given
-	var powerup_ui = double(load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")).new()
-	stub(powerup_ui, "set_value")
-	player_data._powerup_ui = powerup_ui
-	# when
-	player_data.update_powerup(2)
-	# then
-	assert_called(powerup_ui, "set_value", [2])
 
 
 func test_update_lives():
@@ -138,21 +129,6 @@ func test_init_movement():
 	important_data.free()
 
 
-func test_init_powerup():
-	# given
-	var important_data = Node2D.new()
-	add_child(important_data)
-	wait_for_signal(important_data.tree_entered, 0.25)
-	player_data.important_data = important_data
-	# when
-	player_data._init_powerup(StaticPowerupHandler.handlers.SPLITTER)
-	# then
-	assert_eq(important_data.get_child_count(), 1)
-	assert_not_null(player_data._powerup_ui)
-	# cleanup
-	important_data.free()
-
-
 func test_init_lives():
 	# given
 	var important_data = Node2D.new()
@@ -182,7 +158,9 @@ func test_init_name():
 
 func test_on_movement_update_ui():
 	# given
-	var movement_ui = double(load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")).new()
+	var movement_ui = double(
+		load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")
+	).new()
 	stub(movement_ui, "set_value").to_do_nothing()
 	player_data._movement_ui = movement_ui
 	# when
@@ -193,7 +171,9 @@ func test_on_movement_update_ui():
 
 func test_init_player_outline():
 	# given
-	var player_indicator = double(load("res://Scenes/UI/PlayersData/PlayerData/player_indicator_outline.gd")).new()
+	var player_indicator = double(
+		load("res://Scenes/UI/PlayersData/PlayerData/player_indicator_outline.gd")
+	).new()
 	stub(player_indicator, "set_player_color").to_do_nothing()
 	player_data.player_indicator = player_indicator
 	# when

@@ -30,7 +30,6 @@ func test_set_preset():
 	assert_eq(preset.name_label.text, "name")
 	assert_not_null(preset.primary_weapon.texture)
 	assert_not_null(preset.movement_bonus.texture)
-	assert_not_null(preset.powerup.texture)
 	assert_called(sprite, "update_sprite", [config.SPRITE_CUSTOMIZATION])
 	assert_false(preset.level.visible)
 	assert_eq(preset.tooltip_description.text, config.DESCRIPTION)

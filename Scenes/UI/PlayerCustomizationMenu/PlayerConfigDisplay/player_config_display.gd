@@ -4,7 +4,6 @@ extends VBoxContainer
 
 ##### SIGNALS #####
 signal primary_weapon_change_requested
-signal powerup_change_requested
 signal movement_bonus_change_requested
 signal name_changed(new_name: String)
 signal main_color_changed(color: Color)
@@ -26,7 +25,6 @@ const NAME_FONT_SIZE_BIG := 32
 @onready var name_edit := $"Name"
 @onready var player_sprite_config := $"Player"
 @onready var primary_weapon := $"Weapons/Primary"
-@onready var powerup := $"Weapons/Powerup"
 @onready var movement_bonus := $"Weapons/MovementBonus"
 
 

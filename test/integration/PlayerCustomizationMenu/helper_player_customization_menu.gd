@@ -365,22 +365,6 @@ func select_movement_bonus(idx: int) -> void:
 	_get_menus().menus_in_popups.movement_bonus.items.get_child(idx).pressed.emit()
 
 
-func open_powerup_menu() -> void:
-	_get_player_config_diplay().powerup.pressed.emit()
-
-
-func is_powerup_menu_visible() -> bool:
-	return _get_menus().popup_menus_root.powerup.visible
-
-
-func get_powerup_item_grid_element(idx: int) -> ItemGridMenuElement:
-	return _get_menus().menus_in_popups.powerup.items.get_child(idx)._data
-
-
-func select_powerup(idx: int) -> void:
-	_get_menus().menus_in_popups.powerup.items.get_child(idx).pressed.emit()
-
-
 func _get_player_customization_ui() -> Node:
 	return _menu.player_customization_ui
 

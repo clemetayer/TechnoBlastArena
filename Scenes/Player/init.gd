@@ -23,7 +23,6 @@ func initialize(config: PlayerConfig) -> void:
 	paths.player_root.abilities_toggled.connect(paths.primary_weapon._on_player_abilities_toggled)
 	paths.movement_bonus = StaticMovementBonusHandler.get_handler(MOVEMENT_BONUS_HANDLER)
 	paths.player_root.abilities_toggled.connect(paths.movement_bonus._on_player_abilities_toggled)
-	paths.player_root.abilities_toggled.connect(paths.powerup_manager._on_player_abilities_toggled)
 	paths.input_synchronizer.set_action_handler(ACTION_HANDLER, config.DEVICE_ID)
 	paths.movement_bonus.player = paths.player_root
 	paths.primary_weapon.projectile_owner = paths.player_root
@@ -31,7 +30,6 @@ func initialize(config: PlayerConfig) -> void:
 	paths.primary_weapon.owner_color = RuntimeUtils.PLAYER_INDICATOR_COLORS[
 		paths.player_root.PLAYER_ID
 	]
-	paths.powerup_manager.player_paths = paths
 	paths.hitstun_manager.set_trail_color(
 		RuntimeUtils.PLAYER_INDICATOR_COLORS[paths.player_root.PLAYER_ID]
 	)
@@ -43,14 +41,8 @@ func initialize(config: PlayerConfig) -> void:
 	paths.hit_particles.init(config.SPRITE_CUSTOMIZATION.OUTLINE_COLOR)
 	paths.player_root.add_child(paths.primary_weapon)
 	paths.player_root.add_child(paths.movement_bonus)
-	paths.player_root.add_child(paths.powerup_manager)
 	paths.movement_bonus.connect(
 		"value_updated",
 		func(value):
 			paths.player_root.emit_signal("movement_updated", paths.player_root.PLAYER_ID, value),
-	)
-	paths.powerup_manager.connect(
-		"value_updated",
-		func(value):
-			paths.player_root.emit_signal("powerup_updated", paths.player_root.PLAYER_ID, value),
 	)

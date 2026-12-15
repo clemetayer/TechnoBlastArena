@@ -169,24 +169,6 @@ func test_movement_bonus() -> void:
 	assert_false(helper.is_movement_bonus_menu_visible(item))
 
 
-func test_powerup() -> void:
-	# given
-	var items = helper.get_player_selection_items()
-	var item = items[0]
-	# when
-	helper.add_player_on_item(item)
-	helper.select_powerup_menu(item)
-	await wait_process_frames(3)
-	# then
-	assert_true(helper.is_powerup_menu_visible(item))
-	# when
-	helper.select_powerup(0, item)
-	# then
-	assert_true(helper.is_powerup_selected(StaticPowerupHandler.handlers.SPLITTER, item))
-	assert_true(helper.is_user_menu_visible(item))
-	assert_false(helper.is_powerup_menu_visible(item))
-
-
 func test_start_game():
 	# given
 	watch_signals(scene)

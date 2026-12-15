@@ -24,7 +24,10 @@ func test_init_game_ui():
 	player_1_config.ELIMINATION_TEXT = "player_1"
 	var player_2_config = PlayerConfig.new()
 	player_2_config.ELIMINATION_TEXT = "player_2"
-	var players_data = { 1: { "config": player_1_config, "lives": 5 }, 2: { "config": player_2_config, "lives": 10 } }
+	var players_data = {
+		1: { "config": player_1_config, "lives": 5 },
+		2: { "config": player_2_config, "lives": 10 },
+	}
 	var mock_game_ui = double(load("res://Scenes/UI/PlayersData/players_data_ui.gd")).new()
 	stub(mock_game_ui, "add_player").to_do_nothing()
 	stub(mock_game_ui, "update_lives").to_do_nothing()
@@ -49,7 +52,10 @@ func test_init_game_ui():
 func test_init_chronometer():
 	# given
 	var game_time = 30.0
-	var mock_chronometer = double(load("res://Scenes/UI/Chronometer/chronometer.gd"), DOUBLE_STRATEGY.INCLUDE_NATIVE).new()
+	var mock_chronometer = double(
+		load("res://Scenes/UI/Chronometer/chronometer.gd"),
+		DOUBLE_STRATEGY.INCLUDE_NATIVE,
+	).new()
 	stub(mock_chronometer, "start_timer").to_do_nothing()
 	ui.chronometer = mock_chronometer
 	# when
@@ -61,7 +67,9 @@ func test_init_chronometer():
 
 func test_init_screen_game_message():
 	# given
-	var mock_screen_message = double(load("res://Scenes/UI/ScreenGameMessage/screen_game_message.gd")).new()
+	var mock_screen_message = double(
+		load("res://Scenes/UI/ScreenGameMessage/screen_game_message.gd")
+	).new()
 	stub(mock_screen_message, "init").to_do_nothing()
 	ui.screen_message = mock_screen_message
 	# when
@@ -84,19 +92,6 @@ func test_update_movement():
 	assert_called(mock_game_ui, "update_movement", [1, 10.0])
 
 
-func test_update_powerup():
-	# given
-	var player_id = 1
-	var value = 10.0
-	var mock_game_ui = double(load("res://Scenes/UI/PlayersData/players_data_ui.gd")).new()
-	stub(mock_game_ui, "update_powerup").to_do_nothing()
-	ui.game_ui = mock_game_ui
-	# when
-	ui.update_powerup(player_id, value)
-	# then
-	assert_called(mock_game_ui, "update_powerup", [1, 10.0])
-
-
 func test_update_lives():
 	# given
 	var player_id = 1
@@ -114,27 +109,42 @@ func test_display_message():
 	# given
 	var message = "Hello, World!"
 	var display_all_characters = true
-	var mock_screen_message = double(load("res://Scenes/UI/ScreenGameMessage/screen_game_message.gd")).new()
+	var mock_screen_message = double(
+		load("res://Scenes/UI/ScreenGameMessage/screen_game_message.gd")
+	).new()
 	stub(mock_screen_message, "display_message").to_do_nothing()
 	ui.screen_message = mock_screen_message
 	# when
 	ui.display_message(message, display_all_characters)
 	# then
-	assert_called(mock_screen_message, "display_message", [message, ui.PLAYER_GAME_MESSAGE_DURATION, display_all_characters])
+	assert_called(
+		mock_screen_message,
+		"display_message",
+		[message, ui.PLAYER_GAME_MESSAGE_DURATION, display_all_characters],
+	)
 
 
 func test_reset():
 	# given
-	var mock_game_ui = double(load("res://Scenes/UI/PlayersData/players_data_ui.gd"), DOUBLE_STRATEGY.INCLUDE_NATIVE).new()
+	var mock_game_ui = double(
+		load("res://Scenes/UI/PlayersData/players_data_ui.gd"),
+		DOUBLE_STRATEGY.INCLUDE_NATIVE,
+	).new()
 	stub(mock_game_ui, "clean").to_do_nothing()
 	stub(mock_game_ui, "hide").to_do_nothing()
 	ui.game_ui = mock_game_ui
 	ui._pause_enabled = true
-	var mock_chronometer = double(load("res://Scenes/UI/Chronometer/chronometer.gd"), DOUBLE_STRATEGY.INCLUDE_NATIVE).new()
+	var mock_chronometer = double(
+		load("res://Scenes/UI/Chronometer/chronometer.gd"),
+		DOUBLE_STRATEGY.INCLUDE_NATIVE,
+	).new()
 	stub(mock_chronometer, "hide").to_do_nothing()
 	stub(mock_chronometer, "reset_timer")
 	ui.chronometer = mock_chronometer
-	var mock_screen_message = double(load("res://Scenes/UI/ScreenGameMessage/screen_game_message.gd"), DOUBLE_STRATEGY.INCLUDE_NATIVE).new()
+	var mock_screen_message = double(
+		load("res://Scenes/UI/ScreenGameMessage/screen_game_message.gd"),
+		DOUBLE_STRATEGY.INCLUDE_NATIVE,
+	).new()
 	stub(mock_screen_message, "hide").to_do_nothing()
 	ui.screen_message = mock_screen_message
 	# when
@@ -158,10 +168,7 @@ func test_on_chronometer_time_over():
 	assert_signal_emitted(ui.time_over)
 
 
-var pause_pressed_params := [
-	[true],
-	[false],
-]
+var pause_pressed_params := [[true], [false]]
 
 
 func test_pause_pressed(params = use_parameters(pause_pressed_params)):

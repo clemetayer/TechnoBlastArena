@@ -49,17 +49,6 @@ func test_update_movement():
 	assert_called(player_data, "update_movement", [2])
 
 
-func test_update_powerup():
-	# given
-	var player_data = double(load("res://Scenes/UI/PlayersData/PlayerData/player_data_ui.gd")).new()
-	stub(player_data, "update_powerup").to_do_nothing()
-	pdui._players = { 1: player_data }
-	# when
-	pdui.update_powerup(1, 2)
-	# then
-	assert_called(player_data, "update_powerup", [2])
-
-
 func test_update_lives():
 	# given
 	var player_data = double(load("res://Scenes/UI/PlayersData/PlayerData/player_data_ui.gd")).new()

@@ -14,7 +14,6 @@ blackboard = {
 "opponents": [],
 "shield": false,
 "player": null,
-"powerup_triggered": false,
 "projectiles": [],
 "relative_aim_position": Vector2(0, 0),
 "target": null

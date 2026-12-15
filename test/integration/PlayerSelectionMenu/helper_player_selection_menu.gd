@@ -103,10 +103,6 @@ func get_ai_movement_bonus_image_path(item: Node) -> String:
 	return item.ai_menu.visualisation.movement_bonus.texture.resource_path
 
 
-func get_ai_powerup_image_path(item: Node) -> String:
-	return item.ai_menu.visualisation.powerup.texture.resource_path
-
-
 func remove_ai_player_on_item(item: Node) -> void:
 	item.ai_menu.quit.emit()
 

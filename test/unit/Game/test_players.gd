@@ -92,7 +92,6 @@ func test_add_players():
 		assert_eq(player.global_position, players._spawn_positions[player_idx - 1])
 		assert_true(player.is_connected("killed", players._on_player_killed))
 		assert_true(player.is_connected("movement_updated", players._on_player_movement_updated))
-		assert_true(player.is_connected("powerup_updated", players._on_player_powerup_updated))
 		assert_true(
 			player.is_connected("game_message_triggered", players._on_player_game_message_triggered)
 		)
@@ -146,7 +145,6 @@ func test_spawn_player():
 	assert_eq(player.global_position, Vector2.LEFT)
 	assert_true(player.is_connected("killed", players._on_player_killed))
 	assert_true(player.is_connected("movement_updated", players._on_player_movement_updated))
-	assert_true(player.is_connected("powerup_updated", players._on_player_powerup_updated))
 	assert_true(
 		player.is_connected("game_message_triggered", players._on_player_game_message_triggered)
 	)
@@ -218,15 +216,6 @@ func test_on_player_movement_updated():
 	players._on_player_movement_updated(1, 2)
 	# then
 	assert_signal_emitted_with_parameters(players.movement_updated, [1, 2])
-
-
-func test_on_player_powerup_updated():
-	# given
-	watch_signals(players)
-	# when
-	players._on_player_powerup_updated(2, 0.5)
-	# then
-	assert_signal_emitted_with_parameters(players.powerup_updated, [2, 0.5])
 
 
 func test_on_player_game_message_triggered():

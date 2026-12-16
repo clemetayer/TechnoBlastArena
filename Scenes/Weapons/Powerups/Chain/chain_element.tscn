@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckj66x26f18r1" path="res://Scenes/Weapons/Powerups/Chain/chain_element.gd" id="1_chig6"]
 [ext_resource type="Texture2D" uid="uid://bpqjiwsa2fguq" path="res://Scenes/Weapons/Powerups/Chain/chain.png" id="1_synsp"]
-[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_xixxf"]
+[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_xixxf"]
 [ext_resource type="PackedScene" uid="uid://brq6ebswtuvyu" path="res://Scenes/Weapons/Powerups/Common/element_counter.tscn" id="3_15frg"]
 [ext_resource type="Resource" uid="uid://0t41jkxwl0mm" path="res://Scenes/Weapons/Powerups/powerup_sounds.tres" id="3_vxkh3"]
 
@@ -41,7 +41,6 @@ script = ExtResource("1_chig6")
 [node name="EAEventBankMounter" type="Node" parent="." unique_id=297340483]
 script = ExtResource("2_xixxf")
 _audio_bank_resource = ExtResource("3_vxkh3")
-metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1676459636]
 texture = ExtResource("1_synsp")

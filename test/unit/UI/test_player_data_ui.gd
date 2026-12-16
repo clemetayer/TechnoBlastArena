@@ -34,7 +34,7 @@ func test_init():
 	sprites.EYES_TEXTURE_PATH = "res://Scenes/Player/Eyes/eyes_1.PNG"
 	sprites.MOUTH_TEXTURE_PATH = "res://Scenes/Player/Mouth/mouth_1.PNG"
 	# when
-	mock_player_data.init(sprites, 1, 2, "Funky Franklin", 1, 3)
+	mock_player_data.init(sprites, 1, "Funky Franklin", 1, 3)
 	# then
 	assert_called(mock_player_data, "_clean")
 	assert_called(mock_player_data, "_init_sprites", [sprites])

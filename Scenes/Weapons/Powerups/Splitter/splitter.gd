@@ -12,6 +12,9 @@ const PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER := 1.2
 const PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER := 1.2
 const MAX_BULLETS_DUPLICATED := 32 # To prevent silly players to try to put 5 splitters next to each other to spawn about 759375 projectiles and crash the game
 
+#---- EXPORTS -----
+@export var LIVES := -1 # Negative for infinite amount
+
 #---- STANDARD -----
 #==== PRIVATE ====
 var _whitelist := [] # to avoid duplicating too much (with the fresh new projectiles for instance)
@@ -25,6 +28,16 @@ var _bullet_dup_cnt := 0
 @onready var hit_effect := $"HitEffect"
 @onready var counter := $"ElementCounter"
 @onready var bullet_count_reset_timer := $"BulletCountReset"
+
+
+##### PROCESSING #####
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	if LIVES > 0:
+		counter.set_amount(LIVES)
+		counter.empty.connect(_on_element_counter_empty)
+		return
+	counter.queue_free()
 
 
 ##### PROTECTED METHODS #####
@@ -67,7 +80,7 @@ func _handle_feedback() -> void:
 func _prepare_for_deletion() -> void:
 	collision.set_deferred("disabled", true)
 	sprite.hide()
-	emit_signal("destroyed", self)
+	destroyed.emit()
 	queue_free()
 
 

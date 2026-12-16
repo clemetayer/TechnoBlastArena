@@ -148,9 +148,6 @@ script = ExtResource("7_2vowc")
 [node name="Projectiles" type="CanvasLayer" parent="." unique_id=2105240968]
 follow_viewport_enabled = true
 
-[node name="Powerups" type="CanvasLayer" parent="." unique_id=45588036]
-follow_viewport_enabled = true
-
 [node name="Background" type="Node" parent="." unique_id=1363262849]
 script = ExtResource("10_a6ftd")
 

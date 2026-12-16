@@ -55,10 +55,6 @@ func test_intro():
 	await _sender.idle
 	_sender.release_all()
 	assert_eq(scene.get_projectiles_count(), 0)
-	_sender.action_down(TestUtils.to_test_action("powerup")).hold_for(.05)
-	await _sender.idle
-	_sender.release_all()
-	assert_eq(scene.get_powerups_count(), 0)
 	var p1_ori_pos = scene.get_player(1).global_position
 	_sender \
 			.action_down(TestUtils.to_test_action("left")) \
@@ -94,11 +90,6 @@ func test_intro():
 	_sender.release_all()
 	await wait_process_frames(2)
 	assert_eq(scene.get_projectiles_count(), 1)
-	_sender.action_down(TestUtils.to_test_action("powerup")).hold_for(.05)
-	await _sender.idle
-	_sender.release_all()
-	await wait_process_frames(2)
-	assert_eq(scene.get_powerups_count(), 1)
 	p1_ori_pos = scene.get_player(1).global_position
 	_sender \
 			.action_down(TestUtils.to_test_action("left")) \

@@ -2,15 +2,14 @@ extends Node2D
 # powerup that redirects a projectile when entering
 
 ##### SIGNALS #####
-signal destroyed(idx: int)
+signal destroyed()
 
 ##### VARIABLES #####
-#---- STANDARD -----
-#==== PUBLIC ====
-var idx: int
+#---- EXPORTS -----
+@export var LIVES := -1 # Negative for infinite amount
 
+#---- STANDARD -----
 #==== PRIVATE ====
-var _direction: Vector2
 var _active := false
 var _event_audio = EventAudio # for test purposes
 
@@ -19,31 +18,26 @@ var _event_audio = EventAudio # for test purposes
 @onready var particles := $"HitEffect"
 
 
-##### PUBLIC METHODS #####
-func spawn(direction: Vector2, spawn_position: Vector2, p_idx: int) -> void:
-	RuntimeUtils.get_game_root().spawn_powerup(self)
-	global_rotation = Vector2.ZERO.angle_to_point(direction)
-	_direction = direction.normalized()
-	global_position = spawn_position
-	idx = p_idx
-	_active = false
-
-
-func change_direction(new_direction: Vector2) -> void:
-	_direction = new_direction.normalized()
-	global_rotation = Vector2.ZERO.angle_to_point(new_direction)
+##### PROCESSING #####
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	if LIVES > 0:
+		counter.set_amount(LIVES)
+		counter.empty.connect(_on_element_counter_empty)
+		return
+	counter.queue_free()
 
 
 ##### SIGNAL MANAGEMENT #####
 func _on_element_counter_empty() -> void:
 	if particles.emitting:
 		await particles.finished
-	destroyed.emit(idx)
+	destroyed.emit()
 
 
 func _on_area_entered(area: Area2D) -> void:
 	if GroupUtils.is_projectile(area):
-		area.change_direction(_direction)
+		area.change_direction(Vector2.RIGHT.rotated(global_rotation))
 		if not _active and is_instance_valid(counter):
 			_event_audio.play_2d("chain", self)
 			particles.emitting = true

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cto1bewda5gwm"]
 
 [ext_resource type="Script" uid="uid://bb4hrw2b5jtmk" path="res://Scenes/Weapons/Powerups/Splitter/splitter.gd" id="1_tp6dn"]
-[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_gcc30"]
+[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_gcc30"]
 [ext_resource type="Texture2D" uid="uid://cvnhgdu8kddk7" path="res://Scenes/Weapons/Powerups/Splitter/splitter.png" id="2_jxrl0"]
 [ext_resource type="Resource" uid="uid://0t41jkxwl0mm" path="res://Scenes/Weapons/Powerups/powerup_sounds.tres" id="3_risov"]
 [ext_resource type="PackedScene" uid="uid://brq6ebswtuvyu" path="res://Scenes/Weapons/Powerups/Common/element_counter.tscn" id="4_gcc30"]
@@ -41,7 +41,6 @@ script = ExtResource("1_tp6dn")
 [node name="EAEventBankMounter" type="Node" parent="." unique_id=1301754944]
 script = ExtResource("2_gcc30")
 _audio_bank_resource = ExtResource("3_risov")
-metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="HitEffect" type="GPUParticles2D" parent="." unique_id=154510012]
 emitting = false
@@ -66,7 +65,6 @@ texture = ExtResource("2_jxrl0")
 offset_left = 100.0
 offset_right = 130.0
 rotation = 1.5707964
-BASE_AMOUNT = 3
 
 [node name="BulletCountReset" type="Timer" parent="." unique_id=279070937]
 wait_time = 0.15

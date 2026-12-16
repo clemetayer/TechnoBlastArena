@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://cncdxwk5mtfjk"]
 
-[ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_mhi5g"]
-[ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_spx3r"]
+[ext_resource type="Script" uid="uid://b11xc4t1fbe6w" path="res://addons/event_audio/src/ea_event.gd" id="1_mhi5g"]
+[ext_resource type="Script" uid="uid://dapl3e44u1kqe" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_spx3r"]
 [ext_resource type="AudioStream" uid="uid://cpms6atcqxp1b" path="res://Scenes/DestructibleWalls/wall_break.mp3" id="2_y4gvo"]
-[ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_rtdgj"]
+[ext_resource type="Script" uid="uid://bafex11qoikor" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_rtdgj"]
 [ext_resource type="AudioStream" uid="uid://di4b47ufm34ow" path="res://Scenes/DestructibleWalls/wall_hit.mp3" id="4_rtdgj"]
 [ext_resource type="AudioStream" uid="uid://bj8mwit43p5q4" path="res://Scenes/DestructibleWalls/wall_spawn.mp3" id="5_7af30"]
 

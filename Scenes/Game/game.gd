@@ -20,7 +20,6 @@ var _ranks := [] # stores the rank at the end of the game BEFORE the game end an
 @onready var background := $"Background"
 @onready var camera := $"Camera"
 @onready var projectiles := $"Projectiles"
-@onready var powerups := $"Powerups"
 @onready var ui := $"UI"
 @onready var animation_player := $"AnimationPlayer"
 
@@ -71,7 +70,6 @@ func reset() -> void:
 	level.reset()
 	background.reset()
 	_clean_node_tree(projectiles)
-	_clean_node_tree(powerups)
 	camera.enabled = false
 	_ranks = []
 

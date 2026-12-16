@@ -58,7 +58,3 @@ func get_player(id: int) -> Node2D:
 
 func get_projectiles_count() -> int:
 	return game.projectiles.get_child_count()
-
-
-func get_powerups_count() -> int:
-	return game.powerups.get_child_count()

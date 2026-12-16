@@ -94,25 +94,6 @@ SUCCESS_CHANCE = 0.25
 script = ExtResource("9_w56cs")
 metadata/_custom_type_script = "uid://ds36escklxmgx"
 
-[node name="PowerupTree" type="Node" parent="." unique_id=191701735 node_paths=PackedStringArray("blackboard", "actor")]
-script = ExtResource("2_ql5hi")
-blackboard = NodePath("../Blackboard")
-actor = NodePath("..")
-metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
-
-[node name="SequenceComposite" type="Node" parent="PowerupTree" unique_id=1751067443]
-script = ExtResource("3_cctmw")
-metadata/_custom_type_script = "uid://cg016dbe7gs1x"
-
-[node name="RandomSuccessPerDelay" parent="PowerupTree/SequenceComposite" unique_id=905616765 instance=ExtResource("4_6brkv")]
-SUCCESS_CHANCE = 0.1
-DELAY_TIME = 0.5
-
-[node name="UsePowerup" type="Node" parent="PowerupTree/SequenceComposite" unique_id=514647848]
-script = ExtResource("9_w56cs")
-ACTION = 2
-metadata/_custom_type_script = "uid://ds36escklxmgx"
-
 [node name="ShieldTree" type="Node" parent="." unique_id=530799753 node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("2_ql5hi")
 blackboard = NodePath("../Blackboard")

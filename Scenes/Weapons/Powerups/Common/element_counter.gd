@@ -8,19 +8,12 @@ signal empty
 #---- CONSTANTS -----
 const CIRCLE_TEXTURE_LOAD := preload("res://Scenes/Weapons/Powerups/Common/circle_texture.tscn")
 
-#---- EXPORTS -----
-@export var BASE_AMOUNT: int
-
-
-##### PROCESSING #####
-# Called when the node enters the scene tree for the first time.
-func _ready():
+##### PUBLIC METHODS #####
+func set_amount(amount : int) -> void:
 	_clear()
-	for child_idx in range(BASE_AMOUNT):
+	for child_idx in range(amount):
 		add_child(CIRCLE_TEXTURE_LOAD.instantiate())
 
-
-##### PUBLIC METHODS #####
 func decrease() -> void:
 	if get_child_count() <= 1:
 		empty.emit()

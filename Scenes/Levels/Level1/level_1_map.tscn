@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bc175bcim437d" path="res://Scenes/LevelBounds/level_bounds.tscn" id="2_sx6fs"]
 [ext_resource type="PackedScene" uid="uid://dwikem0xs7d8t" path="res://Scenes/DestructibleWalls/destructible_wall.tscn" id="3_4ucvp"]
 [ext_resource type="PackedScene" uid="uid://g6pu6hxhalwv" path="res://Scenes/Levels/Props/Bumper/bumper.tscn" id="5_kp6to"]
+[ext_resource type="PackedScene" uid="uid://cto1bewda5gwm" path="res://Scenes/Weapons/Powerups/Splitter/splitter.tscn" id="6_qjmj0"]
+[ext_resource type="PackedScene" uid="uid://bimg8byqqxtpb" path="res://Scenes/Weapons/Powerups/Chain/chain_element.tscn" id="7_p68mt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j2qbn"]
 size = Vector2(4366, 2321)
@@ -64,3 +66,15 @@ position = Vector2(-1376, 290)
 
 [node name="RBumper" parent="Props" unique_id=643063280 instance=ExtResource("5_kp6to")]
 position = Vector2(1440, 290)
+
+[node name="Splitter" parent="Props" unique_id=489423910 instance=ExtResource("6_qjmj0")]
+position = Vector2(3, -777)
+
+[node name="ChainElement" parent="Props" unique_id=1490029315 instance=ExtResource("7_p68mt")]
+position = Vector2(-1761, -1328)
+rotation = 0.3119991
+
+[node name="ChainElement2" parent="Props" unique_id=671479424 instance=ExtResource("7_p68mt")]
+position = Vector2(1712, -1323)
+rotation = 2.7673573
+scale = Vector2(0.74999994, 0.74999994)

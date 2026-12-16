@@ -94,15 +94,6 @@ func test_init_game_elements():
 	assert_called(mock_ap, "play", ["start_game", null, null, null])
 
 
-func test_spawn_powerup():
-	# given
-	var powerup = autofree(Node.new())
-	# when
-	game.spawn_powerup(powerup)
-	# then
-	assert_eq(powerup.name, "powerup_0")
-
-
 func test_spawn_projectile():
 	# given
 	var projectile = autofree(Node.new())
@@ -140,9 +131,7 @@ func test_reset():
 	game.background = mock_background
 	game.camera = mock_camera
 	var projectiles = autofree(Node2D.new())
-	var powerups = autofree(Node2D.new())
 	game.projectiles = projectiles
-	game.powerups = powerups
 	stub(mock_players, "reset").to_do_nothing()
 	stub(mock_ui, "reset").to_do_nothing()
 	stub(mock_level, "reset").to_do_nothing()

@@ -11,6 +11,7 @@ const PROJECTILE_DUPLICATES := 5 # note : most likely should be an uneven number
 const PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER := 1.2
 const PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER := 1.2
 const MAX_BULLETS_DUPLICATED := 32 # To prevent silly players to try to put 5 splitters next to each other to spawn about 759375 projectiles and crash the game
+const COUNTER_BLOCK_SCENE_PATH = "res://Scenes/Weapons/Powerups/Common/element_counter.tscn"
 
 #---- EXPORTS -----
 @export var LIVES := -1 # Negative for infinite amount
@@ -20,13 +21,13 @@ const MAX_BULLETS_DUPLICATED := 32 # To prevent silly players to try to put 5 s
 var _whitelist := [] # to avoid duplicating too much (with the fresh new projectiles for instance)
 var _runtime_utils := RuntimeUtils
 var _bullet_dup_cnt := 0
+var _counter
 
 #==== ONREADY ====
 @onready var hitbox := $"Hitbox"
 @onready var collision := $"Hitbox/CollisionShape2D"
 @onready var sprite := $"Sprite2D"
 @onready var hit_effect := $"HitEffect"
-@onready var counter := $"ElementCounter"
 @onready var bullet_count_reset_timer := $"BulletCountReset"
 
 
@@ -34,10 +35,10 @@ var _bullet_dup_cnt := 0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if LIVES > 0:
-		counter.set_amount(LIVES)
-		counter.empty.connect(_on_element_counter_empty)
-		return
-	counter.queue_free()
+		_counter = load(COUNTER_BLOCK_SCENE_PATH).instantiate()
+		_counter.set_amount(LIVES)
+		add_child(_counter)
+		_counter.empty.connect(_on_element_counter_empty)
 
 
 ##### PROTECTED METHODS #####
@@ -87,26 +88,28 @@ func _prepare_for_deletion() -> void:
 ##### SIGNAL MANAGEMENT #####
 # Note : the PROJECTILE_DUPLICATES + 1 thing seems weird, but it's actually needed to spawn an even amount of bullets
 func _on_hitbox_area_entered(area):
-	if GroupUtils.is_projectile(area) and not _whitelist.has(area):
-		_handle_feedback()
-		var projectile_damage = (area.damage / PROJECTILE_DUPLICATES) * PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER
-		var projectile_knockback = (area.knockback / PROJECTILE_DUPLICATES) * PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER
-		area.damage = projectile_damage
-		area.knockback = projectile_knockback
-		counter.decrease()
-		for duplicate_idx in range(1, PROJECTILE_DUPLICATES + 1):
-			var dup_angle = (duplicate_idx * ((PI / 2) / (PROJECTILE_DUPLICATES + 1))) - PI / 4
-			if dup_angle != 0: # PI/2 angle (forward) is reserved for the original projectile
-				_duplicate_projectile_with_angle(
-					area,
-					dup_angle,
-					projectile_damage,
-					projectile_knockback,
-				)
-		if PROJECTILE_DUPLICATES % 2 == 0:
-			area.queue_free()
-		else:
-			_whitelist.append(area)
+	if not GroupUtils.is_projectile(area) or _whitelist.has(area):
+		return
+	_handle_feedback()
+	var projectile_damage = (area.damage / PROJECTILE_DUPLICATES) * PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER
+	var projectile_knockback = (area.knockback / PROJECTILE_DUPLICATES) * PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER
+	area.damage = projectile_damage
+	area.knockback = projectile_knockback
+	if is_instance_valid(_counter):
+		_counter.decrease()
+	for duplicate_idx in range(1, PROJECTILE_DUPLICATES + 1):
+		var dup_angle = (duplicate_idx * ((PI / 2) / (PROJECTILE_DUPLICATES + 1))) - PI / 4
+		if dup_angle != 0: # PI/2 angle (forward) is reserved for the original projectile
+			_duplicate_projectile_with_angle(
+				area,
+				dup_angle,
+				projectile_damage,
+				projectile_knockback,
+			)
+	if PROJECTILE_DUPLICATES % 2 == 0:
+		area.queue_free()
+		return
+	_whitelist.append(area)
 
 
 func _on_hitbox_area_exited(area):

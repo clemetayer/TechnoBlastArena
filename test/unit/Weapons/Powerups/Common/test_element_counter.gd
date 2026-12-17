@@ -16,9 +16,8 @@ func before_each():
 func test_init():
 	# given
 	var base_amount = randi_range(1, 10)
-	counter.BASE_AMOUNT = base_amount
 	# when
-	counter._ready()
+	counter.set_amount(base_amount)
 	await wait_process_frames(1)
 	# then
 	assert_eq(counter.get_child_count(), base_amount)
@@ -28,8 +27,7 @@ func test_decrease_counter_not_zero():
 	# given
 	watch_signals(counter)
 	var base_amount = randi_range(2, 10)
-	counter.BASE_AMOUNT = base_amount
-	counter._ready()
+	counter.set_amount(base_amount)
 	await wait_process_frames(1)
 	# when
 	counter.decrease()
@@ -42,8 +40,7 @@ func test_decrease_counter_not_zero():
 func test_decrease_counter_zero():
 	# given
 	watch_signals(counter)
-	counter.BASE_AMOUNT = 1
-	counter._ready()
+	counter.set_amount(1)
 	await wait_process_frames(1)
 	# when
 	counter.decrease()

@@ -17,6 +17,7 @@ func test_splitter():
 	# given
 	var bullet_load = load("res://Scenes/Weapons/Projectiles/Bullet/bullet.tscn")
 	var splitter = load("res://Scenes/Weapons/Powerups/Splitter/splitter.tscn").instantiate()
+	splitter.LIVES = 3
 	var runtime_utils = double(load("res://Utils/runtime_utils.gd")).new()
 	stub(runtime_utils, "get_game_root").to_return(scene)
 	scene.spawn_powerup(splitter)
@@ -32,7 +33,7 @@ func test_splitter():
 	var projectiles_cnt = scene.get_projectiles().size()
 	assert_eq(projectiles_cnt, projectiles_duplicates)
 	await wait_seconds(0.3)
-	for i in range(splitter.counter.BASE_AMOUNT):
+	for i in range(3):
 		bullet = bullet_load.instantiate()
 		scene.fire_projectile(bullet)
 		await wait_seconds(0.3)

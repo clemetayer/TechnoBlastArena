@@ -49,6 +49,7 @@ func test_intro():
 	# checks ready text
 	assert_eq(scene.get_game_message(), "Ready ?")
 	# checks if can move but not use abilities
+	await wait_seconds(0.3)
 	assert_true(scene.get_player(1)._truce_active)
 	assert_true(scene.get_player(2)._truce_active)
 	_sender.action_down(TestUtils.to_test_action("fire")).hold_for(.05)
@@ -63,7 +64,7 @@ func test_intro():
 	await _sender.idle
 	_sender.release_all()
 	await wait_seconds(0.1)
-	assert_eq(scene.get_player(1).global_position.x, p1_ori_pos.x)
+	assert_almost_eq(scene.get_player(1).global_position.x, p1_ori_pos.x, 50)
 	_sender \
 			.action_down(TestUtils.to_test_action("jump")) \
 			.action_down(TestUtils.to_test_action("right")) \

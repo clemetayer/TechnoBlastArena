@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cto1bewda5gwm"]
 
 [ext_resource type="Script" uid="uid://bb4hrw2b5jtmk" path="res://Scenes/Weapons/Powerups/Splitter/splitter.gd" id="1_tp6dn"]
-[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_gcc30"]
+[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_gcc30"]
 [ext_resource type="Texture2D" uid="uid://cvnhgdu8kddk7" path="res://Scenes/Weapons/Powerups/Splitter/splitter.png" id="2_jxrl0"]
 [ext_resource type="Resource" uid="uid://0t41jkxwl0mm" path="res://Scenes/Weapons/Powerups/powerup_sounds.tres" id="3_risov"]
 [ext_resource type="PackedScene" uid="uid://brq6ebswtuvyu" path="res://Scenes/Weapons/Powerups/Common/element_counter.tscn" id="4_gcc30"]

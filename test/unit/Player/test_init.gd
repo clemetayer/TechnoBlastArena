@@ -80,7 +80,7 @@ func test_initialize():
 	assert_called(hitstun_manager, "set_trail_color", [RuntimeUtils.PLAYER_INDICATOR_COLORS[0]])
 	assert_called(death_manager, "set_particles_color", [Color.ANTIQUE_WHITE])
 	assert_called(appear_elements, "init", [Color.REBECCA_PURPLE, Color.ANTIQUE_WHITE])
-	assert_eq(player_root.get_child_count(), 3)
+	assert_eq(player_root.get_child_count(), 2)
 	assert_true(paths.movement_bonus.has_connections("value_updated"))
 	assert_called(hit_particles, "init", [Color.ANTIQUE_WHITE])
 	# cleanup

@@ -88,7 +88,7 @@ DELAY_TIME = 0.5
 
 [node name="Parry" type="Node" parent="ParryTree/SequenceComposite" unique_id=198741950]
 script = ExtResource("4_ytuat")
-ACTION = 3
+ACTION = 2
 metadata/_custom_type_script = "uid://ds36escklxmgx"
 
 [node name="SelectTargetTree" type="Node" parent="." unique_id=2012944359 node_paths=PackedStringArray("blackboard", "actor")]

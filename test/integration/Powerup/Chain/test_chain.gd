@@ -18,8 +18,10 @@ func test_chain_element():
 	var direction = Vector2.ONE.normalized()
 	var bullet_load = load("res://Scenes/Weapons/Projectiles/Bullet/bullet.tscn")
 	var chain_element = load("res://Scenes/Weapons/Powerups/Chain/chain_element.tscn").instantiate()
-	chain_element.spawn(direction, scene.get_powerup_position(), 0)
+	add_child_autofree(chain_element)
 	await wait_process_frames(1)
+	chain_element.global_position = scene.get_powerup_position()
+	chain_element.global_rotation = Vector2.RIGHT.angle_to(Vector2.ONE)
 	# when
 	var bullet = bullet_load.instantiate()
 	bullet.init_position = scene.get_fire_position_node().global_position

@@ -49,6 +49,7 @@ func parried(p_owner: Node2D, relative_aim_position: Vector2) -> void:
 
 
 func change_direction(new_direction: Vector2) -> void:
+	rotation = Vector2.RIGHT.angle_to(new_direction)
 	_direction = new_direction.normalized()
 
 

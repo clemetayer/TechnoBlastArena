@@ -68,13 +68,23 @@ position = Vector2(-1376, 290)
 position = Vector2(1440, 290)
 
 [node name="Splitter" parent="Props" unique_id=489423910 instance=ExtResource("6_qjmj0")]
-position = Vector2(3, -777)
+position = Vector2(-1, -629)
+scale = Vector2(1.25, 1.25)
 
 [node name="ChainElement" parent="Props" unique_id=1490029315 instance=ExtResource("7_p68mt")]
-position = Vector2(-1761, -1328)
-rotation = 0.3119991
+position = Vector2(-1700, -1350)
+rotation = 0.4003056
 
 [node name="ChainElement2" parent="Props" unique_id=671479424 instance=ExtResource("7_p68mt")]
-position = Vector2(1712, -1323)
-rotation = 2.7673573
+position = Vector2(1700, -1350)
+rotation = 2.6972988
 scale = Vector2(0.74999994, 0.74999994)
+
+[node name="DebugLines" type="Node2D" parent="." unique_id=1700153745]
+visible = false
+
+[node name="Line2D2" type="Line2D" parent="DebugLines" unique_id=1699068508]
+points = PackedVector2Array(1982, -1475, -1789, 138)
+
+[node name="Line2D" type="Line2D" parent="DebugLines" unique_id=1468235851]
+points = PackedVector2Array(-2001, -1480, 1750, 122)

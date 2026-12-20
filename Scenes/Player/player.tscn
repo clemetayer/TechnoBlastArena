@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bavwj5rl8wew2" path="res://Scenes/Player/player_audio.gd" id="10_1agin"]
 [ext_resource type="PackedScene" uid="uid://ete32krtenc4" path="res://Scenes/Weapons/Primary/crosshair.tscn" id="12_0h0ho"]
 [ext_resource type="PackedScene" uid="uid://bk432pjh3l74b" path="res://Scenes/Player/Shield/shield.tscn" id="12_2ahak"]
+[ext_resource type="Script" uid="uid://0fviikt4atpx" path="res://Scenes/Player/Dash/dash.gd" id="13_fcwna"]
 [ext_resource type="SystemFont" uid="uid://25yexk2q7ssr" path="res://Misc/InterDisplayLight.tres" id="17_h8ma5"]
 [ext_resource type="Script" uid="uid://b77r2c5lue24w" path="res://Scenes/Player/damage_text.gd" id="17_rcvs5"]
 [ext_resource type="Script" uid="uid://1bmf2lndpaei" path="res://Scenes/Player/rich_text_hit.gd" id="18_eksi1"]
@@ -56,6 +57,20 @@ initial_velocity_max = 1000.0
 gravity = Vector3(0, 98, 0)
 scale_min = 0.2
 scale_max = 0.4
+
+[sub_resource type="Gradient" id="Gradient_wrnua"]
+offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
+colors = PackedColorArray(0, 1, 1, 0, 0, 1, 1, 1, 0.384314, 0, 1, 1, 0.384314, 0, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_kj2cf"]
+gradient = SubResource("Gradient_wrnua")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k6q73"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 0, 0)
+scale_min = 0.3
+scale_max = 0.33
+color_ramp = SubResource("GradientTexture1D_kj2cf")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2ahak"]
 size = Vector2(400, 400)
@@ -470,6 +485,7 @@ script = ExtResource("2_8lsum")
 PLAYER_ROOT_PATH = NodePath("..")
 DAMAGE_LABEL_PATH = NodePath("../DamageLabel")
 SHIELD_PATH = NodePath("../Shield")
+DASH_PATH = NodePath("../Dash")
 BOUNCE_AREA_PATH = NodePath("../BounceArea")
 INPUT_SYNCHRONIZER_PATH = NodePath("../InputSynchronizer")
 HITSTUN_TIMER_PATH = NodePath("../Hitstun")
@@ -520,6 +536,16 @@ process_material = SubResource("ParticleProcessMaterial_ks1b7")
 [node name="DeathAnimTime" type="Timer" parent="DeathManager" unique_id=752512361]
 wait_time = 2.0
 one_shot = true
+
+[node name="Dash" type="Node2D" parent="." unique_id=933204212]
+script = ExtResource("13_fcwna")
+
+[node name="DashParticles" type="GPUParticles2D" parent="Dash" unique_id=1865040120]
+emitting = false
+texture = ExtResource("2_pi5cj")
+lifetime = 0.33
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_k6q73")
 
 [node name="CollisionPolygon2D" type="CollisionShape2D" parent="." unique_id=2116103651]
 scale = Vector2(0.33, 0.33)

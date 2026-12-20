@@ -60,6 +60,7 @@ func _handle_fire() -> void:
 func _handle_shield() -> void:
 	if _is_action_just_active(_action_handler_base.actions.SHIELD):
 		paths.shield.activate_parry()
+		paths.dash.activate()
 	paths.shield.toggle_shielding(_is_action_active(_action_handler_base.actions.SHIELD))
 
 

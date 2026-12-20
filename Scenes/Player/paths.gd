@@ -7,6 +7,7 @@ extends Node
 @export var PLAYER_ROOT_PATH: NodePath
 @export var DAMAGE_LABEL_PATH: NodePath
 @export var SHIELD_PATH: NodePath
+@export var DASH_PATH: NodePath
 @export var BOUNCE_AREA_PATH: NodePath
 @export var INPUT_SYNCHRONIZER_PATH: NodePath
 @export var HITSTUN_TIMER_PATH: NodePath
@@ -32,6 +33,7 @@ var action_handler
 @onready var player_root := get_node(PLAYER_ROOT_PATH)
 @onready var damage_label := get_node(DAMAGE_LABEL_PATH)
 @onready var shield := get_node(SHIELD_PATH)
+@onready var dash := get_node(DASH_PATH)
 @onready var bounce_area := get_node(BOUNCE_AREA_PATH)
 @onready var input_synchronizer := get_node(INPUT_SYNCHRONIZER_PATH)
 @onready var hitstun_timer := get_node(HITSTUN_TIMER_PATH)

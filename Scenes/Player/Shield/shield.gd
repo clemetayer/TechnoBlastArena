@@ -31,6 +31,7 @@ var _regen_tween: Tween
 var _shield_loop_emitter: EventAudioAPI.AudioEmitter2D = null
 var _broken_shield_loop_emitter: EventAudioAPI.AudioEmitter2D = null
 var _event_audio = EventAudio # for test purposes
+var _movement_locked := false
 
 #==== ONREADY ====
 @onready var paths := $"../Paths"
@@ -53,10 +54,14 @@ func toggle_shielding(active: bool) -> void:
 
 
 func activate_parry() -> void:
-	if not _is_broken():
+	if not _is_broken() and paths.player_root.is_on_floor():
 		_parrying = true
 		_event_audio.play_2d("shield_init", self)
 		parry_time_window.start()
+
+
+func movement_locked() -> bool:
+	return _movement_locked
 
 
 func process_hit(hit_data: PlayerHitData) -> HitResult:
@@ -77,13 +82,17 @@ func toggle_firing_disable(firing: bool) -> void:
 func _handle_normal_shield(active: bool) -> void:
 	if not _shield_loop_emitter and _should_show_shield(active):
 		_shield_loop_emitter = _event_audio.play_2d("shield_loop", self)
+		_movement_locked = true
 	elif not _should_show_shield(active) and _shield_loop_emitter:
 		_event_audio.stop(_shield_loop_emitter)
 		_shield_loop_emitter = null
+		_movement_locked = false
 	shield_particles.emitting = _should_show_shield(active)
 
 
 func _handle_broken_shield(active: bool) -> void:
+	if _should_show_broken_shield(active):
+		_movement_locked = false
 	if not _broken_shield_loop_emitter and _should_show_broken_shield(active):
 		_broken_shield_loop_emitter = _event_audio.play_2d("shield_broken", self)
 	elif not _should_show_broken_shield(active) and _broken_shield_loop_emitter:
@@ -93,11 +102,11 @@ func _handle_broken_shield(active: bool) -> void:
 
 
 func _should_show_shield(shield_active: bool) -> bool:
-	return shield_active and not _is_broken() and not _firing
+	return shield_active and not _is_broken() and not _firing and paths.player_root.is_on_floor()
 
 
 func _should_show_broken_shield(shield_active: bool) -> bool:
-	return shield_active and _is_broken() and not _firing
+	return shield_active and _is_broken() and not _firing and paths.player_root.is_on_floor()
 
 
 func _hit(hit_data: PlayerHitData) -> HitResult:

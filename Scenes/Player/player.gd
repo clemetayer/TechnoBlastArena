@@ -71,9 +71,9 @@ func _physics_process(delta: float) -> void:
 		if _is_on_floor():
 			can_double_jump = true
 
-		if jump_triggered and _is_on_floor():
+		if jump_triggered and _is_on_floor() and not paths.shield.movement_locked():
 			velocity.y = JUMP_VELOCITY
-		elif jump_triggered and can_double_jump:
+		elif jump_triggered and can_double_jump and not paths.shield.movement_locked():
 			velocity.y = JUMP_VELOCITY
 			can_double_jump = false
 
@@ -81,7 +81,15 @@ func _physics_process(delta: float) -> void:
 		_additional_vector = Vector2.ZERO
 
 		var acceleration = FLOOR_ACCELERATION if _is_on_floor() else AIR_ACCELERATION
-		velocity.x = move_toward(velocity.x, direction.x * TARGET_SPEED, acceleration * delta)
+		DebugInterface.set_debug_text(
+			"movement_locked_%d" % PLAYER_ID,
+			paths.shield.movement_locked(),
+		)
+		velocity.x = move_toward(
+			velocity.x,
+			0.0 if paths.shield.movement_locked() else direction.x * TARGET_SPEED,
+			acceleration * delta,
+		)
 
 		if paths.hitstun_manager.hitstunned:
 			_predict_bounces()

@@ -1,10 +1,22 @@
 [gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://bscgcqlkl4i5i"]
 
 [ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_j0fwv"]
+[ext_resource type="AudioStream" uid="uid://dwc7ot08hwsnf" path="res://Scenes/Player/Dash/dash.mp3" id="2_3grn1"]
 [ext_resource type="AudioStream" uid="uid://ddmvud7r6r4ap" path="res://Scenes/Player/death.mp3" id="2_4ytbl"]
 [ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_k3aqv"]
 [ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_usuj2"]
 [ext_resource type="AudioStream" uid="uid://d12a5q1fgxygm" path="res://Scenes/Player/hitsound.mp3" id="4_ghqyd"]
+
+[sub_resource type="Resource" id="Resource_4ytbl"]
+script = ExtResource("3_usuj2")
+playback_bus = "Effects"
+
+[sub_resource type="Resource" id="Resource_usuj2"]
+script = ExtResource("1_j0fwv")
+audio_streams = Array[AudioStream]([ExtResource("2_3grn1")])
+probability_weights = Array[float]([1.0])
+trigger_tags = "dash"
+playback_settings = SubResource("Resource_4ytbl")
 
 [sub_resource type="Resource" id="Resource_682oy"]
 script = ExtResource("3_usuj2")
@@ -30,5 +42,5 @@ playback_settings = SubResource("Resource_0vaty")
 
 [resource]
 script = ExtResource("2_k3aqv")
-entries = Array[ExtResource("1_j0fwv")]([SubResource("Resource_rgdma"), SubResource("Resource_k1nd2")])
+entries = Array[ExtResource("1_j0fwv")]([SubResource("Resource_usuj2"), SubResource("Resource_rgdma"), SubResource("Resource_k1nd2")])
 metadata/_custom_type_script = "uid://cims8oultqjyt"

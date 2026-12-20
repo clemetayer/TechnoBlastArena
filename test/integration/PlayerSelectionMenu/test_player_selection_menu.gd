@@ -81,10 +81,6 @@ func test_add_remove_ai_players():
 			helper.get_ai_primary_weapon_image_path(item),
 			StaticPrimaryWeaponHandler.get_icon_path(ai_config.PRIMARY_WEAPON),
 		)
-		assert_eq(
-			helper.get_ai_movement_bonus_image_path(item),
-			StaticMovementBonusHandler.get_icon_path(ai_config.MOVEMENT_BONUS_HANDLER),
-		)
 	assert_false(helper.is_start_button_disabled())
 	for item in items:
 		# when
@@ -149,24 +145,6 @@ func test_primary_weapons() -> void:
 	)
 	assert_true(helper.is_user_menu_visible(item))
 	assert_false(helper.is_primary_weapon_menu_visible(item))
-
-
-func test_movement_bonus() -> void:
-	# given
-	var items = helper.get_player_selection_items()
-	var item = items[0]
-	# when
-	helper.add_player_on_item(item)
-	helper.select_movement_bonus_menu(item)
-	await wait_process_frames(3)
-	# then
-	assert_true(helper.is_movement_bonus_menu_visible(item))
-	# when
-	helper.select_movement_bonus(0, item)
-	# then
-	assert_true(helper.is_movement_bonus_selected(StaticMovementBonusHandler.handlers.DASH, item))
-	assert_true(helper.is_user_menu_visible(item))
-	assert_false(helper.is_movement_bonus_menu_visible(item))
 
 
 func test_start_game():

@@ -4,7 +4,6 @@ extends Control
 
 ##### VARIABLES #####
 #---- CONSTANTS -----
-const MOVEMENT_UI_COLOR := Color.YELLOW
 const LIVES_UI_COLOR := Color.RED
 
 #---- EXPORTS -----
@@ -18,7 +17,6 @@ var _lives_ui_load = preload(
 var _separator = preload(
 	"res://Scenes/UI/PlayersData/PlayerData/Templates/player_data_ui_separator.tscn"
 )
-var _movement_ui
 var _lives_ui
 
 #==== ONREADY ====
@@ -35,7 +33,6 @@ var _lives_ui
 ##### PUBLIC METHODS #####
 func init(
 	sprites: SpriteCustomizationResource,
-	movement: int,
 	p_player_name: String,
 	player_idx: int,
 	lives: int,
@@ -43,15 +40,9 @@ func init(
 	_clean()
 	_init_sprites(sprites)
 	_init_player_outline(player_idx)
-	_init_movement(movement)
 	_add_h_separator()
 	_init_lives(lives)
 	_init_name(p_player_name)
-
-
-func update_movement(value) -> void:
-	if is_instance_valid(_movement_ui):
-		_movement_ui.set_value(value)
 
 
 func update_lives(value: int) -> void:
@@ -83,14 +74,6 @@ func _init_player_outline(player_idx: int) -> void:
 	player_indicator.set_player_color(player_idx)
 
 
-func _init_movement(handler: int) -> void:
-	var ui = StaticMovementBonusHandler.get_ui_scene(handler)
-	_movement_ui = ui
-	important_data.add_child(ui, true)
-	ui.set_icon(StaticMovementBonusHandler.get_icon_path(handler))
-	ui.modulate = MOVEMENT_UI_COLOR
-
-
 func _init_lives(lives: int) -> void:
 	var ui = _lives_ui_load.instantiate()
 	_lives_ui = ui
@@ -101,9 +84,3 @@ func _init_lives(lives: int) -> void:
 
 func _init_name(p_name: String) -> void:
 	player_name.text = p_name
-
-
-##### SIGNAL MANAGEMENT #####
-func _on_movement_update_ui(value) -> void:
-	if is_instance_valid(_movement_ui):
-		_movement_ui.set_value(value)

@@ -105,11 +105,6 @@ func is_config_equals_display(config: PlayerConfig) -> bool:
 		and _get_player_config_diplay().primary_weapon.icon.resource_path
 		== StaticPrimaryWeaponHandler.get_icon_path(config.PRIMARY_WEAPON)
 	)
-	res = (
-		res
-		and _get_player_config_diplay().movement_bonus.icon.resource_path
-		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
-	)
 	return res
 
 
@@ -145,11 +140,6 @@ func is_preset_equal(preset: Control, config: PlayerConfig) -> bool:
 		res
 		and preset.primary_weapon.texture.resource_path
 		== StaticPrimaryWeaponHandler.get_icon_path(config.PRIMARY_WEAPON)
-	)
-	res = (
-		res
-		and preset.movement_bonus.texture.resource_path
-		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
 	)
 	res = (
 		res
@@ -347,22 +337,6 @@ func get_primary_weapon_item_grid_element(idx: int) -> ItemGridMenuElement:
 
 func select_primary_weapon(idx: int) -> void:
 	_get_menus().menus_in_popups.primary_weapon.items.get_child(idx).pressed.emit()
-
-
-func open_movement_bonus_menu() -> void:
-	_get_player_config_diplay().movement_bonus.pressed.emit()
-
-
-func is_movement_bonus_menu_visible() -> bool:
-	return _get_menus().popup_menus_root.movement_bonus.visible
-
-
-func get_movement_bonus_item_grid_element(idx: int) -> ItemGridMenuElement:
-	return _get_menus().menus_in_popups.movement_bonus.items.get_child(idx)._data
-
-
-func select_movement_bonus(idx: int) -> void:
-	_get_menus().menus_in_popups.movement_bonus.items.get_child(idx).pressed.emit()
 
 
 func _get_player_customization_ui() -> Node:

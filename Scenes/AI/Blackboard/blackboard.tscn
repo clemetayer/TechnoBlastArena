@@ -9,7 +9,6 @@ blackboard = {
 "fire_triggered": false,
 "jump": false,
 "level_bounds": [],
-"movement_bonus_triggered": false,
 "movement_direction": 0,
 "opponents": [],
 "shield": false,

@@ -27,7 +27,6 @@ func test_add_player():
 	config.SPRITE_CUSTOMIZATION = sprite_customization
 	config.ACTION_HANDLER = StaticActionHandler.handlers.RECORD
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	config.ELIMINATION_TEXT = ""
 	add_child(pdui)
 	wait_for_signal(pdui.tree_entered, 0.25)

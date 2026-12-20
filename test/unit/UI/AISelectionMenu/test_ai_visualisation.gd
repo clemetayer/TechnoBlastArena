@@ -21,14 +21,11 @@ func test_update_ai():
 	stub(player_sprite, "update_sprite").to_do_nothing()
 	var player_config = PlayerConfig.new()
 	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	player_config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	player_config.SPRITE_CUSTOMIZATION = SpriteCustomizationResource.new()
 	player_config.PLAYER_NAME = "test"
 	visualisation.player_sprite = player_sprite
 	var primary_weapon = autofree(TextureRect.new())
 	visualisation.primary_weapon = primary_weapon
-	var movement_bonus = autofree(TextureRect.new())
-	visualisation.movement_bonus = movement_bonus
 	var player_name = autofree(Label.new())
 	visualisation.player_name = player_name
 	# when
@@ -38,10 +35,6 @@ func test_update_ai():
 	assert_eq(
 		primary_weapon.texture.resource_path,
 		StaticPrimaryWeaponHandler.get_icon_path(StaticPrimaryWeaponHandler.handlers.REVOLVER),
-	)
-	assert_eq(
-		movement_bonus.texture.resource_path,
-		StaticMovementBonusHandler.get_icon_path(StaticMovementBonusHandler.handlers.DASH),
 	)
 	assert_eq(player_name.text, "test")
 

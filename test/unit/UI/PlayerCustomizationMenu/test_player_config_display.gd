@@ -21,11 +21,9 @@ func test_update_player():
 	var player_config = PlayerConfig.new()
 	player_config.PLAYER_NAME = "name"
 	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	player_config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	var sprite_customization = SpriteCustomizationResource.new()
 	player_config.SPRITE_CUSTOMIZATION = sprite_customization
 	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	player_config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	# when
 	display.update_player(player_config)
 	# then
@@ -34,10 +32,6 @@ func test_update_player():
 	assert_eq(
 		display.primary_weapon.icon.resource_path,
 		StaticPrimaryWeaponHandler.get_icon_path(StaticPrimaryWeaponHandler.handlers.REVOLVER),
-	)
-	assert_eq(
-		display.movement_bonus.icon.resource_path,
-		StaticMovementBonusHandler.get_icon_path(StaticMovementBonusHandler.handlers.DASH),
 	)
 
 
@@ -66,15 +60,6 @@ func test_press_primary_weapon_sends_signal():
 	display.primary_weapon.pressed.emit()
 	# then
 	assert_signal_emitted(display.primary_weapon_change_requested)
-
-
-func test_press_movement_bonus_sends_signal():
-	# given
-	watch_signals(display)
-	# when
-	display.movement_bonus.pressed.emit()
-	# then
-	assert_signal_emitted(display.movement_bonus_change_requested)
 
 
 func test_change_name_sends_signal():

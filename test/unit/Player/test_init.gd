@@ -58,22 +58,14 @@ func test_initialize():
 	assert_called(sprites, "set_player_indicator", [0])
 	assert_eq(init.ACTION_HANDLER, config.ACTION_HANDLER)
 	assert_eq(init.PRIMARY_WEAPON, config.PRIMARY_WEAPON)
-	assert_eq(init.MOVEMENT_BONUS_HANDLER, config.MOVEMENT_BONUS_HANDLER)
 	assert_called(crosshair, "set_color", [RuntimeUtils.PLAYER_INDICATOR_COLORS[0]])
 	assert_not_null(paths.primary_weapon)
-	assert_not_null(paths.movement_bonus)
 	assert_true(
 		player_root
 		.abilities_toggled
 		.is_connected(paths.primary_weapon._on_player_abilities_toggled)
 	)
-	assert_true(
-		player_root
-		.abilities_toggled
-		.is_connected(paths.movement_bonus._on_player_abilities_toggled)
-	)
 	assert_called(input_synchronizer, "set_action_handler", [config.ACTION_HANDLER, 1])
-	assert_eq(paths.movement_bonus.player, player_root)
 	assert_eq(paths.primary_weapon.projectile_owner, player_root)
 	assert_called(damage_label, "init_damage")
 	assert_eq(paths.primary_weapon.owner_color, RuntimeUtils.PLAYER_INDICATOR_COLORS[0])
@@ -81,7 +73,6 @@ func test_initialize():
 	assert_called(death_manager, "set_particles_color", [Color.ANTIQUE_WHITE])
 	assert_called(appear_elements, "init", [Color.REBECCA_PURPLE, Color.ANTIQUE_WHITE])
 	assert_eq(player_root.get_child_count(), 2)
-	assert_true(paths.movement_bonus.has_connections("value_updated"))
 	assert_called(hit_particles, "init", [Color.ANTIQUE_WHITE])
 	# cleanup
 	player_root.free()
@@ -96,7 +87,6 @@ func generate_test_config() -> PlayerConfig:
 	sprite_customization.OUTLINE_COLOR = Color.ANTIQUE_WHITE
 	config.ACTION_HANDLER = StaticActionHandler.handlers.INPUT
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	config.SPRITE_CUSTOMIZATION = sprite_customization
 	config.ELIMINATION_TEXT = "haha"
 	config.DEVICE_ID = 1

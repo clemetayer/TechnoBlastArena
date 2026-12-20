@@ -26,7 +26,6 @@ var press_actions_params := [
 	["up", ActionHandlerBase.actions.UP],
 	["down", ActionHandlerBase.actions.DOWN],
 	["fire", ActionHandlerBase.actions.FIRE],
-	["movement_bonus", ActionHandlerBase.actions.MOVEMENT_BONUS],
 	["shield", ActionHandlerBase.actions.SHIELD],
 ]
 

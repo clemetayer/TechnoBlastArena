@@ -18,7 +18,6 @@ enum actions {
 	LEFT,
 	RIGHT,
 	FIRE,
-	MOVEMENT_BONUS,
 	SHIELD,
 }
 
@@ -36,7 +35,6 @@ var _action_states := {
 	actions.LEFT: states.INACTIVE,
 	actions.RIGHT: states.INACTIVE,
 	actions.FIRE: states.INACTIVE,
-	actions.MOVEMENT_BONUS: states.INACTIVE,
 	actions.SHIELD: states.INACTIVE,
 }
 

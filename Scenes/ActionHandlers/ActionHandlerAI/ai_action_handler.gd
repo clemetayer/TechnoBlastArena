@@ -18,10 +18,6 @@ func _process(_delta):
 		BLACKBOARD.get_value(BLACKBOARD.MOVEMENT_DIRECTION_KEY) == BLACKBOARD.DIRECTION.RIGHT,
 	)
 	_set_next_state(actions.FIRE, BLACKBOARD.get_value(BLACKBOARD.FIRE_TRIGGERED_KEY))
-	_set_next_state(
-		actions.MOVEMENT_BONUS,
-		BLACKBOARD.get_value(BLACKBOARD.MOVEMENT_BONUS_TRIGGERED_KEY),
-	)
 	_set_next_state(actions.SHIELD, BLACKBOARD.get_value(BLACKBOARD.SHIELD_KEY))
 	relative_aim_position = BLACKBOARD.get_value(BLACKBOARD.RELATIVE_AIM_POSITION_KEY)
 

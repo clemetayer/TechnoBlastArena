@@ -4,7 +4,6 @@ extends VBoxContainer
 
 ##### SIGNALS #####
 signal primary_weapon_change_requested
-signal movement_bonus_change_requested
 signal name_changed(new_name: String)
 signal main_color_changed(color: Color)
 signal secondary_color_changed(color: Color)
@@ -25,7 +24,6 @@ const NAME_FONT_SIZE_BIG := 32
 @onready var name_edit := $"Name"
 @onready var player_sprite_config := $"Player"
 @onready var primary_weapon := $"Weapons/Primary"
-@onready var movement_bonus := $"Weapons/MovementBonus"
 
 
 ##### PUBLIC METHODS #####
@@ -34,9 +32,6 @@ func update_player(player_config: PlayerConfig) -> void:
 	player_sprite_config.update_config(player_config.SPRITE_CUSTOMIZATION)
 	primary_weapon.icon = load(
 		StaticPrimaryWeaponHandler.get_icon_path(player_config.PRIMARY_WEAPON)
-	)
-	movement_bonus.icon = load(
-		StaticMovementBonusHandler.get_icon_path(player_config.MOVEMENT_BONUS_HANDLER)
 	)
 
 
@@ -51,10 +46,6 @@ func toggle_is_small(is_small: bool) -> void:
 ##### SIGNAL MANAGEMENT #####
 func _on_primary_pressed() -> void:
 	primary_weapon_change_requested.emit()
-
-
-func _on_movement_bonus_pressed() -> void:
-	movement_bonus_change_requested.emit()
 
 
 func _on_player_elimination_text_change_triggered() -> void:

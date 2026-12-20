@@ -16,25 +16,10 @@ const PRIMARY_WEAPONS := {
 	},
 }
 
-const MOVEMENT_BONUS := {
-	StaticMovementBonusHandler.handlers.DASH: {
-		"name": "Dash",
-		"description": "Makes you dash where you want to reposition yourself quickly",
-	},
-	StaticMovementBonusHandler.handlers.DIMENSIONAL_MIRROR: {
-		"name": "Dimensional mirror",
-		"description": "Phase through surfaces to teleport and appear in unexpected places",
-	},
-}
-
 
 ##### PUBLIC METHODS #####
 static func get_primary_weapons_descriptions() -> Array:
 	return _get_descriptions_generic(PRIMARY_WEAPONS, StaticPrimaryWeaponHandler)
-
-
-static func get_movement_bonus_descriptions() -> Array:
-	return _get_descriptions_generic(MOVEMENT_BONUS, StaticMovementBonusHandler)
 
 
 ##### PROTECTED METHODS #####

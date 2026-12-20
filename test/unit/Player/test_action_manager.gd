@@ -25,7 +25,6 @@ func test_handle_actions():
 	stub(action_manager, "_handle_aim").to_do_nothing()
 	stub(action_manager, "_handle_jump").to_do_nothing()
 	stub(action_manager, "_handle_fire").to_do_nothing()
-	stub(action_manager, "_handle_movement_bonus").to_do_nothing()
 	stub(action_manager, "_handle_shield").to_do_nothing()
 	# when
 	action_manager._handle_actions()
@@ -34,7 +33,6 @@ func test_handle_actions():
 	assert_called(action_manager, "_handle_aim")
 	assert_called(action_manager, "_handle_jump")
 	assert_called(action_manager, "_handle_fire")
-	assert_called(action_manager, "_handle_movement_bonus")
 	assert_called(action_manager, "_handle_shield")
 
 
@@ -128,30 +126,6 @@ func test_handle_fire(params = use_parameters(handle_fire_params)):
 		assert_called(primary_weapon, "fire")
 	else:
 		assert_not_called(primary_weapon, "fire")
-	# cleanup
-	paths.free()
-
-
-var handle_movement_params := [[true], [false]]
-
-
-func test_handle_movement_bonus(params = use_parameters(handle_movement_params)):
-	# given
-	stub(action_manager, "_is_action_just_active").to_return(params[0])
-	var movement_bonus = double(
-		load("res://Scenes/Movement/MovementBonusDash/movement_bonus_dash.gd")
-	).new()
-	stub(movement_bonus, "activate").to_do_nothing()
-	var paths = load("res://Scenes/Player/paths.gd").new()
-	paths.movement_bonus = movement_bonus
-	action_manager.paths = paths
-	# when
-	action_manager._handle_movement_bonus()
-	# then
-	if params[0]:
-		assert_called(movement_bonus, "activate")
-	else:
-		assert_not_called(movement_bonus, "activate")
 	# cleanup
 	paths.free()
 

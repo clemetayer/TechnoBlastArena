@@ -22,14 +22,12 @@ func test_set_preset():
 	var config = PlayerConfig.new()
 	config.PLAYER_NAME = "name"
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	config.SPRITE_CUSTOMIZATION = SpriteCustomizationResource.new() # when
 	config.DESCRIPTION = "description of the preset"
 	preset.set_preset("test", config)
 	# then
 	assert_eq(preset.name_label.text, "name")
 	assert_not_null(preset.primary_weapon.texture)
-	assert_not_null(preset.movement_bonus.texture)
 	assert_called(sprite, "update_sprite", [config.SPRITE_CUSTOMIZATION])
 	assert_false(preset.level.visible)
 	assert_eq(preset.tooltip_description.text, config.DESCRIPTION)
@@ -102,6 +100,5 @@ func _create_default_config() -> PlayerConfig:
 	var config = PlayerConfig.new()
 	config.PLAYER_NAME = "name"
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	config.SPRITE_CUSTOMIZATION = SpriteCustomizationResource.new() # when
 	return config

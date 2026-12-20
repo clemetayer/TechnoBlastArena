@@ -99,10 +99,6 @@ func get_ai_primary_weapon_image_path(item: Node) -> String:
 	return item.ai_menu.visualisation.primary_weapon.texture.resource_path
 
 
-func get_ai_movement_bonus_image_path(item: Node) -> String:
-	return item.ai_menu.visualisation.movement_bonus.texture.resource_path
-
-
 func remove_ai_player_on_item(item: Node) -> void:
 	item.ai_menu.quit.emit()
 
@@ -142,11 +138,6 @@ func is_config_equals_display(config: PlayerConfig, item: Node) -> bool:
 		and _get_player_config_diplay(item).primary_weapon.icon.resource_path
 		== StaticPrimaryWeaponHandler.get_icon_path(config.PRIMARY_WEAPON)
 	)
-	res = (
-		res
-		and _get_player_config_diplay(item).movement_bonus.icon.resource_path
-		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
-	)
 	return res
 
 
@@ -177,11 +168,6 @@ func is_preset_equal(preset: Control, config: PlayerConfig) -> bool:
 		res
 		and preset.primary_weapon.texture.resource_path
 		== StaticPrimaryWeaponHandler.get_icon_path(config.PRIMARY_WEAPON)
-	)
-	res = (
-		res
-		and preset.movement_bonus.texture.resource_path
-		== StaticMovementBonusHandler.get_icon_path(config.MOVEMENT_BONUS_HANDLER)
 	)
 	res = (
 		res
@@ -234,25 +220,6 @@ func is_primary_weapon_menu_visible(item: Node) -> bool:
 
 func is_primary_weapon_selected(weapon: StaticPrimaryWeaponHandler.handlers, item: Node) -> bool:
 	return item.get_config().PRIMARY_WEAPON == weapon
-
-
-func select_movement_bonus_menu(item: Node) -> void:
-	_get_player_config_diplay(item).movement_bonus.pressed.emit()
-
-
-func select_movement_bonus(idx: int, item: Node) -> void:
-	_get_menus(item).full_menus.movement_bonus.items.get_child(idx).pressed.emit()
-
-
-func is_movement_bonus_menu_visible(item: Node) -> bool:
-	return _get_menus(item).full_menus.movement_bonus.visible
-
-
-func is_movement_bonus_selected(
-	movement_bonus: StaticMovementBonusHandler.handlers,
-	item: Node,
-) -> bool:
-	return item.get_config().MOVEMENT_BONUS_HANDLER == movement_bonus
 
 
 func set_game_time(minutes: int, seconds: int) -> void:

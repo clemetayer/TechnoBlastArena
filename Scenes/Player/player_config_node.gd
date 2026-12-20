@@ -6,7 +6,6 @@ extends Node
 @export var CONFIG: PlayerConfig
 @export var ACTION_HANDLER: StaticActionHandler.handlers
 @export var PRIMARY_WEAPON: StaticPrimaryWeaponHandler.handlers
-@export var MOVEMENT_BONUS_HANDLER: StaticMovementBonusHandler.handlers
 @export var SPRITE_CUSTOMIZATION: SpriteCustomizationResource
 
 
@@ -15,5 +14,4 @@ extends Node
 func _ready():
 	ACTION_HANDLER = CONFIG.ACTION_HANDLER
 	PRIMARY_WEAPON = CONFIG.PRIMARY_WEAPON
-	MOVEMENT_BONUS_HANDLER = CONFIG.MOVEMENT_BONUS_HANDLER
 	SPRITE_CUSTOMIZATION = CONFIG.SPRITE_CUSTOMIZATION

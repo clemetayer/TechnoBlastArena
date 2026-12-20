@@ -82,7 +82,6 @@ func _listen_to_inputs() -> void:
 	_action_states[actions.UP] = _generic_get_action_state("up")
 	_action_states[actions.DOWN] = _generic_get_action_state("down")
 	_action_states[actions.FIRE] = _generic_get_action_state("fire")
-	_action_states[actions.MOVEMENT_BONUS] = _generic_get_action_state("movement_bonus")
 	_action_states[actions.SHIELD] = _generic_get_action_state("shield")
 	_set_relative_aim_position()
 

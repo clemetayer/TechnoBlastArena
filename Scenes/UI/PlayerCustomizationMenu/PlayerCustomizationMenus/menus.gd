@@ -5,7 +5,6 @@ extends Control
 ##### SIGNALS #####
 signal preset_selected(preset: PlayerConfig)
 signal primary_weapon_selected(handler: StaticPrimaryWeaponHandler.handlers)
-signal movement_bonus_selected(handler: StaticMovementBonusHandler.handlers)
 signal elimination_text_updated(elimination_text: String)
 signal save_preset(preset_name: String, preset_description: String)
 signal eyes_selected(sprite_path: String)
@@ -21,7 +20,6 @@ var _is_small
 @onready var full_menus_close_buttons := {
 	"preset_selection": $"PresetSelectionFull/PresetSelectionCloseButton",
 	"primary_weapon": $"PrimaryWeaponGridFull/PrimaryWeaponCloseButton",
-	"movement_bonus": $"MovementBonusGridFull/MovementBonusCloseButton",
 	"elimination_text": $"EliminationTextEditFull/EliminationTextCloseButton",
 	"eyes_selection": $"EyesSelectionFull/EyesSelectionCloseButton",
 	"mouth_selection": $"MouthSelectionFull/MouthSelectionCloseButton",
@@ -32,7 +30,6 @@ var _is_small
 @onready var full_menus := {
 	"preset_selection": $"PresetSelectionFull",
 	"primary_weapon": $"PrimaryWeaponGridFull",
-	"movement_bonus": $"MovementBonusGridFull",
 	"elimination_text": $"EliminationTextEditFull",
 	"eyes_selection": $"EyesSelectionFull",
 	"mouth_selection": $"MouthSelectionFull",
@@ -43,7 +40,6 @@ var _is_small
 @onready var menus_in_popups := {
 	"preset_selection": $"PresetSelectionPopup/PresetSelection",
 	"primary_weapon": $"PrimaryWeaponGridPopup/PrimaryWeaponGrid",
-	"movement_bonus": $"MovementBonusGridPopup/MovementBonusGrid",
 	"elimination_text": $"EliminationTextEditPopup/EliminationTextEdit",
 	"eyes_selection": $"EyesSelectionPopup/EyesSelection",
 	"mouth_selection": $"MouthSelectionPopup/MouthSelection",
@@ -54,7 +50,6 @@ var _is_small
 @onready var popup_menus_root := {
 	"preset_selection": $"PresetSelectionPopup",
 	"primary_weapon": $"PrimaryWeaponGridPopup",
-	"movement_bonus": $"MovementBonusGridPopup",
 	"elimination_text": $"EliminationTextEditPopup",
 	"eyes_selection": $"EyesSelectionPopup",
 	"mouth_selection": $"MouthSelectionPopup",
@@ -69,7 +64,6 @@ var _is_small
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	_set_primary_weapon_data()
-	_set_movement_bonus_data()
 
 
 ##### PUBLIC METHODS #####
@@ -88,10 +82,6 @@ func open_preset_selection() -> void:
 
 func open_primary_weapon() -> void:
 	_common_open_menu("primary_weapon")
-
-
-func open_movement_bonus() -> void:
-	_common_open_menu("movement_bonus")
 
 
 func open_elimination_text() -> void:
@@ -115,12 +105,6 @@ func _set_primary_weapon_data() -> void:
 	var data = StaticItemDescriptions.get_primary_weapons_descriptions()
 	full_menus.primary_weapon.set_items(data)
 	menus_in_popups.primary_weapon.set_items(data)
-
-
-func _set_movement_bonus_data() -> void:
-	var data = StaticItemDescriptions.get_movement_bonus_descriptions()
-	full_menus.movement_bonus.set_items(data)
-	menus_in_popups.movement_bonus.set_items(data)
 
 
 func _common_open_menu(menu_name: String) -> void:
@@ -157,15 +141,6 @@ func _on_primary_weapon_grid_item_selected(item: ItemGridMenuElement) -> void:
 
 func _on_primary_weapon_close_button_pressed() -> void:
 	_common_close_menu("primary_weapon")
-
-
-func _on_movement_bonus_grid_item_selected(item: ItemGridMenuElement) -> void:
-	movement_bonus_selected.emit(item.ITEM_ID)
-	_common_close_menu("movement_bonus")
-
-
-func _on_movement_bonus_close_button_pressed() -> void:
-	_common_close_menu("movement_bonus")
 
 
 func _on_elimination_text_edit_elimination_text_updated(new_text: String) -> void:

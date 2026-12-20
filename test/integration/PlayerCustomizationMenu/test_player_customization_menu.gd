@@ -187,19 +187,3 @@ func test_primary_weapon_selection():
 		helper.get_current_menu_config().PRIMARY_WEAPON,
 		helper.get_primary_weapon_item_grid_element(0).ITEM_ID,
 	)
-
-
-func test_movement_bonus_selection():
-	# when
-	helper.open_movement_bonus_menu()
-	await wait_process_frames(1)
-	# then
-	assert_true(helper.is_movement_bonus_menu_visible())
-	# when
-	helper.select_movement_bonus(0)
-	# then
-	assert_false(helper.is_movement_bonus_menu_visible())
-	assert_eq(
-		helper.get_current_menu_config().MOVEMENT_BONUS_HANDLER,
-		helper.get_movement_bonus_item_grid_element(0).ITEM_ID,
-	)

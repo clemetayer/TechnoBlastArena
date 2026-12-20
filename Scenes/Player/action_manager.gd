@@ -23,7 +23,6 @@ func _handle_actions() -> void:
 	_handle_aim()
 	_handle_jump()
 	_handle_fire()
-	_handle_movement_bonus()
 	_handle_shield()
 
 
@@ -56,11 +55,6 @@ func _handle_fire() -> void:
 	paths.shield.toggle_firing_disable(is_fire_active)
 	if is_fire_active:
 		paths.primary_weapon.fire()
-
-
-func _handle_movement_bonus() -> void:
-	if _is_action_just_active(_action_handler_base.actions.MOVEMENT_BONUS):
-		paths.movement_bonus.activate()
 
 
 func _handle_shield() -> void:

@@ -84,41 +84,6 @@ func test_primary_weapon_changed(params = use_parameters(primary_weapon_changed_
 	assert_true(ui.main_window.visible)
 
 
-var movement_bonus_change_triggered_params := [[true], [false]]
-
-
-func test_movement_bonus_change_triggered(
-	params = use_parameters(movement_bonus_change_triggered_params)
-):
-	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
-	var menus = mock_menus()
-	stub(menus, "open_movement_bonus").to_do_nothing()
-	# when
-	ui.player_config_display.movement_bonus_change_requested.emit()
-	# then
-	assert_called(menus, "open_movement_bonus")
-	assert_eq(ui.main_window.visible, not is_small)
-
-
-var movement_bonus_changed_params := [[true], [false]]
-
-
-func test_movement_bonus_changed(params = use_parameters(movement_bonus_changed_params)):
-	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
-	var player_config_display = mock_player_config_display()
-	stub(player_config_display, "update_player").to_do_nothing()
-	# when
-	ui.menus.movement_bonus_selected.emit(StaticMovementBonusHandler.handlers.DASH)
-	# then
-	assert_eq(ui.player_config.MOVEMENT_BONUS_HANDLER, StaticMovementBonusHandler.handlers.DASH)
-	assert_called(player_config_display, "update_player")
-	assert_true(ui.main_window.visible)
-
-
 func test_main_color_changed():
 	# given
 	assert_true(
@@ -315,7 +280,6 @@ func test_randomize():
 	assert_not_null(ui.player_config.SPRITE_CUSTOMIZATION.MOUTH_COLOR)
 	assert_ne(ui.player_config.SPRITE_CUSTOMIZATION.MOUTH_COLOR, Color.BLACK)
 	assert_not_null(ui.player_config.PRIMARY_WEAPON)
-	assert_not_null(ui.player_config.MOVEMENT_BONUS_HANDLER)
 	assert_called(player_config_display, "update_player")
 
 
@@ -346,7 +310,6 @@ func test_preset_selected(params = use_parameters(preset_selected_params)):
 	preset.PLAYER_NAME = "player name"
 	preset.DESCRIPTION = "description"
 	preset.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	preset.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	preset.ELIMINATION_TEXT = "elimination text"
 	var sprite = SpriteCustomizationResource.new()
 	sprite.BODY_COLOR = Color.BLUE

@@ -59,10 +59,6 @@ func _randomize_preset() -> void:
 	player_config.SPRITE_CUSTOMIZATION.EYES_TEXTURE_PATH = _random_eye_texture().resource_path
 	player_config.SPRITE_CUSTOMIZATION.MOUTH_TEXTURE_PATH = _random_mouth_texture().resource_path
 	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.values().pick_random()
-	player_config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler \
-			.handlers \
-			.values() \
-			.pick_random()
 
 
 func _random_eye_texture() -> Texture:
@@ -118,11 +114,6 @@ func _on_player_config_display_mouth_color_changed(color: Color) -> void:
 	player_config_display.update_player(player_config)
 
 
-func _on_player_config_display_movement_bonus_change_requested() -> void:
-	menus.open_movement_bonus()
-	main_window.visible = not IS_SMALL
-
-
 func _on_player_config_display_name_changed(new_name: String) -> void:
 	player_config.PLAYER_NAME = new_name
 	player_config_display.update_player(player_config)
@@ -157,12 +148,6 @@ func _on_menus_eyes_selected(sprite_path: String) -> void:
 
 func _on_menus_mouth_selected(sprite_path: String) -> void:
 	player_config.SPRITE_CUSTOMIZATION.MOUTH_TEXTURE_PATH = sprite_path
-	player_config_display.update_player(player_config)
-	main_window.show()
-
-
-func _on_menus_movement_bonus_selected(handler: StaticMovementBonusHandler.handlers) -> void:
-	player_config.MOVEMENT_BONUS_HANDLER = handler
 	player_config_display.update_player(player_config)
 	main_window.show()
 

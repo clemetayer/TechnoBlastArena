@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c5xduddhansus" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerConfigDisplay/player_config_display.gd" id="1_wbmej"]
 [ext_resource type="PackedScene" uid="uid://byfuym260iolg" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerSpriteConfig/player_sprite_config.tscn" id="2_w6f5r"]
 [ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="4_ob203"]
-[ext_resource type="Texture2D" uid="uid://5q8q7xma7uqd" path="res://Misc/Inkscape/dash.svg" id="6_adqru"]
 
 [node name="PlayerConfigDisplay" type="VBoxContainer" unique_id=2128731786]
 anchors_preset = 15
@@ -43,14 +42,6 @@ icon = ExtResource("4_ob203")
 icon_alignment = 1
 expand_icon = true
 
-[node name="MovementBonus" type="Button" parent="Weapons" unique_id=1142595399 groups=["ui_open"]]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 4.0
-icon = ExtResource("6_adqru")
-icon_alignment = 1
-expand_icon = true
-
 [connection signal="focus_exited" from="Name" to="." method="_on_name_focus_exited"]
 [connection signal="elimination_text_change_triggered" from="Player" to="." method="_on_player_elimination_text_change_triggered"]
 [connection signal="eyes_change_triggered" from="Player" to="." method="_on_player_eyes_change_triggered"]
@@ -61,4 +52,3 @@ expand_icon = true
 [connection signal="randomize" from="Player" to="." method="_on_player_randomize"]
 [connection signal="secondary_color_changed" from="Player" to="." method="_on_player_secondary_color_changed"]
 [connection signal="pressed" from="Weapons/Primary" to="." method="_on_primary_pressed"]
-[connection signal="pressed" from="Weapons/MovementBonus" to="." method="_on_movement_bonus_pressed"]

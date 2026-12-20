@@ -18,17 +18,7 @@ const NOT_JOYSTICK_DEVICE_IDS := [
 	InputEvent.DEVICE_ID_MOUSE,
 ]
 const DEVICE_ACTION_FORMAT := "%s_%d"
-const ACTIONS_TO_MAP := [
-	"up",
-	"down",
-	"left",
-	"right",
-	"jump",
-	"fire",
-	"movement_bonus",
-	"shield",
-	"powerup",
-]
+const ACTIONS_TO_MAP := ["up", "down", "left", "right", "jump", "fire", "shield", "powerup"]
 
 const SPECIAL_MOUSE_ACTIONS := ["shield", "fire"]
 

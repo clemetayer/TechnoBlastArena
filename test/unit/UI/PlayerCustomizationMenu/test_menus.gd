@@ -39,20 +39,6 @@ func test_set_primary_weapon_data():
 	assert_called(item_grid, "set_items")
 
 
-func test_set_movement_bonus_data():
-	# given
-	var item_grid = double(
-		load("res://Scenes/UI/PlayerCustomizationMenu/ItemsGridMenu/items_grid_menu.gd")
-	).new()
-	stub(item_grid, "set_items").to_do_nothing()
-	menus.full_menus["movement_bonus"] = item_grid
-	menus.menus_in_popups["movement_bonus"] = item_grid
-	# when
-	menus._set_movement_bonus_data()
-	# then
-	assert_called(item_grid, "set_items")
-
-
 var open_preset_selection_params := [[true], [false]]
 
 
@@ -81,21 +67,6 @@ func test_open_primary_weapon_grid(params = use_parameters(open_primary_weapon_g
 	common_open_menu_test(is_small)
 	assert_eq(menus.popup_menus_root.primary_weapon.visible, not is_small)
 	assert_eq(menus.full_menus.primary_weapon.visible, is_small)
-
-
-var open_movement_bonus_grid_params := [[true], [false]]
-
-
-func test_open_movement_bonus_grid(params = use_parameters(open_movement_bonus_grid_params)):
-	# given
-	var is_small: bool = params[0]
-	# when
-	menus.toggle_is_small(is_small)
-	menus.open_movement_bonus()
-	# then
-	common_open_menu_test(is_small)
-	assert_eq(menus.popup_menus_root.movement_bonus.visible, not is_small)
-	assert_eq(menus.full_menus.movement_bonus.visible, is_small)
 
 
 var open_elimination_text_menu_params := [[true], [false]]
@@ -208,35 +179,6 @@ func test_primary_weapon_selected(params = use_parameters(primary_weapon_selecte
 	assert_false(menus.popup_background.visible)
 
 
-var movement_bonus_selected_params := [[true], [false]]
-
-
-func test_movement_bonus_selected(params = use_parameters(movement_bonus_selected_params)):
-	# given
-	var is_small: bool = params[0]
-	var item = ItemGridMenuElement.new(
-		StaticMovementBonusHandler.handlers.DASH,
-		"res://icon.svg",
-		"",
-		"",
-	)
-	watch_signals(menus)
-	# when
-	menus.toggle_is_small(is_small)
-	menus.open_movement_bonus()
-	var path_dict = menus.full_menus if is_small else menus.menus_in_popups
-	path_dict.movement_bonus.item_selected.emit(item)
-	# then
-	assert_signal_emitted_with_parameters(
-		menus.movement_bonus_selected,
-		[StaticMovementBonusHandler.handlers.DASH],
-	)
-	assert_false(menus.visible)
-	assert_false(menus.full_menus.movement_bonus.visible)
-	assert_false(menus.popup_menus_root.movement_bonus.visible)
-	assert_false(menus.popup_background.visible)
-
-
 var elimination_text_updated_params := [[true], [false]]
 
 
@@ -302,8 +244,6 @@ var close_menu_params := [
 	[false, "preset_selection"],
 	[true, "primary_weapon"],
 	[false, "primary_weapon"],
-	[true, "movement_bonus"],
-	[false, "movement_bonus"],
 	[true, "elimination_text"],
 	[false, "elimination_text"],
 	[true, "eyes_selection"],

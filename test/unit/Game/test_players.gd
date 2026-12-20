@@ -363,7 +363,6 @@ func create_default_player_config() -> PlayerConfig:
 	config.DESCRIPTION = "description"
 	config.ACTION_HANDLER = StaticActionHandler.handlers.INPUT
 	config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	config.MOVEMENT_BONUS_HANDLER = StaticMovementBonusHandler.handlers.DASH
 	config.SPRITE_CUSTOMIZATION = SpriteCustomizationResource.new()
 	config.SPRITE_CUSTOMIZATION.BODY_COLOR = Color.RED
 	config.SPRITE_CUSTOMIZATION.OUTLINE_COLOR = Color.BLUE
@@ -378,7 +377,6 @@ func create_default_player_config() -> PlayerConfig:
 func compare_player_configs(conf1: PlayerConfig, conf2: PlayerConfig) -> void:
 	assert_eq(conf1.ACTION_HANDLER, conf2.ACTION_HANDLER)
 	assert_eq(conf1.PRIMARY_WEAPON, conf2.PRIMARY_WEAPON)
-	assert_eq(conf1.MOVEMENT_BONUS_HANDLER, conf2.MOVEMENT_BONUS_HANDLER)
 	assert_eq(conf1.SPRITE_CUSTOMIZATION.BODY_COLOR, conf2.SPRITE_CUSTOMIZATION.BODY_COLOR)
 	assert_eq(conf1.SPRITE_CUSTOMIZATION.OUTLINE_COLOR, conf2.SPRITE_CUSTOMIZATION.OUTLINE_COLOR)
 	assert_eq(conf1.ELIMINATION_TEXT, conf2.ELIMINATION_TEXT)

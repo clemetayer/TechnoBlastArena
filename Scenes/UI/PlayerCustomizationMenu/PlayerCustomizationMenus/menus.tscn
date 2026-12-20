@@ -60,20 +60,6 @@ theme_type_variation = &"StdCancelButton"
 icon = ExtResource("2_ivah3")
 expand_icon = true
 
-[node name="MovementBonusGridFull" parent="." unique_id=613864017 instance=ExtResource("3_u54q3")]
-visible = false
-layout_mode = 1
-TITLE = "Movement bonus"
-
-[node name="MovementBonusCloseButton" type="Button" parent="MovementBonusGridFull" unique_id=2013769806 groups=["ui_close"]]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-theme_type_variation = &"StdCancelButton"
-icon = ExtResource("2_ivah3")
-expand_icon = true
-
 [node name="EliminationTextEditFull" parent="." unique_id=207451675 instance=ExtResource("4_cf0a8")]
 visible = false
 layout_mode = 1
@@ -214,23 +200,6 @@ theme_type_variation = &"StdSecondaryPanel"
 [node name="PrimaryWeaponGrid" parent="PrimaryWeaponGridPopup" unique_id=1492187847 instance=ExtResource("3_u54q3")]
 TITLE = "Primary weapon"
 
-[node name="MovementBonusGridPopup" type="Window" parent="." unique_id=1340992315 groups=["ui_close"]]
-oversampling_override = 1.0
-initial_position = 1
-size = Vector2i(600, 350)
-visible = false
-
-[node name="Panel" type="Panel" parent="MovementBonusGridPopup" unique_id=2040904465]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_type_variation = &"StdSecondaryPanel"
-
-[node name="MovementBonusGrid" parent="MovementBonusGridPopup" unique_id=759740823 instance=ExtResource("3_u54q3")]
-TITLE = "Movement bonus"
-
 [node name="EliminationTextEditPopup" type="Window" parent="." unique_id=1851169559 groups=["ui_close"]]
 oversampling_override = 1.0
 initial_position = 1
@@ -363,8 +332,6 @@ text = "Cancel"
 [connection signal="pressed" from="PresetSelectionFull/PresetSelectionCloseButton" to="." method="_on_preset_selection_close_button_pressed"]
 [connection signal="item_selected" from="PrimaryWeaponGridFull" to="." method="_on_primary_weapon_grid_item_selected"]
 [connection signal="pressed" from="PrimaryWeaponGridFull/PrimaryWeaponCloseButton" to="." method="_on_primary_weapon_close_button_pressed"]
-[connection signal="item_selected" from="MovementBonusGridFull" to="." method="_on_movement_bonus_grid_item_selected"]
-[connection signal="pressed" from="MovementBonusGridFull/MovementBonusCloseButton" to="." method="_on_movement_bonus_close_button_pressed"]
 [connection signal="elimination_text_updated" from="EliminationTextEditFull" to="." method="_on_elimination_text_edit_elimination_text_updated"]
 [connection signal="pressed" from="EliminationTextEditFull/EliminationTextCloseButton" to="." method="_on_elimination_text_close_button_pressed"]
 [connection signal="sprite_selected" from="EyesSelectionFull" to="." method="_on_eyes_selection_sprite_selected"]
@@ -381,8 +348,6 @@ text = "Cancel"
 [connection signal="preset_selected" from="PresetSelectionPopup/PresetSelection" to="." method="_on_preset_selection_preset_selected"]
 [connection signal="close_requested" from="PrimaryWeaponGridPopup" to="." method="_on_primary_weapon_close_button_pressed"]
 [connection signal="item_selected" from="PrimaryWeaponGridPopup/PrimaryWeaponGrid" to="." method="_on_primary_weapon_grid_item_selected"]
-[connection signal="close_requested" from="MovementBonusGridPopup" to="." method="_on_movement_bonus_close_button_pressed"]
-[connection signal="item_selected" from="MovementBonusGridPopup/MovementBonusGrid" to="." method="_on_movement_bonus_grid_item_selected"]
 [connection signal="close_requested" from="EliminationTextEditPopup" to="." method="_on_elimination_text_close_button_pressed"]
 [connection signal="elimination_text_updated" from="EliminationTextEditPopup/EliminationTextEdit" to="." method="_on_elimination_text_edit_elimination_text_updated"]
 [connection signal="close_requested" from="EyesSelectionPopup" to="." method="_on_eyes_selection_close_button_pressed"]

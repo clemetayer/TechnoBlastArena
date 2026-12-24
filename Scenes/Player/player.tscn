@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fgxha8wl55pa"]
 
 [ext_resource type="Script" uid="uid://bxq3finp4gfep" path="res://Scenes/Player/player.gd" id="1_b1dbg"]
-[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_1agin"]
+[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_1agin"]
 [ext_resource type="Script" uid="uid://bq2rya8sinnf" path="res://Scenes/Player/paths.gd" id="2_8lsum"]
 [ext_resource type="Texture2D" uid="uid://btcmiq31qee7d" path="res://Scenes/Player/CharacterBody.png" id="2_pi5cj"]
 [ext_resource type="Resource" uid="uid://bscgcqlkl4i5i" path="res://Scenes/Player/player_sounds.tres" id="3_2jnj1"]
@@ -475,7 +475,6 @@ script = ExtResource("1_b1dbg")
 [node name="EAEventBankMounter" type="Node" parent="." unique_id=279887784]
 script = ExtResource("2_1agin")
 _audio_bank_resource = ExtResource("3_2jnj1")
-metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="InputSynchronizer" type="Node" parent="." unique_id=554876520]
 script = ExtResource("5_uow23")

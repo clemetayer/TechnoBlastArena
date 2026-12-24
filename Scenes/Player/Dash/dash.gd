@@ -41,7 +41,10 @@ func reset_dashes() -> void:
 
 
 func activate() -> void:
-	if _dashes_available > 0 and not paths.player_root.is_on_floor():
+	if (
+		_dashes_available > 0 and paths.player_root.get_direction() != Vector2.ZERO
+		and not paths.player_root.is_on_floor()
+	):
 		paths.player_root.override_velocity(
 			paths.player_root.get_direction().normalized() * DASH_VELOCITY
 		)

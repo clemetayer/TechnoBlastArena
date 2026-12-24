@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="EAEventBank" format=3 uid="uid://b01a7fi754e31"]
 
-[ext_resource type="Script" uid="uid://m5hjhn18hhl5" path="res://addons/event_audio/src/ea_event.gd" id="1_x0uqy"]
-[ext_resource type="Script" uid="uid://cims8oultqjyt" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_ksbcy"]
+[ext_resource type="Script" uid="uid://b11xc4t1fbe6w" path="res://addons/event_audio/src/ea_event.gd" id="1_x0uqy"]
+[ext_resource type="Script" uid="uid://dapl3e44u1kqe" path="res://addons/event_audio/src/ea_event_bank.gd" id="2_ksbcy"]
 [ext_resource type="AudioStream" uid="uid://d3nn6s81f3og5" path="res://Scenes/Weapons/Primary/Revolver/gunshot.mp3" id="2_nhajy"]
-[ext_resource type="Script" uid="uid://bst6ukgbke4y4" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_i2naw"]
+[ext_resource type="Script" uid="uid://bafex11qoikor" path="res://addons/event_audio/src/ea_event_playback_settings.gd" id="3_i2naw"]
 [ext_resource type="AudioStream" uid="uid://drq44e664ddqm" path="res://Scenes/Weapons/Primary/Shotgun/shotgun.ogg" id="4_i2naw"]
 
 [sub_resource type="Resource" id="Resource_wgxt1"]

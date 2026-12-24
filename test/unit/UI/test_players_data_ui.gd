@@ -37,17 +37,6 @@ func test_add_player():
 	assert_not_null(pdui._players[1])
 
 
-func test_update_movement():
-	# given
-	var player_data = double(load("res://Scenes/UI/PlayersData/PlayerData/player_data_ui.gd")).new()
-	stub(player_data, "update_movement").to_do_nothing()
-	pdui._players = { 1: player_data }
-	# when
-	pdui.update_movement(1, 2)
-	# then
-	assert_called(player_data, "update_movement", [2])
-
-
 func test_update_lives():
 	# given
 	var player_data = double(load("res://Scenes/UI/PlayersData/PlayerData/player_data_ui.gd")).new()

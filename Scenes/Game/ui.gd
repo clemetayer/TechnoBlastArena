@@ -57,10 +57,6 @@ func init_screen_game_message() -> void:
 	screen_message.show()
 
 
-func update_movement(player_id: int, value) -> void:
-	game_ui.update_movement(player_id, value)
-
-
 func update_lives(idx: int, lives: int) -> void:
 	game_ui.update_lives(idx, lives)
 

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cr1dqueh5df7b"]
 
-[ext_resource type="Script" uid="uid://bj3rx63qr50pk" path="res://test/integration/MovementBonus/MovementBonusDash/scene_movement_bonus_dash.gd" id="1_f5o0p"]
+[ext_resource type="Script" uid="uid://xkbsbwbijwil" path="res://test/integration/Player/Dash/scene_dash.gd" id="1_f5o0p"]
 [ext_resource type="TileSet" uid="uid://c8i1jwmobi66o" path="res://Scenes/Levels/Tilesets/tileset.tres" id="2_xb6o1"]
 
 [node name="SceneMovementBonusDash" type="Node2D" unique_id=1334676304]

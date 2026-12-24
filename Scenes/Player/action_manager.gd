@@ -24,6 +24,7 @@ func _handle_actions() -> void:
 	_handle_jump()
 	_handle_fire()
 	_handle_shield()
+	_handle_dash()
 
 
 func _handle_direction() -> void:
@@ -60,8 +61,12 @@ func _handle_fire() -> void:
 func _handle_shield() -> void:
 	if _is_action_just_active(_action_handler_base.actions.SHIELD):
 		paths.shield.activate_parry()
-		paths.dash.activate()
 	paths.shield.toggle_shielding(_is_action_active(_action_handler_base.actions.SHIELD))
+
+
+func _handle_dash() -> void:
+	if _is_action_just_active(_action_handler_base.actions.SHIELD):
+		paths.dash.activate()
 
 
 # mostly to improve readability

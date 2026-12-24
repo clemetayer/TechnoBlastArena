@@ -26,6 +26,7 @@ func test_handle_actions():
 	stub(action_manager, "_handle_jump").to_do_nothing()
 	stub(action_manager, "_handle_fire").to_do_nothing()
 	stub(action_manager, "_handle_shield").to_do_nothing()
+	stub(action_manager, "_handle_dash").to_do_nothing()
 	# when
 	action_manager._handle_actions()
 	# then
@@ -34,6 +35,7 @@ func test_handle_actions():
 	assert_called(action_manager, "_handle_jump")
 	assert_called(action_manager, "_handle_fire")
 	assert_called(action_manager, "_handle_shield")
+	assert_called(action_manager, "_handle_dash")
 
 
 var handle_direction_params := [
@@ -165,6 +167,21 @@ func test_handle_parry():
 	# then
 	assert_called(shield, "toggle_shielding", [true])
 	assert_called(shield, "activate_parry")
+
+
+func test_handle_dash():
+	# given
+	stub(action_manager, "_is_action_active").to_return(true)
+	stub(action_manager, "_is_action_just_active").to_return(true)
+	var dash = double(load("res://Scenes/Player/Dash/dash.gd")).new()
+	stub(dash, "activate").to_do_nothing()
+	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
+	paths.dash = dash
+	action_manager.paths = paths
+	# when
+	action_manager._handle_dash()
+	# then
+	assert_called(dash, "activate")
 
 
 var is_action_active_params = [[true], [false]]

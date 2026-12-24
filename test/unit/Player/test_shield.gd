@@ -27,21 +27,30 @@ func before_each():
 
 
 ##### TESTS #####
-var toggle_shielding_params := [[true], [false]]
+var toggle_shielding_params := [[true, true], [false, true], [true, false]]
 
 
 func test_toggle_shielding(params = use_parameters(toggle_shielding_params)):
 	# given
 	var shielding = params[0]
+	var on_floor = params[1]
 	set_real_shield_particles()
 	set_real_broken_shield_particles()
+	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
+	paths.player_root = double(CharacterBody2D).new()
+	stub(paths.player_root, "is_on_floor").to_return(on_floor)
+	shield.paths = paths
 	# when
 	shield.toggle_shielding(shielding)
 	# then
-	assert_eq(shield._shielding, shielding)
+	assert_eq(shield._shielding, shielding and on_floor)
 
 
-var toggle_shielding_play_animation_not_broken_params := [[true], [false]]
+var toggle_shielding_play_animation_not_broken_params := [
+	[true, true],
+	[false, true],
+	[true, false],
+]
 
 
 func test_toggle_shielding_play_animation_not_broken(
@@ -49,6 +58,7 @@ func test_toggle_shielding_play_animation_not_broken(
 ):
 	# given
 	var shielding = params[0]
+	var on_floor = params[1]
 	shield._firing = false
 	shield._shielding = false
 	shield._parrying = false
@@ -56,12 +66,16 @@ func test_toggle_shielding_play_animation_not_broken(
 	var shield_particles = set_real_shield_particles()
 	var broken_shield_particles = set_real_broken_shield_particles()
 	var event_audio = _mock_event_audio()
+	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
+	paths.player_root = double(CharacterBody2D).new()
+	stub(paths.player_root, "is_on_floor").to_return(on_floor)
+	shield.paths = paths
 	# when
 	shield.toggle_shielding(shielding)
 	# then
-	assert_eq(shield_particles.emitting, shielding)
+	assert_eq(shield_particles.emitting, shielding and on_floor)
 	assert_false(broken_shield_particles.emitting)
-	if shielding:
+	if shielding and on_floor:
 		assert_called(event_audio, "play_2d", ["shield_loop", shield, ""])
 	else:
 		assert_not_called(event_audio, "play_2d", ["shield_loop", shield, ""])
@@ -77,6 +91,10 @@ func test_toggle_shielding_play_animation_broken():
 	var shield_particles = set_real_shield_particles()
 	var broken_shield_particles = set_real_broken_shield_particles()
 	var event_audio = _mock_event_audio()
+	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
+	paths.player_root = double(CharacterBody2D).new()
+	stub(paths.player_root, "is_on_floor").to_return(true)
+	shield.paths = paths
 	# when
 	shield.toggle_shielding(true)
 	# then
@@ -101,24 +119,33 @@ func test_toggle_shielding_set_color(params = use_parameters(toggle_shielding_se
 	shield._health = health
 	var shield_particles = set_real_shield_particles()
 	set_real_broken_shield_particles()
+	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
+	paths.player_root = double(CharacterBody2D).new()
+	stub(paths.player_root, "is_on_floor").to_return(true)
+	shield.paths = paths
 	# when
 	shield.toggle_shielding(true)
 	# then
 	assert_eq(shield_particles.modulate, gradient.sample(gradient_value))
 
 
-var activate_parry_params := [[true], [false]]
+var activate_parry_params := [[true, true], [false, true], [true, false]]
 
 
 func test_activate_parry(params = use_parameters(activate_parry_params)):
 	# given
 	var is_broken = params[0]
-	shield._health = 0 if is_broken else Shield.BASE_SHIELD_HEALTH
+	var on_floor = params[1]
+	shield._health = 0.0 if is_broken else Shield.BASE_SHIELD_HEALTH
+	var paths = autofree(load("res://Scenes/Player/paths.gd").new())
+	paths.player_root = double(CharacterBody2D).new()
+	stub(paths.player_root, "is_on_floor").to_return(on_floor)
+	shield.paths = paths
 	set_real_parry_time_window()
 	# when
 	shield.activate_parry()
 	# then
-	assert_eq(shield._parrying, not is_broken)
+	assert_eq(shield._parrying, not is_broken and on_floor)
 	await wait_seconds(TEST_PARRY_TIME_WINDOW + 1.0 / 30.0)
 
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://kgy8wqspjowj" path="res://Scenes/Weapons/Primary/Revolver/revolver.gd" id="1_71ky4"]
 [ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="2_di3r8"]
-[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_qs133"]
+[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_qs133"]
 [ext_resource type="Resource" uid="uid://b01a7fi754e31" path="res://Scenes/Weapons/Primary/primary_weapon_sounds.tres" id="3_degyq"]
 
 [sub_resource type="Gradient" id="Gradient_5vcv6"]
@@ -15,7 +15,6 @@ script = ExtResource("1_71ky4")
 [node name="EAEventBankMounter" type="Node" parent="." unique_id=1021941805]
 script = ExtResource("2_qs133")
 _audio_bank_resource = ExtResource("3_degyq")
-metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1201147951]
 scale = Vector2(0.25, 0.25)

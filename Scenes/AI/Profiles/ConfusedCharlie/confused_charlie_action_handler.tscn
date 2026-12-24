@@ -8,10 +8,12 @@
 [ext_resource type="Script" uid="uid://befji7cta4am4" path="res://Scenes/AI/Actions/ActionResetMovement/action_reset_movement.gd" id="4_w56cs"]
 [ext_resource type="Script" uid="uid://c2t4cu8eagliu" path="res://Scenes/AI/Actions/AimAtTarget/aim_at_target.gd" id="6_3fw6g"]
 [ext_resource type="Script" uid="uid://840htl6a0i34" path="res://Scenes/AI/Actions/MoveTowardsDesiredPosition/move_towards_desired_position.gd" id="8_w56cs"]
+[ext_resource type="Script" uid="uid://crkjak4kyv56m" path="res://addons/beehave/nodes/decorators/inverter.gd" id="9_s8s0q"]
 [ext_resource type="Script" uid="uid://ds36escklxmgx" path="res://Scenes/AI/Actions/TriggerAction/trigger_action.gd" id="9_w56cs"]
 [ext_resource type="Script" uid="uid://r8oxes5ochd" path="res://Scenes/AI/Actions/TargetRandomOpponent/target_random_opponent.gd" id="10_vp01d"]
 [ext_resource type="Script" uid="uid://kpw8ii8gfntq" path="res://Scenes/AI/Actions/Shield/shield.gd" id="11_v41mc"]
 [ext_resource type="Script" uid="uid://tebc3hswrvae" path="res://Scenes/AI/Actions/SetDesiredPositionAsTarget/set_desired_position_as_target.gd" id="11_w56cs"]
+[ext_resource type="Script" uid="uid://c3825omy8m645" path="res://Scenes/AI/Actions/IsOnFloor/is_on_floor.gd" id="13_1yy78"]
 
 [node name="ConfusedCharlieActionHandler" type="Node2D" unique_id=1891259273 node_paths=PackedStringArray("BLACKBOARD")]
 script = ExtResource("1_3fw6g")
@@ -56,7 +58,15 @@ metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 SUCCESS_CHANCE = 0.1
 DELAY_TIME = 0.5
 
-[node name="MovementBonus" type="Node" parent="MovementTree/SimpleParallelComposite/MovementBonus" unique_id=301449855]
+[node name="IsInAir" type="Node" parent="MovementTree/SimpleParallelComposite/MovementBonus" unique_id=105960400]
+script = ExtResource("9_s8s0q")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="IsOnFloor" type="Node" parent="MovementTree/SimpleParallelComposite/MovementBonus/IsInAir" unique_id=667987137]
+script = ExtResource("13_1yy78")
+metadata/_custom_type_script = "uid://c3825omy8m645"
+
+[node name="Dash" type="Node" parent="MovementTree/SimpleParallelComposite/MovementBonus" unique_id=301449855]
 script = ExtResource("9_w56cs")
 ACTION = 1
 metadata/_custom_type_script = "uid://ds36escklxmgx"
@@ -110,6 +120,10 @@ SHIELDING = false
 metadata/_custom_type_script = "uid://kpw8ii8gfntq"
 
 [node name="RandomSuccessPerDelay" parent="ShieldTree/SequenceComposite" unique_id=1941385050 instance=ExtResource("4_6brkv")]
+
+[node name="IsOnFloor" type="Node" parent="ShieldTree/SequenceComposite" unique_id=413801628]
+script = ExtResource("13_1yy78")
+metadata/_custom_type_script = "uid://c3825omy8m645"
 
 [node name="AddShield" type="Node" parent="ShieldTree/SequenceComposite" unique_id=1025172445]
 script = ExtResource("11_v41mc")

@@ -9,8 +9,10 @@
 [ext_resource type="Script" uid="uid://840htl6a0i34" path="res://Scenes/AI/Actions/MoveTowardsDesiredPosition/move_towards_desired_position.gd" id="4_p03b1"]
 [ext_resource type="Script" uid="uid://ds36escklxmgx" path="res://Scenes/AI/Actions/TriggerAction/trigger_action.gd" id="4_ytuat"]
 [ext_resource type="Script" uid="uid://kce8ngtftiag" path="res://Scenes/AI/Actions/IsPlayerClose/is_player_close.gd" id="5_iudu7"]
+[ext_resource type="Script" uid="uid://crkjak4kyv56m" path="res://addons/beehave/nodes/decorators/inverter.gd" id="8_kq0c8"]
 [ext_resource type="Script" uid="uid://c2t4cu8eagliu" path="res://Scenes/AI/Actions/AimAtTarget/aim_at_target.gd" id="9_dyd43"]
 [ext_resource type="Script" uid="uid://be042rhos48w0" path="res://Scenes/AI/Actions/HasProjectileToShield/has_projectile_to_shield.gd" id="9_iudu7"]
+[ext_resource type="Script" uid="uid://c3825omy8m645" path="res://Scenes/AI/Actions/IsOnFloor/is_on_floor.gd" id="9_vvvx5"]
 [ext_resource type="Script" uid="uid://r8oxes5ochd" path="res://Scenes/AI/Actions/TargetRandomOpponent/target_random_opponent.gd" id="13_oxjoh"]
 
 [node name="ScaredSarah" type="Node2D" unique_id=1238996551 node_paths=PackedStringArray("BLACKBOARD")]
@@ -41,7 +43,15 @@ metadata/_custom_type_script = "uid://cv74jjdrwevpr"
 script = ExtResource("5_iudu7")
 metadata/_custom_type_script = "uid://cbnbvj8prv63i"
 
-[node name="MovementBonus" type="Node" parent="MovementTree/SequenceComposite" unique_id=1447084878]
+[node name="IsInAir" type="Node" parent="MovementTree/SequenceComposite" unique_id=727841245]
+script = ExtResource("8_kq0c8")
+metadata/_custom_type_script = "uid://crkjak4kyv56m"
+
+[node name="IsOnFloor" type="Node" parent="MovementTree/SequenceComposite/IsInAir" unique_id=1496866588]
+script = ExtResource("9_vvvx5")
+metadata/_custom_type_script = "uid://c3825omy8m645"
+
+[node name="Dash" type="Node" parent="MovementTree/SequenceComposite" unique_id=1447084878]
 script = ExtResource("4_ytuat")
 ACTION = 1
 metadata/_custom_type_script = "uid://ds36escklxmgx"
@@ -78,6 +88,10 @@ metadata/_custom_type_script = "uid://bb0t2ovl7wifo"
 script = ExtResource("2_ytuat")
 metadata/_custom_type_script = "uid://cg016dbe7gs1x"
 
+[node name="IsOnFloor" type="Node" parent="ParryTree/SequenceComposite" unique_id=1645452905]
+script = ExtResource("9_vvvx5")
+metadata/_custom_type_script = "uid://c3825omy8m645"
+
 [node name="HasProjectileToParry" type="Node" parent="ParryTree/SequenceComposite" unique_id=620293286]
 script = ExtResource("9_iudu7")
 metadata/_custom_type_script = "uid://cbnbvj8prv63i"
@@ -88,7 +102,7 @@ DELAY_TIME = 0.5
 
 [node name="Parry" type="Node" parent="ParryTree/SequenceComposite" unique_id=198741950]
 script = ExtResource("4_ytuat")
-ACTION = 2
+ACTION = 1
 metadata/_custom_type_script = "uid://ds36escklxmgx"
 
 [node name="SelectTargetTree" type="Node" parent="." unique_id=2012944359 node_paths=PackedStringArray("blackboard", "actor")]

@@ -189,17 +189,6 @@ func test_on_players_lives_updated():
 	assert_called(mock_ui, "update_lives", [1, 4])
 
 
-func test_on_players_movement_updated():
-	# given
-	var mock_ui = double(load("res://Scenes/Game/ui.gd")).new()
-	stub(mock_ui, "update_movement").to_do_nothing()
-	game.ui = mock_ui
-	# when
-	game._on_players_movement_updated(1, 4.75)
-	# then
-	assert_called(mock_ui, "update_movement", [1, 4.75])
-
-
 func test_on_players_game_message_triggered():
 	# given
 	var mock_ui = double(load("res://Scenes/Game/ui.gd")).new()

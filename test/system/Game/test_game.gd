@@ -138,8 +138,6 @@ func _check_player_data(player_idx: int, config: PlayerConfig):
 		config.SPRITE_CUSTOMIZATION.OUTLINE_COLOR,
 	)
 	assert_eq(ui._players[player_idx].onready_paths.name.text, "temporary_man")
-	var p_movement = ui._players[player_idx]._movement_ui
 	var p_lives = ui._players[player_idx]._lives_ui
-	assert_not_null(p_movement)
 	assert_not_null(p_lives)
 	assert_eq(p_lives.LIVES, 3)

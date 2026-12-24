@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bk432pjh3l74b"]
 
 [ext_resource type="Script" uid="uid://652msoi8ssw3" path="res://Scenes/Player/Shield/shield.gd" id="1_56yob"]
-[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_dc8x3"]
+[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="2_dc8x3"]
 [ext_resource type="Texture2D" uid="uid://xtprt5lwbpqn" path="res://Scenes/Player/Octagon.png" id="2_uf4hy"]
 [ext_resource type="Resource" uid="uid://xhy2ww4gh42d" path="res://Scenes/Player/Shield/shield_sounds.tres" id="3_ro2dt"]
 
@@ -296,7 +296,6 @@ script = ExtResource("1_56yob")
 [node name="EAEventBankMounter" type="Node" parent="." unique_id=606289177]
 script = ExtResource("2_dc8x3")
 _audio_bank_resource = ExtResource("3_ro2dt")
-metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="BrokenShieldRegenBar" type="ProgressBar" parent="." unique_id=1541443306]
 visible = false

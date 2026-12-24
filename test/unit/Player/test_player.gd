@@ -105,6 +105,7 @@ func test_physics_process_falling(params = use_parameters(physics_process_fallin
 	stub(mock_player, "_is_on_floor").to_return(false)
 	stub(mock_player, "_predict_bounces").to_do_nothing()
 	stub(mock_player, "_buffer_velocity").to_do_nothing()
+	paths.shield = mock_shield_movement_locked(false)
 	var expected_velocity = Vector2.ZERO + Vector2.DOWN * ProjectSettings.get_setting(
 		"physics/2d/default_gravity"
 	) * mock_player.WEIGHT * 1.0 / 60.0 # falling velocity
@@ -128,14 +129,16 @@ func test_physics_process_falling(params = use_parameters(physics_process_fallin
 
 
 var physics_process_on_floor_params := [
-	[Vector2.ZERO, Vector2.ZERO],
-	[Vector2.LEFT, Vector2.ZERO],
-	[Vector2.ZERO, Vector2.DOWN * 100],
+	[Vector2.ZERO, Vector2.ZERO, false],
+	[Vector2.LEFT, Vector2.ZERO, false],
+	[Vector2.ZERO, Vector2.DOWN * 100, false],
+	[Vector2.LEFT, Vector2.ZERO, true],
 ]
 
 
 func test_physics_process_on_floor(params = use_parameters(physics_process_on_floor_params)):
 	# given
+	var shield_movement_locked = params[2]
 	var game_proxy = load("res://Scenes/Game/players.gd").new()
 	var player_config = load("res://test/unit/Player/default_player_config.tres")
 	game_proxy._players_data = { 1: { "config": player_config } }
@@ -157,16 +160,18 @@ func test_physics_process_on_floor(params = use_parameters(physics_process_on_fl
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = false
 	paths.hitstun_manager = hitstun_manager
+	paths.shield = mock_shield_movement_locked(shield_movement_locked)
 	mock_player.paths = paths
 	stub(mock_player, "_is_on_floor").to_return(true)
 	stub(mock_player, "_predict_bounces").to_do_nothing()
 	stub(mock_player, "_buffer_velocity").to_do_nothing()
 	var expected_velocity = Vector2.ZERO
-	expected_velocity.x = move_toward(
-		params[1].x,
-		params[0].x * mock_player.TARGET_SPEED,
-		mock_player.FLOOR_ACCELERATION * 1.0 / 60.0,
-	)
+	if not shield_movement_locked:
+		expected_velocity.x = move_toward(
+			params[1].x,
+			params[0].x * mock_player.TARGET_SPEED,
+			mock_player.FLOOR_ACCELERATION * 1.0 / 60.0,
+		)
 	# when
 	mock_player._physics_process(1.0 / 60.0)
 	# then
@@ -179,8 +184,12 @@ func test_physics_process_on_floor(params = use_parameters(physics_process_on_fl
 	paths_node.free()
 
 
-func test_physics_process_jumping():
+var physics_process_jumping_params := [[true], [false]]
+
+
+func test_physics_process_jumping(params = use_parameters(physics_process_jumping_params)):
 	# given
+	var movement_locked = params[0]
 	var game_proxy = load("res://Scenes/Game/players.gd").new()
 	var player_config = load("res://test/unit/Player/default_player_config.tres")
 	game_proxy._players_data = { 1: { "config": player_config } }
@@ -202,12 +211,13 @@ func test_physics_process_jumping():
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = false
 	paths.hitstun_manager = hitstun_manager
+	paths.shield = mock_shield_movement_locked(movement_locked)
 	mock_player.paths = paths
 	stub(mock_player, "_is_on_floor").to_return(true)
 	stub(mock_player, "_predict_bounces").to_do_nothing()
 	stub(mock_player, "_buffer_velocity").to_do_nothing()
 	var expected_velocity = Vector2.ZERO
-	expected_velocity.y = mock_player.JUMP_VELOCITY
+	expected_velocity.y = 0.0 if movement_locked else mock_player.JUMP_VELOCITY
 	# when
 	mock_player._physics_process(1.0 / 60.0)
 	# then
@@ -242,6 +252,7 @@ func test_physics_process_hitstunned():
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = true
 	paths.hitstun_manager = hitstun_manager
+	paths.shield = mock_shield_movement_locked(false)
 	mock_player.paths = paths
 	stub(mock_player, "_is_on_floor").to_return(true)
 	stub(mock_player, "_get_collisions_normal").to_return(Vector2.LEFT)
@@ -288,6 +299,7 @@ func test_physics_process_override_velocity():
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = false
 	paths.hitstun_manager = hitstun_manager
+	paths.shield = mock_shield_movement_locked(false)
 	mock_player.paths = paths
 	stub(mock_player, "_is_on_floor").to_return(true)
 	stub(mock_player, "_get_collisions_normal").to_return(Vector2.LEFT)
@@ -334,6 +346,7 @@ func test_add_velocity():
 	var hitstun_manager = load("res://Scenes/Player/hitstun_manager.gd").new()
 	hitstun_manager.hitstunned = false
 	paths.hitstun_manager = hitstun_manager
+	paths.shield = mock_shield_movement_locked(false)
 	mock_player.paths = paths
 	stub(mock_player, "_is_on_floor").to_return(true)
 	stub(mock_player, "_get_collisions_normal").to_return(Vector2.LEFT)
@@ -638,3 +651,9 @@ func _on_last_hit_owner_changed(new_owner: Node2D) -> void:
 func _on_abilities_toggled(active: bool) -> void:
 	abilities_toggled_times_called += 1
 	abilities_toggled_args.append([active])
+
+
+func mock_shield_movement_locked(value: bool):
+	var shield = double(load("res://Scenes/Player/Shield/shield.gd")).new()
+	stub(shield, "movement_locked").to_return(value)
+	return shield

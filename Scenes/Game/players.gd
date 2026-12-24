@@ -5,7 +5,6 @@ extends CanvasLayer
 ##### SIGNALS #####
 signal lives_updated(player_idx: int, new_value: int)
 signal player_won
-signal movement_updated(player_idx: int, new_value)
 signal game_message_triggered(message: String)
 
 ##### VARIABLES #####
@@ -143,7 +142,6 @@ func _spawn_player(player_idx: int, spawn_position: Vector2) -> void:
 	add_child(player_instance)
 	player_instance.global_position = spawn_position
 	player_instance.connect("killed", _on_player_killed)
-	player_instance.connect("movement_updated", _on_player_movement_updated)
 	player_instance.connect("game_message_triggered", _on_player_game_message_triggered)
 
 
@@ -173,10 +171,6 @@ func _on_player_killed(idx: int) -> void:
 			_players_game_over_idx.push_front(idx)
 		if _is_only_one_player_alive():
 			emit_signal("player_won")
-
-
-func _on_player_movement_updated(player_id: int, value) -> void:
-	emit_signal("movement_updated", player_id, value)
 
 
 func _on_player_game_message_triggered(id: int) -> void:

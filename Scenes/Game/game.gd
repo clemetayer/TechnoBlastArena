@@ -103,10 +103,6 @@ func _on_players_lives_updated(player_id: int, new_value: int) -> void:
 	ui.update_lives(player_id, new_value)
 
 
-func _on_players_movement_updated(player_id: int, value) -> void:
-	ui.update_movement(player_id, value)
-
-
 func _on_players_game_message_triggered(message: String) -> void:
 	ui.display_message(message, false)
 

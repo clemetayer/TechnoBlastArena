@@ -56,15 +56,8 @@ func test_intro():
 	await _sender.idle
 	_sender.release_all()
 	assert_eq(scene.get_projectiles_count(), 0)
+	await wait_seconds(0.5)
 	var p1_ori_pos = scene.get_player(1).global_position
-	_sender \
-			.action_down(TestUtils.to_test_action("left")) \
-			.action_down(TestUtils.to_test_action("movement_bonus")) \
-			.hold_for(.05)
-	await _sender.idle
-	_sender.release_all()
-	await wait_seconds(0.1)
-	assert_almost_eq(scene.get_player(1).global_position.x, p1_ori_pos.x, 50)
 	_sender \
 			.action_down(TestUtils.to_test_action("jump")) \
 			.action_down(TestUtils.to_test_action("right")) \
@@ -75,7 +68,7 @@ func test_intro():
 	assert_lt(scene.get_player(1).global_position.y, p1_ori_pos.y)
 	assert_gt(scene.get_player(1).global_position.x, p1_ori_pos.x)
 	# checks the countdown
-	await wait_seconds(1)
+	await wait_seconds(0.5)
 	assert_eq(scene.get_game_message(), "3")
 	await wait_seconds(1)
 	assert_eq(scene.get_game_message(), "2")
@@ -91,12 +84,3 @@ func test_intro():
 	_sender.release_all()
 	await wait_process_frames(2)
 	assert_eq(scene.get_projectiles_count(), 1)
-	p1_ori_pos = scene.get_player(1).global_position
-	_sender \
-			.action_down(TestUtils.to_test_action("left")) \
-			.action_down(TestUtils.to_test_action("movement_bonus")) \
-			.hold_for(.05)
-	await _sender.idle
-	_sender.release_all()
-	await wait_seconds(0.25)
-	assert_lt(scene.get_player(1).global_position.x, p1_ori_pos.x)

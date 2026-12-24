@@ -24,7 +24,6 @@ func test_init():
 	stub(mock_player_data, "_clean").to_do_nothing()
 	stub(mock_player_data, "_init_sprites").to_do_nothing()
 	stub(mock_player_data, "_init_player_outline").to_do_nothing()
-	stub(mock_player_data, "_init_movement").to_do_nothing()
 	stub(mock_player_data, "_add_h_separator").to_do_nothing()
 	stub(mock_player_data, "_init_lives").to_do_nothing()
 	stub(mock_player_data, "_init_name").to_do_nothing()
@@ -34,28 +33,14 @@ func test_init():
 	sprites.EYES_TEXTURE_PATH = "res://Scenes/Player/Eyes/eyes_1.PNG"
 	sprites.MOUTH_TEXTURE_PATH = "res://Scenes/Player/Mouth/mouth_1.PNG"
 	# when
-	mock_player_data.init(sprites, 1, "Funky Franklin", 1, 3)
+	mock_player_data.init(sprites, "Funky Franklin", 1, 3)
 	# then
 	assert_called(mock_player_data, "_clean")
 	assert_called(mock_player_data, "_init_sprites", [sprites])
 	assert_called(mock_player_data, "_init_player_outline", [1])
-	assert_called(mock_player_data, "_init_movement", [1])
 	assert_called(mock_player_data, "_add_h_separator")
 	assert_called(mock_player_data, "_init_lives", [3])
 	assert_called(mock_player_data, "_init_name", ["Funky Franklin"])
-
-
-func test_update_movement():
-	# given
-	var movement_ui = double(
-		load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")
-	).new()
-	stub(movement_ui, "set_value")
-	player_data._movement_ui = movement_ui
-	# when
-	player_data.update_movement(2)
-	# then
-	assert_called(movement_ui, "set_value", [2])
 
 
 func test_update_lives():
@@ -114,21 +99,6 @@ func test_init_sprites():
 	mouth.free()
 
 
-func test_init_movement():
-	# given
-	var important_data = Node2D.new()
-	add_child(important_data)
-	wait_for_signal(important_data.tree_entered, 0.25)
-	player_data.important_data = important_data
-	# when
-	player_data._init_movement(StaticMovementBonusHandler.handlers.DASH)
-	# then
-	assert_eq(important_data.get_child_count(), 1)
-	assert_not_null(player_data._movement_ui)
-	# cleanup
-	important_data.free()
-
-
 func test_init_lives():
 	# given
 	var important_data = Node2D.new()
@@ -154,19 +124,6 @@ func test_init_name():
 	assert_eq(l_name.text, "test")
 	# cleanup
 	l_name.free()
-
-
-func test_on_movement_update_ui():
-	# given
-	var movement_ui = double(
-		load("res://Scenes/UI/PlayersData/PlayerData/Templates/counter_block.gd")
-	).new()
-	stub(movement_ui, "set_value").to_do_nothing()
-	player_data._movement_ui = movement_ui
-	# when
-	player_data._on_movement_update_ui(123)
-	# then
-	assert_called(movement_ui, "set_value", [123])
 
 
 func test_init_player_outline():

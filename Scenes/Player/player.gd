@@ -81,10 +81,6 @@ func _physics_process(delta: float) -> void:
 		_additional_vector = Vector2.ZERO
 
 		var acceleration = FLOOR_ACCELERATION if _is_on_floor() else AIR_ACCELERATION
-		DebugInterface.set_debug_text(
-			"movement_locked_%d" % PLAYER_ID,
-			paths.shield.movement_locked(),
-		)
 		velocity.x = move_toward(
 			velocity.x,
 			0.0 if paths.shield.movement_locked() else direction.x * TARGET_SPEED,

@@ -45,12 +45,13 @@ var _movement_locked := false
 
 ##### PUBLIC METHODS #####
 func toggle_shielding(active: bool) -> void:
-	_handle_normal_shield(active)
-	_handle_broken_shield(active)
+	var valid_activated = active and paths.player_root.is_on_floor()
+	_handle_normal_shield(valid_activated)
+	_handle_broken_shield(valid_activated)
 	shield_particles.modulate = DAMAGE_GRADIENT.sample(
 		float(BASE_SHIELD_HEALTH - _health) / BASE_SHIELD_HEALTH
 	)
-	_shielding = active
+	_shielding = valid_activated
 
 
 func activate_parry() -> void:
@@ -102,11 +103,11 @@ func _handle_broken_shield(active: bool) -> void:
 
 
 func _should_show_shield(shield_active: bool) -> bool:
-	return shield_active and not _is_broken() and not _firing and paths.player_root.is_on_floor()
+	return shield_active and not _is_broken() and not _firing
 
 
 func _should_show_broken_shield(shield_active: bool) -> bool:
-	return shield_active and _is_broken() and not _firing and paths.player_root.is_on_floor()
+	return shield_active and _is_broken() and not _firing
 
 
 func _hit(hit_data: PlayerHitData) -> HitResult:

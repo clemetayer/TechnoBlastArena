@@ -79,19 +79,6 @@ func test_init_screen_game_message():
 	assert_called(mock_screen_message, "init")
 
 
-func test_update_movement():
-	# given
-	var player_id = 1
-	var value = 10.0
-	var mock_game_ui = double(load("res://Scenes/UI/PlayersData/players_data_ui.gd")).new()
-	stub(mock_game_ui, "update_movement").to_do_nothing()
-	ui.game_ui = mock_game_ui
-	# when
-	ui.update_movement(player_id, value)
-	# then
-	assert_called(mock_game_ui, "update_movement", [1, 10.0])
-
-
 func test_update_lives():
 	# given
 	var player_id = 1

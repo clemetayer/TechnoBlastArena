@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://defsg2qoo1m2f" path="res://Misc/Particles/kenney_particle-pack/spark_05.png" id="12_c1uyt"]
 [ext_resource type="Texture2D" uid="uid://b4t0oogv0yrr8" path="res://Misc/Particles/kenney_particle-pack/spark_02.png" id="13_1oe48"]
 [ext_resource type="Script" uid="uid://cf8hh2im4rr1y" path="res://Scenes/DestructibleWalls/player_interactions_manager.gd" id="14_jedvq"]
-[ext_resource type="Script" uid="uid://byvfmb7l8k3uj" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="18_jedvq"]
+[ext_resource type="Script" uid="uid://cshhjgdnsgsjn" path="res://addons/event_audio/src/ea_event_bank_mounter.gd" id="18_jedvq"]
 [ext_resource type="Resource" uid="uid://cncdxwk5mtfjk" path="res://Scenes/DestructibleWalls/destructible_wall_sounds.tres" id="19_k5ou3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yaxuf"]
@@ -436,7 +436,6 @@ script = ExtResource("1_8dscf")
 [node name="EAEventBankMounter" type="Node" parent="." unique_id=1268851202]
 script = ExtResource("18_jedvq")
 _audio_bank_resource = ExtResource("19_k5ou3")
-metadata/_custom_type_script = "uid://byvfmb7l8k3uj"
 
 [node name="HealthManager" type="Node" parent="." unique_id=1534582272]
 script = ExtResource("3_5dy7q")

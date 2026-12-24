@@ -12,6 +12,7 @@ const PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER := 1.2
 const PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER := 1.2
 const MAX_BULLETS_DUPLICATED := 32 # To prevent silly players to try to put 5 splitters next to each other to spawn about 759375 projectiles and crash the game
 const COUNTER_BLOCK_SCENE_PATH = "res://Scenes/Weapons/Powerups/Common/element_counter.tscn"
+const COUNTER_POSITION := Vector2(0, -100)
 
 #---- EXPORTS -----
 @export var LIVES := -1 # Negative for infinite amount
@@ -36,6 +37,8 @@ var _counter
 func _ready():
 	if LIVES > 0:
 		_counter = load(COUNTER_BLOCK_SCENE_PATH).instantiate()
+		_counter.rotation = PI / 2
+		_counter.position = COUNTER_POSITION
 		_counter.set_amount(LIVES)
 		add_child(_counter)
 		_counter.empty.connect(_on_element_counter_empty)

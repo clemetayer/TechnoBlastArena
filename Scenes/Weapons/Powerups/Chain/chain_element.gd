@@ -7,6 +7,7 @@ signal destroyed()
 ##### VARIABLES #####
 #---- CONSTANTS -----
 const COUNTER_BLOCK_SCENE_PATH = "res://Scenes/Weapons/Powerups/Common/element_counter.tscn"
+const COUNTER_POSITION := Vector2(0, -100)
 
 #---- EXPORTS -----
 @export var LIVES := -1 # Negative for infinite amount
@@ -26,6 +27,8 @@ var _counter = null
 func _ready():
 	if LIVES > 0:
 		_counter = load(COUNTER_BLOCK_SCENE_PATH).instantiate()
+		_counter.rotation = PI / 2
+		_counter.position = COUNTER_POSITION
 		_counter.set_amount(LIVES)
 		add_child(_counter)
 		_counter.empty.connect(_on_element_counter_empty)

@@ -8,10 +8,10 @@ signal show_ai_presets_triggered
 ##### VARIABLES #####
 #---- STANDARD -----
 #==== ONREADY ====
-@onready var player_sprite := $"HBoxContainer/VBoxContainer/PlayerSprite"
+@onready var player_sprite := $"HBoxContainer/VBoxContainer/HBoxContainer/PlayerSprite"
 @onready var close_button := $"HBoxContainer/VBoxContainer/Tools/HBoxContainer/DeleteButton"
 @onready var ai_preset_selection_button := $"HBoxContainer/VBoxContainer/Tools/HBoxContainer/AIPresetSelectionButton"
-@onready var primary_weapon := $"HBoxContainer/Weapons/MarginContainer/HBoxContainer/PrimaryWeapon"
+@onready var primary_weapon := $"HBoxContainer/VBoxContainer/HBoxContainer/PrimaryWeapon"
 @onready var player_name := $"HBoxContainer/VBoxContainer/Name"
 
 

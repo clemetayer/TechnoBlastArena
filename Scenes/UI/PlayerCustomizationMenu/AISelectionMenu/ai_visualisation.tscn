@@ -21,39 +21,10 @@ script = ExtResource("1_fp874")
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=637990922]
 layout_mode = 2
 
-[node name="Weapons" type="MarginContainer" parent="HBoxContainer" unique_id=1339573164]
-layout_mode = 2
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_bottom = 32
-
-[node name="Panel" type="Panel" parent="HBoxContainer/Weapons" unique_id=1508967144]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Weapons" unique_id=856838369]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
-
-[node name="HBoxContainer" type="VBoxContainer" parent="HBoxContainer/Weapons/MarginContainer" unique_id=297495301]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 32
-
-[node name="PrimaryWeapon" type="TextureRect" parent="HBoxContainer/Weapons/MarginContainer/HBoxContainer" unique_id=1849000222]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-texture = ExtResource("3_ai2cv")
-expand_mode = 3
-stretch_mode = 5
-
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=717598794]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 15.0
+size_flags_stretch_ratio = 30.0
 theme_override_constants/separation = 8
 
 [node name="Name" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=498671043]
@@ -61,10 +32,21 @@ layout_mode = 2
 text = "Player"
 horizontal_alignment = 1
 
-[node name="PlayerSprite" parent="HBoxContainer/VBoxContainer" unique_id=1500284081 instance=ExtResource("2_fp874")]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=72341478]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 7.0
+
+[node name="PlayerSprite" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1500284081 instance=ExtResource("2_fp874")]
+layout_mode = 2
+size_flags_stretch_ratio = 3.0
+
+[node name="PrimaryWeapon" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1849000222]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("3_ai2cv")
+expand_mode = 5
+stretch_mode = 5
 
 [node name="Tools" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1892159043]
 layout_mode = 2

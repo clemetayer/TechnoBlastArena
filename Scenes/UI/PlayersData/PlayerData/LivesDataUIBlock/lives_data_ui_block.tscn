@@ -1,47 +1,48 @@
-[gd_scene load_steps=4 format=3 uid="uid://ctlxmywqufgnr"]
+[gd_scene format=3 uid="uid://ctlxmywqufgnr"]
 
 [ext_resource type="Script" uid="uid://dcvsvdqunpl1b" path="res://Scenes/UI/PlayersData/PlayerData/LivesDataUIBlock/lives_data_ui_block.gd" id="1_8b5gb"]
 [ext_resource type="Texture2D" uid="uid://ccae3ny56f3ox" path="res://Misc/Inkscape/heart.svg" id="2_mqsek"]
 [ext_resource type="Texture2D" uid="uid://cfdv2q6wok3qm" path="res://Misc/Inkscape/white_circle.svg" id="3_uviwd"]
 
-[node name="CounterBlock" type="HBoxContainer"]
+[node name="CounterBlock" type="HBoxContainer" unique_id=553172896]
 custom_minimum_size = Vector2(63, 26)
 size_flags_vertical = 3
 script = ExtResource("1_8b5gb")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=1945200594]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("2_mqsek")
 expand_mode = 3
 
-[node name="AmountLeft" type="VBoxContainer" parent="."]
+[node name="AmountLeft" type="VBoxContainer" parent="." unique_id=2081128476]
 custom_minimum_size = Vector2(6, 0)
 layout_mode = 2
+size_flags_stretch_ratio = 2.0
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="AmountLeft"]
+[node name="TextureRect" type="TextureRect" parent="AmountLeft" unique_id=88379895]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_uviwd")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="TextureRect2" type="TextureRect" parent="AmountLeft"]
+[node name="TextureRect2" type="TextureRect" parent="AmountLeft" unique_id=27463698]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_uviwd")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="TextureRect3" type="TextureRect" parent="AmountLeft"]
+[node name="TextureRect3" type="TextureRect" parent="AmountLeft" unique_id=895794941]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("3_uviwd")
 expand_mode = 4
 stretch_mode = 4
 
-[node name="Overflow" type="Label" parent="."]
+[node name="Overflow" type="Label" parent="." unique_id=178199606]
 custom_minimum_size = Vector2(14, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 16

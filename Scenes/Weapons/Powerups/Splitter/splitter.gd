@@ -8,8 +8,8 @@ signal destroyed
 ##### VARIABLES #####
 #---- CONSTANTS -----
 const PROJECTILE_DUPLICATES := 5 # note : most likely should be an uneven number (to let the original projectile keep its trajectory)
-const PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER := 1.2
-const PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER := 1.2
+const PROJECTILE_DUP_DAMAGE_BONUS_MULTIPLIER := 3
+const PROJECTILE_DUP_KNOCKBACK_BONUS_MULTIPLIER := 3
 const MAX_BULLETS_DUPLICATED := 32 # To prevent silly players to try to put 5 splitters next to each other to spawn about 759375 projectiles and crash the game
 const COUNTER_BLOCK_SCENE_PATH = "res://Scenes/Weapons/Powerups/Common/element_counter.tscn"
 const COUNTER_POSITION := Vector2(0, -100)

@@ -71,14 +71,23 @@ position = Vector2(1440, 290)
 position = Vector2(-1, -629)
 scale = Vector2(1.25, 1.25)
 
-[node name="ChainElement" parent="Props" unique_id=1490029315 instance=ExtResource("7_p68mt")]
+[node name="UpLeftChain" parent="Props" unique_id=1490029315 instance=ExtResource("7_p68mt")]
 position = Vector2(-1700, -1350)
 rotation = 0.4003056
 
-[node name="ChainElement2" parent="Props" unique_id=671479424 instance=ExtResource("7_p68mt")]
+[node name="DownLeftChain" parent="Props" unique_id=131599151 instance=ExtResource("7_p68mt")]
+position = Vector2(-1700, -470)
+rotation = -1.5707964
+
+[node name="UpRightChain" parent="Props" unique_id=671479424 instance=ExtResource("7_p68mt")]
 position = Vector2(1700, -1350)
 rotation = 2.6972988
 scale = Vector2(0.74999994, 0.74999994)
+
+[node name="DownRightChain" parent="Props" unique_id=444486239 instance=ExtResource("7_p68mt")]
+position = Vector2(1700, -470)
+rotation = -1.5707964
+scale = Vector2(0.5625, 0.5625)
 
 [node name="DebugLines" type="Node2D" parent="." unique_id=1700153745]
 visible = false

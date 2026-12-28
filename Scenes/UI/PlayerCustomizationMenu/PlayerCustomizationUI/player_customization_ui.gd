@@ -31,6 +31,7 @@ var player_config: PlayerConfig
 ##### PROCESSING #####
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	preset_selection_button.grab_focus()
 	_init_small()
 	_init_allow_save()
 	_init_player_config()

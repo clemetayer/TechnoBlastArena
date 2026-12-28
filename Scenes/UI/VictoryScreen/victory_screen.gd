@@ -20,6 +20,7 @@ func _ready():
 ##### PUBLIC METHODS #####
 func show_victory(players: Array) -> void:
 	show()
+	next_button.grab_focus()
 	for player_rank_idx in range(player_grid.get_child_count()):
 		var player_rank = player_grid.get_child(player_rank_idx)
 		if player_rank_idx < players.size():

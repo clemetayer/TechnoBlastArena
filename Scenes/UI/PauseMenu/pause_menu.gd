@@ -35,6 +35,11 @@ func pause() -> void:
 	music_manager.filter_in()
 	tree.set_pause(true)
 	RuntimeUtils.pause_toggled.emit(true)
+	reset_focus()
+
+
+func reset_focus() -> void:
+	resume_button.grab_focus()
 
 
 ##### SIGNAL MANAGEMENT #####

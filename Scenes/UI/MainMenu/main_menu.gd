@@ -24,6 +24,7 @@ var tree # mostly for test purposes, to easily stub the scene tree
 func _ready():
 	if tree == null: # check to avoid erasing the test stub
 		tree = get_tree()
+	multiplayer_button.grab_focus()
 
 
 ##### SIGNAL MANAGEMENT #####
@@ -32,7 +33,7 @@ func _on_multiplayer_pressed() -> void:
 
 
 func _on_options_pressed() -> void:
-	options_menu.show()
+	options_menu.open()
 
 
 func _on_customization_pressed() -> void:
@@ -44,4 +45,4 @@ func _on_quit_pressed() -> void:
 
 
 func _on_options_menu_return_triggered() -> void:
-	options_menu.hide()
+	multiplayer_button.grab_focus()

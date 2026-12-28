@@ -85,9 +85,10 @@ func _on_chronometer_time_over() -> void:
 
 func _on_pause_menu_options_triggered() -> void:
 	pause_menu.hide()
-	options_menu.show()
+	options_menu.open()
 
 
 func _on_options_menu_return_triggered() -> void:
 	options_menu.hide()
 	pause_menu.show()
+	pause_menu.reset_focus()

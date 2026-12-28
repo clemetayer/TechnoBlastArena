@@ -25,6 +25,16 @@ func test_save_options():
 	assert_signal_emitted(options_menu.return_triggered)
 
 
+func test_open():
+	# given
+	options_menu.hide()
+	# when
+	options_menu.open()
+	# then
+	assert_true(options_menu.visible)
+	assert_true(options_menu.init_focus_element.has_focus())
+
+
 ##### UTILS #####
 func mock_runtime_configs():
 	var runtime_config = double(load("res://Utils/Config/runtime_config.gd")).new()

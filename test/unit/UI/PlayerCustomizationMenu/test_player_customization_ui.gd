@@ -39,6 +39,7 @@ func test_init(params = use_parameters(init_params)):
 	assert_called(player_config_display, "update_player")
 	assert_called(menus, "toggle_is_small", [is_small])
 	assert_eq(ui.save_preset_button.visible, allow_save)
+	assert_true(ui.preset_selection_button.has_focus())
 
 
 func test_name_changed():

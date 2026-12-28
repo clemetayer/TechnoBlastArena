@@ -196,3 +196,4 @@ func test_pause_options_return():
 	# then
 	assert_false(ui.options_menu.visible)
 	assert_true(ui.pause_menu.visible)
+	assert_true(ui.pause_menu.resume_button.has_focus())

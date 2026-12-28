@@ -20,6 +20,7 @@ var runtime_config := RuntimeConfig
 @onready var back_button := $"MarginContainer/MarginContainer/BackButton"
 @onready var audio_settings := $"MarginContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/AudioSettings"
 @onready var display_settings := $"MarginContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/DisplaySettings"
+@onready var init_focus_element := $"MarginContainer/MarginContainer/VBoxContainer/MarginContainer/ScrollContainer/VBoxContainer/AudioSettings/Main/MainVolumeSlider"
 
 
 ##### PROCESSING #####
@@ -28,7 +29,14 @@ func _ready():
 	display_settings.IS_FROM_PAUSE_MENU = IS_FROM_PAUSE_MENU
 
 
+##### PUBLIC METHODS #####
+func open() -> void:
+	show()
+	init_focus_element.grab_focus()
+
+
 ##### SIGNAL MANAGEMENT #####
 func _on_back_button_pressed() -> void:
 	runtime_config.save_config()
 	return_triggered.emit()
+	hide()

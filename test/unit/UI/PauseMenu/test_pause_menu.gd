@@ -29,6 +29,7 @@ func test_pause():
 	assert_called(scene_tree, "set_pause", [true])
 	assert_called(music_manager, "filter_in")
 	assert_signal_emitted(RuntimeUtils.pause_toggled, [true])
+	assert_true(menu.resume_button.has_focus())
 
 
 func test_resume():

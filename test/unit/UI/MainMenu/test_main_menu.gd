@@ -15,6 +15,12 @@ func before_each():
 
 
 ##### TESTS #####
+func test_multiplayer_focused_by_default():
+	# then
+	await wait_process_frames(1)
+	assert_true(main_menu.multiplayer_button.has_focus())
+
+
 func test_options_redirect_to_options_menu():
 	# given
 	main_menu.options_menu.visible = false
@@ -29,8 +35,9 @@ func test_options_menu_return():
 	main_menu.options_menu.visible = true
 	# when
 	main_menu.options_menu.return_triggered.emit()
+	await wait_process_frames(1)
 	# then
-	assert_false(main_menu.options_menu.visible)
+	assert_true(main_menu.multiplayer_button.has_focus())
 
 
 func test_multiplayer_redirects_to_game_manager_menu():

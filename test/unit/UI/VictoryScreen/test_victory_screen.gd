@@ -35,6 +35,7 @@ func test_setup(params = use_parameters(setup_params)):
 	victory_screen.show_victory(players)
 	# then
 	assert_true(victory_screen.visible)
+	assert_true(victory_screen.next_button.has_focus())
 	for child_idx in range(victory_screen.player_grid.get_child_count()):
 		var child = victory_screen.player_grid.get_child(child_idx)
 		if child_idx < players.size():

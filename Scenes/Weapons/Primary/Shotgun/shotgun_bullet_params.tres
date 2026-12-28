@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_7pyrm")
-DAMAGE = 5.0
-KNOCKBACK = 7.0
+SPEED = 3500
+DAMAGE = 8.0
+KNOCKBACK = 10.0
 SIZE = 0.5
 metadata/_custom_type_script = "uid://crmlpybg1opog"

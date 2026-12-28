@@ -4,4 +4,7 @@
 
 [resource]
 script = ExtResource("1_kt30i")
+SPEED = 3500
+DAMAGE = 20.0
+KNOCKBACK = 30.0
 metadata/_custom_type_script = "uid://crmlpybg1opog"

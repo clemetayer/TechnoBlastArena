@@ -68,32 +68,32 @@ position = Vector2(-1376, 290)
 position = Vector2(1440, 290)
 
 [node name="Splitter" parent="Props" unique_id=489423910 instance=ExtResource("6_qjmj0")]
-position = Vector2(-1, -629)
+position = Vector2(-1, -853.00006)
 scale = Vector2(1.25, 1.25)
 
 [node name="UpLeftChain" parent="Props" unique_id=1490029315 instance=ExtResource("7_p68mt")]
-position = Vector2(-1700, -1350)
-rotation = 0.4003056
+position = Vector2(-550, -1340)
+rotation = 0.6981317
 
 [node name="DownLeftChain" parent="Props" unique_id=131599151 instance=ExtResource("7_p68mt")]
 position = Vector2(-1700, -470)
-rotation = -1.5707964
+rotation = -0.62337506
 
 [node name="UpRightChain" parent="Props" unique_id=671479424 instance=ExtResource("7_p68mt")]
-position = Vector2(1700, -1350)
-rotation = 2.6972988
+position = Vector2(550, -1340)
+rotation = 2.443461
 scale = Vector2(0.74999994, 0.74999994)
 
 [node name="DownRightChain" parent="Props" unique_id=444486239 instance=ExtResource("7_p68mt")]
 position = Vector2(1700, -470)
-rotation = -1.5707964
+rotation = -2.5161078
 scale = Vector2(0.5625, 0.5625)
 
 [node name="DebugLines" type="Node2D" parent="." unique_id=1700153745]
 visible = false
 
 [node name="Line2D2" type="Line2D" parent="DebugLines" unique_id=1699068508]
-points = PackedVector2Array(1982, -1475, -1789, 138)
+points = PackedVector2Array(708, -1483, -696, -248)
 
 [node name="Line2D" type="Line2D" parent="DebugLines" unique_id=1468235851]
-points = PackedVector2Array(-2001, -1480, 1750, 122)
+points = PackedVector2Array(-716, -1468, 716, -264)

@@ -1,7 +1,7 @@
 @tool
 extends HBoxContainer
 
-# Counter player data ui type 
+# Counter player data ui type
 
 ##### VARIABLES #####
 #---- EXPORTS -----

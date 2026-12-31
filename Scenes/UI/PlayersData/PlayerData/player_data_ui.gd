@@ -14,9 +14,6 @@ const LIVES_UI_COLOR := Color.RED
 var _lives_ui_load = preload(
 	"res://Scenes/UI/PlayersData/PlayerData/LivesDataUIBlock/lives_data_ui_block.tscn"
 )
-var _separator = preload(
-	"res://Scenes/UI/PlayersData/PlayerData/Templates/player_data_ui_separator.tscn"
-)
 var _lives_ui
 
 #==== ONREADY ====
@@ -40,7 +37,6 @@ func init(
 	_clean()
 	_init_sprites(sprites)
 	_init_player_outline(player_idx)
-	_add_h_separator()
 	_init_lives(lives)
 	_init_name(p_player_name)
 
@@ -54,11 +50,6 @@ func update_lives(value: int) -> void:
 func _clean() -> void:
 	for child in important_data.get_children():
 		child.queue_free()
-
-
-func _add_h_separator() -> void:
-	var separator = _separator.instantiate()
-	important_data.add_child(separator, true)
 
 
 func _init_sprites(sprite: SpriteCustomizationResource) -> void:

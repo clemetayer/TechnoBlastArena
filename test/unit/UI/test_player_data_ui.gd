@@ -24,7 +24,6 @@ func test_init():
 	stub(mock_player_data, "_clean").to_do_nothing()
 	stub(mock_player_data, "_init_sprites").to_do_nothing()
 	stub(mock_player_data, "_init_player_outline").to_do_nothing()
-	stub(mock_player_data, "_add_h_separator").to_do_nothing()
 	stub(mock_player_data, "_init_lives").to_do_nothing()
 	stub(mock_player_data, "_init_name").to_do_nothing()
 	var sprites = SpriteCustomizationResource.new()
@@ -38,7 +37,6 @@ func test_init():
 	assert_called(mock_player_data, "_clean")
 	assert_called(mock_player_data, "_init_sprites", [sprites])
 	assert_called(mock_player_data, "_init_player_outline", [1])
-	assert_called(mock_player_data, "_add_h_separator")
 	assert_called(mock_player_data, "_init_lives", [3])
 	assert_called(mock_player_data, "_init_name", ["Funky Franklin"])
 
@@ -54,20 +52,6 @@ func test_update_lives():
 	assert_called(lives_ui, "set_value", [2])
 
 # _clean hard to test because it's mostly a queue_free thing
-
-
-func test_add_h_separator():
-	# given
-	var important_data = Node2D.new()
-	player_data.important_data = important_data
-	add_child(important_data)
-	wait_for_signal(important_data.tree_entered, 0.25)
-	# when
-	player_data._add_h_separator()
-	# then
-	assert_eq(important_data.get_child_count(), 1)
-	# cleanup
-	important_data.free()
 
 
 func test_init_sprites():

@@ -10,6 +10,9 @@ signal game_ready(player_configs: Array, lives: int, time: int)
 const MAIN_MENU_PATH := "res://Scenes/UI/MainMenu/main_menu.tscn"
 
 #---- STANDARD -----
+#==== PRIVATE ====
+var _can_go_back_on_shortcut := true # HACK : allows to stay on the player selection menu a little bit after removing the last player (in case you want to add another one)
+
 #==== ONREADY ====
 @onready var player_selection_items := $"MarginContainer/VBoxContainer/PlayerGrid"
 @onready var start_button := $"MarginContainer/VBoxContainer/GameConfig/StartButton"
@@ -19,8 +22,13 @@ const MAIN_MENU_PATH := "res://Scenes/UI/MainMenu/main_menu.tscn"
 
 ##### PROCESSING #####
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("add_player"):
+	if event.is_action_released("add_player"):
 		_add_player(event.device)
+	if (event.is_action_released("ui_cancel") and _get_players_config().size() <= 0 and visible):
+		if _can_go_back_on_shortcut:
+			_on_back_button_pressed()
+		else:
+			_can_go_back_on_shortcut = true
 
 
 ##### PROTECTED METHODS #####
@@ -59,4 +67,5 @@ func _on_back_button_pressed() -> void:
 
 
 func _on_player_selection_item_player_toggled() -> void:
+	_can_go_back_on_shortcut = _get_players_config().size() > 0
 	start_button.disabled = _get_players_config().size() < 2

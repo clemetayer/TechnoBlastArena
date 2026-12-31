@@ -55,7 +55,6 @@ expand_icon = true
 [node name="PlayerCustomizationMenu" parent="Panel" unique_id=1086812101 instance=ExtResource("4_fpt8k")]
 visible = false
 layout_mode = 2
-IS_SMALL = true
 
 [node name="AiSelectionMenu" parent="Panel" unique_id=1921544980 instance=ExtResource("5_fpt8k")]
 visible = false

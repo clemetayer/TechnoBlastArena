@@ -49,7 +49,10 @@ func _add_preset_button(preset_name: String) -> void:
 	var preset = _preset_button_load.instantiate()
 	presets_root.add_child(preset)
 	preset.set_preset(preset_name, _presets[preset_name])
-	preset.preset_selected.connect(func(): _on_preset_selected(_presets[preset_name]))
+	preset.preset_selected.connect(
+		func():
+			_on_preset_selected(_presets[preset_name]),
+	)
 	preset.preset_deleted.connect(_on_preset_preset_deleted)
 
 

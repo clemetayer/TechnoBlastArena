@@ -1,7 +1,6 @@
 extends "res://addons/gut/test.gd"
 
 ##### VARIABLES #####
-#---- CONSTANTS -----
 #---- VARIABLES -----
 var ui
 
@@ -16,30 +15,14 @@ func before_each():
 
 
 ##### TESTS #####
-var init_params := [[true, true], [false, true], [true, false], [false, false]]
-
-
-func test_init(params = use_parameters(init_params)):
+func test_init():
 	# given
-	var is_small: bool = params[0]
-	var allow_save: bool = params[1]
-	ui.IS_SMALL = is_small
-	ui.ALLOW_SAVE = allow_save
 	var player_config_display = mock_player_config_display()
-	stub(player_config_display, "toggle_is_small").to_do_nothing()
 	stub(player_config_display, "update_player").to_do_nothing()
-	var menus = mock_menus()
-	stub(menus, "toggle_is_small").to_do_nothing()
 	# when
-	ui._init_small()
-	ui._init_allow_save()
 	ui._init_player_config()
 	# then
-	assert_called(player_config_display, "toggle_is_small", [is_small])
 	assert_called(player_config_display, "update_player")
-	assert_called(menus, "toggle_is_small", [is_small])
-	assert_eq(ui.save_preset_button.visible, allow_save)
-	assert_true(ui.preset_selection_button.has_focus())
 
 
 func test_name_changed():
@@ -50,31 +33,19 @@ func test_name_changed():
 	assert_eq(ui.player_config.PLAYER_NAME, "test_name")
 
 
-var primary_weapon_change_triggered_params := [[true], [false]]
-
-
-func test_primary_weapon_change_triggered(
-	params = use_parameters(primary_weapon_change_triggered_params)
-):
+func test_primary_weapon_change_triggered():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var menus = mock_menus()
 	stub(menus, "open_primary_weapon").to_do_nothing()
 	# when
 	ui.player_config_display.primary_weapon_change_requested.emit()
 	# then
 	assert_called(menus, "open_primary_weapon")
-	assert_eq(ui.main_window.visible, not is_small)
+	assert_false(ui.main_window.visible)
 
 
-var primary_weapon_changed_params := [[true], [false]]
-
-
-func test_primary_weapon_changed(params = use_parameters(primary_weapon_changed_params)):
+func test_primary_weapon_changed():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	# when
@@ -125,29 +96,19 @@ func test_secondary_color_changed():
 	assert_called(player_config_display, "update_player")
 
 
-var open_eyes_change_params := [[true], [false]]
-
-
-func test_open_eyes_change(params = use_parameters(open_eyes_change_params)):
+func test_open_eyes_change():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var menus = mock_menus()
 	stub(menus, "open_eyes_selection").to_do_nothing()
 	# when
 	ui.player_config_display.eyes_change_triggered.emit()
 	# then
 	assert_called(menus, "open_eyes_selection")
-	assert_eq(ui.main_window.visible, not is_small)
+	assert_false(ui.main_window.visible)
 
 
-var eyes_selected_params := [[true], [false]]
-
-
-func test_eyes_selected(params = use_parameters(eyes_selected_params)):
+func test_eyes_selected():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	# when
@@ -158,29 +119,19 @@ func test_eyes_selected(params = use_parameters(eyes_selected_params)):
 	assert_true(ui.main_window.visible)
 
 
-var open_mouth_change_params := [[true], [false]]
-
-
-func test_open_mouth_change(params = use_parameters(open_mouth_change_params)):
+func test_open_mouth_change():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var menus = mock_menus()
 	stub(menus, "open_mouth_selection").to_do_nothing()
 	# when
 	ui.player_config_display.mouth_change_triggered.emit()
 	# then
 	assert_called(menus, "open_mouth_selection")
-	assert_eq(ui.main_window.visible, not is_small)
+	assert_false(ui.main_window.visible)
 
 
-var mouth_selected_params := [[true], [false]]
-
-
-func test_mouth_selected(params = use_parameters(mouth_selected_params)):
+func test_mouth_selected():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var player_config_display = mock_player_config_display()
 	stub(player_config_display, "update_player").to_do_nothing()
 	# when
@@ -231,31 +182,18 @@ func test_mouth_color_changed():
 	assert_called(player_config_display, "update_player")
 
 
-var elimination_text_change_triggered_params := [[true], [false]]
-
-
-func test_elimination_text_change_triggered(
-	params = use_parameters(elimination_text_change_triggered_params)
-):
+func test_elimination_text_change_triggered():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var menus = mock_menus()
 	stub(menus, "open_elimination_text").to_do_nothing()
 	# when
 	ui.player_config_display.elimination_text_change_triggered.emit()
 	# then
 	assert_called(menus, "open_elimination_text")
-	assert_eq(ui.main_window.visible, not is_small)
+	assert_false(ui.main_window.visible)
 
 
-var elimination_text_changed_params := [[true], [false]]
-
-
-func test_elimination_text_changed(params = use_parameters(elimination_text_changed_params)):
-	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
+func test_elimination_text_changed():
 	# when
 	ui.menus.elimination_text_updated.emit("elimination text")
 	# then
@@ -284,29 +222,19 @@ func test_randomize():
 	assert_called(player_config_display, "update_player")
 
 
-var open_presets_selection_params := [[true], [false]]
-
-
-func test_open_presets_selection(params = use_parameters(open_presets_selection_params)):
+func test_open_presets_selection():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var menus = mock_menus()
 	stub(menus, "open_preset_selection").to_do_nothing()
 	# when
-	ui.preset_selection_button.pressed.emit()
+	ui.player_config_display.open_presets_triggered.emit()
 	# then
 	assert_called(menus, "open_preset_selection")
-	assert_eq(ui.main_window.visible, not is_small)
+	assert_false(ui.main_window.visible)
 
 
-var preset_selected_params := [[true], [false]]
-
-
-func test_preset_selected(params = use_parameters(preset_selected_params)):
+func test_preset_selected():
 	# given
-	var is_small = params[0]
-	ui.IS_SMALL = is_small
 	var preset = PlayerConfig.new()
 	preset.PLAYER_NAME = "player name"
 	preset.DESCRIPTION = "description"
@@ -329,20 +257,15 @@ func test_preset_selected(params = use_parameters(preset_selected_params)):
 	assert_true(ui.main_window.visible)
 
 
-var open_save_preset_params := [[true], [false]]
-
-
-func test_open_save_preset_menu(params = use_parameters(open_save_preset_params)):
+func test_open_save_preset_menu():
 	# given
-	var is_small: bool = params[0]
-	ui.IS_SMALL = is_small
 	var menus = mock_menus()
 	stub(menus, "open_save_preset")
 	# when
-	ui.save_preset_button.pressed.emit()
+	ui.player_config_display.save_preset_triggered.emit()
 	# then
 	assert_called(menus, "open_save_preset")
-	assert_eq(ui.main_window.visible, not is_small)
+	assert_false(ui.main_window.visible)
 
 
 func test_save_preset():
@@ -387,7 +310,7 @@ func test_quit():
 	# given
 	watch_signals(ui)
 	# when
-	ui.quit_button.pressed.emit()
+	ui.player_config_display.quit_triggered.emit()
 	# then
 	assert_signal_emitted(ui.quit)
 

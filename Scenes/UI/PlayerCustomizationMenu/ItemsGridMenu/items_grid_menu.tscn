@@ -47,3 +47,5 @@ layout_mode = 2
 
 [node name="Item3" parent="VBoxContainer/ScrollContainer/Items" unique_id=1758823668 instance=ExtResource("2_bhx7t")]
 layout_mode = 2
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]

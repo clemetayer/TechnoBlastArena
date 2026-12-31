@@ -16,48 +16,22 @@ func before_each():
 ##### TESTS #####
 func test_update_player():
 	# given
-	var player_sprite_config = mock_player_sprite_config()
-	stub(player_sprite_config, "update_config").to_do_nothing()
+	var config_panel = mock_config_panel()
+	stub(config_panel, "update_config").to_do_nothing()
 	var player_config = PlayerConfig.new()
 	player_config.PLAYER_NAME = "name"
-	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
-	var sprite_customization = SpriteCustomizationResource.new()
-	player_config.SPRITE_CUSTOMIZATION = sprite_customization
-	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
 	# when
 	display.update_player(player_config)
 	# then
-	assert_called(player_sprite_config, "update_config", [player_config.SPRITE_CUSTOMIZATION])
+	assert_called(config_panel, "update_config", [player_config])
 	assert_eq(display.name_edit.text, "name")
-	assert_eq(
-		display.primary_weapon.icon.resource_path,
-		StaticPrimaryWeaponHandler.get_icon_path(StaticPrimaryWeaponHandler.handlers.REVOLVER),
-	)
 
 
-var set_size_params := [[true], [false]]
-
-
-func test_set_size(params = use_parameters(set_size_params)):
-	# given
-	var is_small: bool = params[0]
-	var player_sprite_config = mock_player_sprite_config()
-	stub(player_sprite_config, "toggle_is_small").to_do_nothing()
-	# when
-	display.toggle_is_small(is_small)
-	# then
-	assert_called(player_sprite_config, "toggle_is_small", [is_small])
-	assert_eq(
-		display.name_edit.get_theme_font_size("font_size"),
-		display.NAME_FONT_SIZE_SMALL if is_small else display.NAME_FONT_SIZE_BIG,
-	)
-
-
-func test_press_primary_weapon_sends_signal():
+func test_transfer_primary_weapon_changed():
 	# given
 	watch_signals(display)
 	# when
-	display.primary_weapon.pressed.emit()
+	display.config_panel.primary_weapon_changed_triggered.emit()
 	# then
 	assert_signal_emitted(display.primary_weapon_change_requested)
 
@@ -76,7 +50,7 @@ func test_transfer_main_color_changed():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.main_color_changed.emit(Color.BLUE)
+	display.config_panel.main_color_changed.emit(Color.BLUE)
 	# then
 	assert_signal_emitted_with_parameters(display.main_color_changed, [Color.BLUE])
 
@@ -85,7 +59,7 @@ func test_transfer_secondary_color_changed():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.secondary_color_changed.emit(Color.BLUE)
+	display.config_panel.secondary_color_changed.emit(Color.BLUE)
 	# then
 	assert_signal_emitted_with_parameters(display.secondary_color_changed, [Color.BLUE])
 
@@ -94,7 +68,7 @@ func test_transfer_eyes_change_triggered():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.eyes_change_triggered.emit()
+	display.config_panel.eyes_change_triggered.emit()
 	# then
 	assert_signal_emitted(display.eyes_change_triggered)
 
@@ -103,7 +77,7 @@ func test_transfer_eyes_color_changed():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.eyes_color_changed.emit(Color.BLUE)
+	display.config_panel.eyes_color_changed.emit(Color.BLUE)
 	# then
 	assert_signal_emitted_with_parameters(display.eyes_color_changed, [Color.BLUE])
 
@@ -112,7 +86,7 @@ func test_transfer_mouth_change_triggered():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.mouth_change_triggered.emit()
+	display.config_panel.mouth_change_triggered.emit()
 	# then
 	assert_signal_emitted(display.mouth_change_triggered)
 
@@ -121,7 +95,7 @@ func test_transfer_mouth_color_changed():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.mouth_color_changed.emit(Color.BLUE)
+	display.config_panel.mouth_color_changed.emit(Color.BLUE)
 	# then
 	assert_signal_emitted_with_parameters(display.mouth_color_changed, [Color.BLUE])
 
@@ -130,7 +104,7 @@ func test_transfer_elimination_text_change_requested():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.elimination_text_change_triggered.emit()
+	display.config_panel.elimination_text_change_triggered.emit()
 	# then
 	assert_signal_emitted(display.elimination_text_change_triggered)
 
@@ -139,15 +113,51 @@ func test_transfer_randomize():
 	# given
 	watch_signals(display)
 	# when
-	display.player_sprite_config.randomize.emit()
+	display.randomize_button.pressed.emit()
 	# then
 	assert_signal_emitted(display.randomize)
 
 
+func test_transfer_open_presets():
+	# given
+	watch_signals(display)
+	# when
+	display.open_presets_button.pressed.emit()
+	# then
+	assert_signal_emitted(display.open_presets_triggered)
+
+
+func test_transfer_save_preset():
+	# given
+	watch_signals(display)
+	# when
+	display.save_preset_button.pressed.emit()
+	# then
+	assert_signal_emitted(display.save_preset_triggered)
+
+
+func test_transfer_quit_triggered():
+	# given
+	watch_signals(display)
+	# when
+	display.quit_button.pressed.emit()
+	# then
+	assert_signal_emitted(display.quit_triggered)
+
+
+func test_visible_grabs_focus():
+	# given
+	display.hide()
+	# when
+	display.show()
+	# then
+	assert_true(display.open_presets_button.has_focus())
+
+
 ##### UTILS #####
-func mock_player_sprite_config():
-	var player_sprite_config = double(
-		load("res://Scenes/UI/PlayerCustomizationMenu/PlayerSpriteConfig/player_sprite_config.gd")
+func mock_config_panel():
+	var config_panel = double(
+		load("res://Scenes/UI/PlayerCustomizationMenu/PlayerConfigPanel/player_config_panel.gd")
 	).new()
-	display.player_sprite_config = player_sprite_config
-	return player_sprite_config
+	display.config_panel = config_panel
+	return config_panel

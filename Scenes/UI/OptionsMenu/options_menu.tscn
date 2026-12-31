@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cbqujxl2eq3p8" path="res://Scenes/UI/OptionsMenu/options_menu.gd" id="1_31380"]
 [ext_resource type="Texture2D" uid="uid://dgj2ftvejlrka" path="res://Scenes/UI/PlayerCustomizationMenu/revert.svg" id="2_vexum"]
 [ext_resource type="Texture2D" uid="uid://4wtb1yhqo23c" path="res://Misc/durdraw/options/options.png" id="4_sl4eh"]
+[ext_resource type="Shortcut" uid="uid://t08wlnhtfcuv" path="res://Utils/shortcut_ui_cancel.tres" id="6_gav65"]
 [ext_resource type="PackedScene" uid="uid://256dcep7ihgv" path="res://Scenes/UI/OptionsMenu/audio_settings.tscn" id="6_vbbuh"]
 [ext_resource type="PackedScene" uid="uid://cnoe8j76o76af" path="res://Scenes/UI/OptionsMenu/display_settings.tscn" id="7_vbbuh"]
 
@@ -120,6 +121,7 @@ layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 8
 theme_type_variation = &"StdCancelButton"
+shortcut = ExtResource("6_gav65")
 icon = ExtResource("2_vexum")
 icon_alignment = 1
 expand_icon = true

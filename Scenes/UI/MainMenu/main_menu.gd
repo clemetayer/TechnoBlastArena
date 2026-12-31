@@ -5,7 +5,6 @@ extends Control
 ##### VARIABLES #####
 #---- CONSTANTS -----
 const MULTIPLAYER_MENU_PATH := "res://Scenes/GameManagers/game_manager.tscn"
-const CUSTOMIZATION_MENU_PATH := "res://Scenes/UI/PlayerCustomizationMenu/player_customization_menu.tscn"
 
 #---- STANDARD -----
 #==== PUBLIC ====
@@ -14,7 +13,6 @@ var tree # mostly for test purposes, to easily stub the scene tree
 #==== ONREADY ====
 @onready var multiplayer_button := $"MarginContainer/VBoxContainer/CenterContainer/VBoxContainer/Multiplayer"
 @onready var options_button := $"MarginContainer/VBoxContainer/CenterContainer/VBoxContainer/Options"
-@onready var customization_button := $"MarginContainer/VBoxContainer/CenterContainer/VBoxContainer/Customization"
 @onready var quit_button := $"MarginContainer/VBoxContainer/CenterContainer/VBoxContainer/Quit"
 @onready var options_menu := $"OptionsMenu"
 
@@ -34,10 +32,6 @@ func _on_multiplayer_pressed() -> void:
 
 func _on_options_pressed() -> void:
 	options_menu.open()
-
-
-func _on_customization_pressed() -> void:
-	tree.change_scene_to_file(CUSTOMIZATION_MENU_PATH)
 
 
 func _on_quit_pressed() -> void:

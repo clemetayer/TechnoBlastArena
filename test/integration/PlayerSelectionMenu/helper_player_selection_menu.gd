@@ -109,7 +109,7 @@ func remove_player_on_item(item: Node) -> void:
 
 func is_config_equals_display(config: PlayerConfig, item: Node) -> bool:
 	var res = true
-	res = res and _get_player_config_diplay(item).name_edit.text == config.PLAYER_NAME
+	res = res and _get_player_config_display(item).name_edit.text == config.PLAYER_NAME
 	res = res and _get_sprite_preview(item).body.modulate == config.SPRITE_CUSTOMIZATION.BODY_COLOR
 	res = (
 		res
@@ -135,30 +135,30 @@ func is_config_equals_display(config: PlayerConfig, item: Node) -> bool:
 	)
 	res = (
 		res
-		and _get_player_config_diplay(item).primary_weapon.icon.resource_path
+		and _get_player_config_panel(item).primary_weapon.icon.resource_path
 		== StaticPrimaryWeaponHandler.get_icon_path(config.PRIMARY_WEAPON)
 	)
 	return res
 
 
 func is_presets_menu_visible(item: Node) -> bool:
-	return _get_menus(item).full_menus.preset_selection.visible
+	return _get_menus(item).menus.preset_selection.visible
 
 
 func select_presets_menu(item: Node) -> void:
-	_get_user_menu(item).preset_selection_button.pressed.emit()
+	_get_player_config_display(item).open_presets_button.pressed.emit()
 
 
 func get_presets(item: Node) -> Array:
-	return _get_menus(item).full_menus.preset_selection.presets_root.get_children()
+	return _get_menus(item).menus.preset_selection.presets_root.get_children()
 
 
 func get_presets_configs(item: Node) -> Dictionary:
-	return _get_menus(item).full_menus.preset_selection._presets
+	return _get_menus(item).menus.preset_selection._presets
 
 
 func is_preset_menu_visible(item: Node) -> bool:
-	return _get_menus(item).full_menus.preset_selection.visible
+	return _get_menus(item).menus.preset_selection.visible
 
 
 func is_preset_equal(preset: Control, config: PlayerConfig) -> bool:
@@ -207,15 +207,15 @@ func select_preset(preset: Control) -> void:
 
 
 func select_primary_weapon_menu(item: Node) -> void:
-	_get_player_config_diplay(item).primary_weapon.pressed.emit()
+	_get_player_config_panel(item).primary_weapon.pressed.emit()
 
 
 func select_primary_weapon(idx: int, item: Node) -> void:
-	_get_menus(item).full_menus.primary_weapon.items.get_child(idx).pressed.emit()
+	_get_menus(item).menus.primary_weapon.items.get_child(idx).pressed.emit()
 
 
 func is_primary_weapon_menu_visible(item: Node) -> bool:
-	return _get_menus(item).full_menus.primary_weapon.visible
+	return _get_menus(item).menus.primary_weapon.visible
 
 
 func is_primary_weapon_selected(weapon: StaticPrimaryWeaponHandler.handlers, item: Node) -> bool:
@@ -239,7 +239,7 @@ func _get_user_menu(item: Node) -> Node:
 	return item.user_menu
 
 
-func _get_player_config_diplay(item: Node) -> Node:
+func _get_player_config_display(item: Node) -> Node:
 	return _get_user_menu(item).player_config_display
 
 
@@ -248,8 +248,8 @@ func _get_menus(item: Node) -> Node:
 
 
 func _get_player_config_panel(item: Node) -> Node:
-	return _get_player_config_diplay(item).player_sprite_config.panel
+	return _get_player_config_display(item).config_panel
 
 
 func _get_sprite_preview(item: Node) -> Node:
-	return _get_player_config_diplay(item).player_sprite_config.sprites
+	return _get_player_config_panel(item).sprites

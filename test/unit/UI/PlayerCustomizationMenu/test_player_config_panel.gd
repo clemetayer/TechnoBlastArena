@@ -7,41 +7,39 @@ var panel
 
 ##### SETUP #####
 func before_each():
-	panel = add_child_autofree(load("res://Scenes/UI/PlayerCustomizationMenu/PlayerSpriteConfig/player_config_panel.tscn").instantiate())
+	panel = add_child_autofree(
+		load("res://Scenes/UI/PlayerCustomizationMenu/PlayerConfigPanel/player_config_panel.tscn").instantiate()
+	)
 
 
 ##### TESTS #####
 func test_set_player_config():
 	# given
+	var sprite_mock = double(
+		load("res://Scenes/UI/PlayerCustomizationMenu/PlayerSprite/player_sprite.gd")
+	).new()
+	stub(sprite_mock, "update_sprite").to_do_nothing()
+	panel.sprites = sprite_mock
+	var player_config = PlayerConfig.new()
+	player_config.PRIMARY_WEAPON = StaticPrimaryWeaponHandler.handlers.REVOLVER
 	var sprite_config = SpriteCustomizationResource.new()
 	sprite_config.BODY_COLOR = Color.AQUAMARINE
 	sprite_config.OUTLINE_COLOR = Color.BEIGE
 	sprite_config.EYES_COLOR = Color.AQUA
 	sprite_config.MOUTH_COLOR = Color.RED
+	player_config.SPRITE_CUSTOMIZATION = sprite_config
 	# when
-	panel.set_player_config(sprite_config)
+	panel.update_config(player_config)
 	# then
 	assert_eq(panel.main_color.color, Color.AQUAMARINE)
 	assert_eq(panel.secondary_color.color, Color.BEIGE)
 	assert_eq(panel.eyes_color.color, Color.AQUA)
 	assert_eq(panel.mouth_color.color, Color.RED)
-
-
-var set_size_params := [
-	[true],
-	[false],
-]
-
-
-func test_set_size(params = use_parameters(set_size_params)):
-	# given
-	var small: bool = params[0]
-	# when
-	panel.toggle_is_small(small)
-	# then
-	for element in panel.font_sizes_to_change:
-		assert_eq(element.get_theme_font_size("font_size"), panel.FONT_SIZE_SMALL if small else panel.FONT_SIZE_BIG)
-	assert_eq(panel.get_theme_constant("separation"), panel.H_SEPARATION_SMALL if small else panel.H_SEPARATION_BIG)
+	assert_eq(
+		panel.primary_weapon.icon.resource_path,
+		StaticPrimaryWeaponHandler.get_icon_path(StaticPrimaryWeaponHandler.handlers.REVOLVER),
+	)
+	assert_called(sprite_mock, "update_sprite", [sprite_config])
 
 
 func test_send_signal_on_main_color_changed():
@@ -105,12 +103,3 @@ func test_send_signal_on_elimination_text_change_triggered():
 	panel.elimination_text_edit.pressed.emit()
 	# then
 	assert_signal_emitted(panel.elimination_text_change_triggered)
-
-
-func test_send_signal_on_randomize():
-	# given
-	watch_signals(panel)
-	# when
-	panel.randomize_button.pressed.emit()
-	# then
-	assert_signal_emitted(panel.randomize)

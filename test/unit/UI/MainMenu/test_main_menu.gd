@@ -48,14 +48,6 @@ func test_multiplayer_redirects_to_game_manager_menu():
 	assert_called(scene_tree, "change_scene_to_file", [main_menu.MULTIPLAYER_MENU_PATH])
 
 
-func test_customization_redirects_to_player_customization_menu():
-	# given
-	# when
-	main_menu.customization_button.pressed.emit()
-	# then
-	assert_called(scene_tree, "change_scene_to_file", [main_menu.CUSTOMIZATION_MENU_PATH])
-
-
 func test_quit():
 	# given
 	stub(scene_tree, "quit").to_do_nothing()

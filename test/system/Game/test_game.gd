@@ -84,14 +84,13 @@ func test_game():
 	p1_ori_pos = scene.get_player(1).global_position
 	_sender \
 			.action_down(TestUtils.to_test_action("left")) \
-			.action_down(TestUtils.to_test_action("movement_bonus")) \
 			.hold_for(.05)
 	await _sender.idle
 	_sender.release_all()
 	await wait_seconds(0.25)
 	assert_lt(scene.get_player(1).global_position.x, p1_ori_pos.x)
 	# ==== check kill other player ====
-	for i in range(0, 8):
+	for i in range(0, 5):
 		_sender.action_down(TestUtils.to_test_action("fire")).hold_for(.05)
 		await _sender.idle
 		_sender.release_all()

@@ -53,4 +53,5 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "OK"
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="VBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]

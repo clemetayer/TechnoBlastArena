@@ -12,35 +12,26 @@ signal eyes_color_changed(color: Color)
 signal mouth_change_triggered
 signal mouth_color_changed(color: Color)
 signal elimination_text_change_triggered
+signal open_presets_triggered
+signal save_preset_triggered
+signal quit_triggered
 signal randomize
 
 ##### VARIABLES #####
-#---- CONSTANTS -----
-const NAME_FONT_SIZE_SMALL := 10
-const NAME_FONT_SIZE_BIG := 32
-
 #---- STANDARD -----
 #==== ONREADY ====
-@onready var name_edit := $"Name"
-@onready var player_sprite_config := $"Player"
-@onready var primary_weapon := $"Weapons/Primary"
+@onready var config_panel := $"ConfigPanel"
+@onready var open_presets_button := $"TopContainer/PresetSelectionButton"
+@onready var save_preset_button := $"TopContainer/SavePresetButton"
+@onready var quit_button := $"TopContainer/QuitButton"
+@onready var name_edit := $"TopContainer/Name"
+@onready var randomize_button := $"TopContainer/RandomizeButton"
 
 
 ##### PUBLIC METHODS #####
 func update_player(player_config: PlayerConfig) -> void:
 	name_edit.text = player_config.PLAYER_NAME
-	player_sprite_config.update_config(player_config.SPRITE_CUSTOMIZATION)
-	primary_weapon.icon = load(
-		StaticPrimaryWeaponHandler.get_icon_path(player_config.PRIMARY_WEAPON)
-	)
-
-
-func toggle_is_small(is_small: bool) -> void:
-	player_sprite_config.toggle_is_small(is_small)
-	name_edit.add_theme_font_size_override(
-		"font_size",
-		NAME_FONT_SIZE_SMALL if is_small else NAME_FONT_SIZE_BIG,
-	)
+	config_panel.update_config(player_config)
 
 
 ##### SIGNAL MANAGEMENT #####
@@ -82,3 +73,20 @@ func _on_player_secondary_color_changed(color: Color) -> void:
 
 func _on_name_focus_exited() -> void:
 	name_changed.emit(name_edit.text)
+
+
+func _on_preset_selection_button_pressed() -> void:
+	open_presets_triggered.emit()
+
+
+func _on_save_preset_button_pressed() -> void:
+	save_preset_triggered.emit()
+
+
+func _on_quit_button_pressed() -> void:
+	quit_triggered.emit()
+
+
+func _on_visibility_changed() -> void:
+	if visible and is_instance_valid(open_presets_button):
+		open_presets_button.grab_focus()

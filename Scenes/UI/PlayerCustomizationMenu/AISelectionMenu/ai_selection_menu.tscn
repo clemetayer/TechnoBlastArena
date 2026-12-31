@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvsro7cajpaju" path="res://Scenes/UI/PlayerCustomizationMenu/AISelectionMenu/ai_selection_menu.gd" id="1_8e64j"]
 [ext_resource type="PackedScene" uid="uid://be1vwhgfcb142" path="res://Scenes/UI/PlayerCustomizationMenu/AISelectionMenu/ai_preset_selection_menu.tscn" id="2_22oaw"]
+[ext_resource type="Shortcut" uid="uid://t08wlnhtfcuv" path="res://Utils/shortcut_ui_cancel.tres" id="3_dear0"]
 [ext_resource type="PackedScene" uid="uid://bfv1lk0q156jl" path="res://Scenes/UI/PlayerCustomizationMenu/AISelectionMenu/ai_visualisation.tscn" id="3_obir7"]
 [ext_resource type="Texture2D" uid="uid://1jtgnfgq03qx" path="res://Scenes/UI/PlayerCustomizationMenu/close.svg" id="3_odd1k"]
 
@@ -23,6 +24,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 theme_type_variation = &"StdCancelButton"
+shortcut = ExtResource("3_dear0")
 icon = ExtResource("3_odd1k")
 expand_icon = true
 

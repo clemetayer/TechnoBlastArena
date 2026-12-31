@@ -1,10 +1,13 @@
-[gd_scene format=3 uid="uid://tx5an1q2tqo3"]
+[gd_scene format=3 uid="uid://bvsr7lcwe7563"]
 
 [ext_resource type="Script" uid="uid://c5xduddhansus" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerConfigDisplay/player_config_display.gd" id="1_wbmej"]
-[ext_resource type="PackedScene" uid="uid://byfuym260iolg" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerSpriteConfig/player_sprite_config.tscn" id="2_w6f5r"]
-[ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="4_ob203"]
+[ext_resource type="Texture2D" uid="uid://dsh8x2qcwcie" path="res://Scenes/UI/PlayerCustomizationMenu/controls.svg" id="2_w6f5r"]
+[ext_resource type="Texture2D" uid="uid://c27j5gt8llyfk" path="res://Scenes/UI/PlayerCustomizationMenu/save.svg" id="3_wbmej"]
+[ext_resource type="Texture2D" uid="uid://1jtgnfgq03qx" path="res://Scenes/UI/PlayerCustomizationMenu/close.svg" id="4_jr6ak"]
+[ext_resource type="Shortcut" uid="uid://t08wlnhtfcuv" path="res://Utils/shortcut_ui_cancel.tres" id="4_wbmej"]
+[ext_resource type="PackedScene" uid="uid://ctwphlg3ny2iv" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerConfigPanel/player_config_panel.tscn" id="5_142co"]
 
-[node name="PlayerConfigDisplay" type="VBoxContainer" unique_id=2128731786]
+[node name="PlayerConfigDisplay" type="VBoxContainer" unique_id=1881217290]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -16,39 +19,68 @@ size_flags_stretch_ratio = 8.0
 theme_override_constants/separation = 8
 script = ExtResource("1_wbmej")
 
-[node name="Name" type="LineEdit" parent="." unique_id=1750518487]
+[node name="TopContainer" type="HBoxContainer" parent="." unique_id=963271238]
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="PresetSelectionButton" type="Button" parent="TopContainer" unique_id=549270566 groups=["ui_open"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("2_w6f5r")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SavePresetButton" type="Button" parent="TopContainer" unique_id=1953697084 groups=["ui_open"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("3_wbmej")
+icon_alignment = 1
+expand_icon = true
+
+[node name="QuitButton" type="Button" parent="TopContainer" unique_id=165028963 groups=["ui_close"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"StdCancelButton"
+shortcut = ExtResource("4_wbmej")
+icon = ExtResource("4_jr6ak")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Name" type="LineEdit" parent="TopContainer" unique_id=373435515]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 10.0
+theme_override_font_sizes/font_size = 14
 text = "Whatever name"
 alignment = 1
 max_length = 255
 
-[node name="Player" parent="." unique_id=1340882548 instance=ExtResource("2_w6f5r")]
-layout_mode = 2
-size_flags_stretch_ratio = 3.0
-
-[node name="Weapons" type="HBoxContainer" parent="." unique_id=633276321]
-layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.5
-theme_override_constants/separation = 15
-alignment = 1
-
-[node name="Primary" type="Button" parent="Weapons" unique_id=991109682 groups=["ui_open"]]
+[node name="RandomizeButton" type="Button" parent="TopContainer" unique_id=1355448386 groups=["ui_click"]]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 4.0
-icon = ExtResource("4_ob203")
-icon_alignment = 1
-expand_icon = true
+size_flags_vertical = 3
+theme_type_variation = &"StdImportantButton"
+theme_override_font_sizes/font_size = 20
+text = "🎲"
 
-[connection signal="focus_exited" from="Name" to="." method="_on_name_focus_exited"]
-[connection signal="elimination_text_change_triggered" from="Player" to="." method="_on_player_elimination_text_change_triggered"]
-[connection signal="eyes_change_triggered" from="Player" to="." method="_on_player_eyes_change_triggered"]
-[connection signal="eyes_color_changed" from="Player" to="." method="_on_player_eyes_color_changed"]
-[connection signal="main_color_changed" from="Player" to="." method="_on_player_main_color_changed"]
-[connection signal="mouth_change_triggered" from="Player" to="." method="_on_player_mouth_change_triggered"]
-[connection signal="mouth_color_changed" from="Player" to="." method="_on_player_mouth_color_changed"]
-[connection signal="randomize" from="Player" to="." method="_on_player_randomize"]
-[connection signal="secondary_color_changed" from="Player" to="." method="_on_player_secondary_color_changed"]
-[connection signal="pressed" from="Weapons/Primary" to="." method="_on_primary_pressed"]
+[node name="ConfigPanel" parent="." unique_id=539402393 instance=ExtResource("5_142co")]
+layout_mode = 2
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="TopContainer/PresetSelectionButton" to="." method="_on_preset_selection_button_pressed"]
+[connection signal="pressed" from="TopContainer/SavePresetButton" to="." method="_on_save_preset_button_pressed"]
+[connection signal="pressed" from="TopContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="focus_exited" from="TopContainer/Name" to="." method="_on_name_focus_exited"]
+[connection signal="pressed" from="TopContainer/RandomizeButton" to="." method="_on_player_randomize"]
+[connection signal="elimination_text_change_triggered" from="ConfigPanel" to="." method="_on_player_elimination_text_change_triggered"]
+[connection signal="eyes_change_triggered" from="ConfigPanel" to="." method="_on_player_eyes_change_triggered"]
+[connection signal="eyes_color_changed" from="ConfigPanel" to="." method="_on_player_eyes_color_changed"]
+[connection signal="main_color_changed" from="ConfigPanel" to="." method="_on_player_main_color_changed"]
+[connection signal="mouth_change_triggered" from="ConfigPanel" to="." method="_on_player_mouth_change_triggered"]
+[connection signal="mouth_color_changed" from="ConfigPanel" to="." method="_on_player_mouth_color_changed"]
+[connection signal="primary_weapon_changed_triggered" from="ConfigPanel" to="." method="_on_primary_pressed"]
+[connection signal="secondary_color_changed" from="ConfigPanel" to="." method="_on_player_secondary_color_changed"]

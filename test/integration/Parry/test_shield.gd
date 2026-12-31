@@ -97,14 +97,14 @@ func test_parry_bullet():
 	bullet.current_owner = previous_owner
 	scene.fire_projectile(bullet)
 	# when
-	await wait_seconds(0.08)
+	await wait_seconds(0.05)
 	_sender.action_down(TestUtils.to_test_action("shield")).hold_for(.1)
 	await (_sender.idle)
-	await wait_seconds(0.25)
+	await wait_seconds(Shield.PARRY_STOP_TIME + .1)
 	# then
 	assert_true(is_instance_valid(bullet))
 	if is_instance_valid(bullet):
-		assert_ne(bullet.rotation, 0.0)
+		assert_ne(bullet.global_rotation, 0.0)
 		assert_eq(bullet.speed, bullet.SPEED_PARRY_MULTIPLIER * bullet.PARAMETERS.SPEED)
 		assert_eq(bullet.damage, bullet.DAMAGE_PARRY_MULTIPLIER * bullet.PARAMETERS.DAMAGE)
 		assert_eq(bullet.knockback, bullet.KNOCKBACK_PARRY_MULTIPLIER * bullet.PARAMETERS.KNOCKBACK)

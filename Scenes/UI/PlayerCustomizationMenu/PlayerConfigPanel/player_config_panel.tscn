@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://ctwphlg3ny2iv"]
+
+[ext_resource type="Texture2D" uid="uid://bqpre5umo4ki0" path="res://Scenes/UI/PlayerCustomizationMenu/edit.svg" id="1_0xhic"]
+[ext_resource type="Script" uid="uid://n32yq35cui7r" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerConfigPanel/player_config_panel.gd" id="1_n5dod"]
+[ext_resource type="PackedScene" uid="uid://bppk2gscfhj62" path="res://Scenes/UI/PlayerCustomizationMenu/PlayerSprite/player_sprite.tscn" id="3_vja7w"]
+[ext_resource type="Texture2D" uid="uid://j4xdgdied5dy" path="res://Scenes/Weapons/Primary/Revolver/Revolver.png" id="4_f8ubr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r70em"]
+font_size = 18
+
+[node name="ConfigPanel" type="MarginContainer" unique_id=539402393]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 8.0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+script = ExtResource("1_n5dod")
+
+[node name="ConfigPanel" type="HBoxContainer" parent="." unique_id=770951738]
+layout_mode = 2
+
+[node name="LeftPanel" type="VBoxContainer" parent="ConfigPanel" unique_id=1047251168]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="MainColor" type="HBoxContainer" parent="ConfigPanel/LeftPanel" unique_id=1742675617]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MainColorLabel" type="Label" parent="ConfigPanel/LeftPanel/MainColor" unique_id=1759437292]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 10
+text = "🎨 1"
+label_settings = SubResource("LabelSettings_r70em")
+
+[node name="MainColorPicker" type="ColorPickerButton" parent="ConfigPanel/LeftPanel/MainColor" unique_id=1943196929 groups=["ui_click"]]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "               "
+edit_alpha = false
+edit_intensity = false
+
+[node name="SecondaryColor" type="HBoxContainer" parent="ConfigPanel/LeftPanel" unique_id=729123797]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SecondaryColorLabel" type="Label" parent="ConfigPanel/LeftPanel/SecondaryColor" unique_id=755602843]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 10
+text = "🎨 2"
+label_settings = SubResource("LabelSettings_r70em")
+
+[node name="SecondaryColorPicker" type="ColorPickerButton" parent="ConfigPanel/LeftPanel/SecondaryColor" unique_id=494659666 groups=["ui_click"]]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "           "
+edit_alpha = false
+edit_intensity = false
+
+[node name="Eyes" type="HBoxContainer" parent="ConfigPanel/LeftPanel" unique_id=20157580]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EyesLabel" type="Label" parent="ConfigPanel/LeftPanel/Eyes" unique_id=18438949]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 10
+text = "👀   "
+label_settings = SubResource("LabelSettings_r70em")
+
+[node name="Eyes" type="HBoxContainer" parent="ConfigPanel/LeftPanel/Eyes" unique_id=135302577]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EyesEditButton" type="Button" parent="ConfigPanel/LeftPanel/Eyes/Eyes" unique_id=444795347 groups=["ui_open"]]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("1_0xhic")
+icon_alignment = 1
+expand_icon = true
+
+[node name="EyesColorPickerButton" type="ColorPickerButton" parent="ConfigPanel/LeftPanel/Eyes/Eyes" unique_id=1064641115 groups=["ui_click"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Mouth" type="HBoxContainer" parent="ConfigPanel/LeftPanel" unique_id=1772223564]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MouthLabel" type="Label" parent="ConfigPanel/LeftPanel/Mouth" unique_id=562606391]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 10
+text = "👄   "
+label_settings = SubResource("LabelSettings_r70em")
+
+[node name="Mouth" type="HBoxContainer" parent="ConfigPanel/LeftPanel/Mouth" unique_id=385217445]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MouthEditButton" type="Button" parent="ConfigPanel/LeftPanel/Mouth/Mouth" unique_id=2069979214 groups=["ui_open"]]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("1_0xhic")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MouthColorPickerButton" type="ColorPickerButton" parent="ConfigPanel/LeftPanel/Mouth/Mouth" unique_id=156994410 groups=["ui_click"]]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EliminationText" type="HBoxContainer" parent="ConfigPanel/LeftPanel" unique_id=1212324625]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EliminationText" type="Label" parent="ConfigPanel/LeftPanel/EliminationText" unique_id=728849377]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "☠️   "
+label_settings = SubResource("LabelSettings_r70em")
+
+[node name="EliminationtextButton" type="Button" parent="ConfigPanel/LeftPanel/EliminationText" unique_id=494703964 groups=["ui_open"]]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = ExtResource("1_0xhic")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RightPanel" type="VBoxContainer" parent="ConfigPanel" unique_id=1562549973]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerSprite" parent="ConfigPanel/RightPanel" unique_id=1500284081 instance=ExtResource("3_vja7w")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Primary" type="Button" parent="ConfigPanel/RightPanel" unique_id=1745884906 groups=["ui_open"]]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"StdImportantButton"
+icon = ExtResource("4_f8ubr")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="color_changed" from="ConfigPanel/LeftPanel/MainColor/MainColorPicker" to="." method="_on_player_config_panel_main_color_changed"]
+[connection signal="color_changed" from="ConfigPanel/LeftPanel/SecondaryColor/SecondaryColorPicker" to="." method="_on_player_config_panel_secondary_color_changed"]
+[connection signal="pressed" from="ConfigPanel/LeftPanel/Eyes/Eyes/EyesEditButton" to="." method="_on_player_config_panel_eyes_change_triggered"]
+[connection signal="color_changed" from="ConfigPanel/LeftPanel/Eyes/Eyes/EyesColorPickerButton" to="." method="_on_player_config_panel_eyes_color_changed"]
+[connection signal="pressed" from="ConfigPanel/LeftPanel/Mouth/Mouth/MouthEditButton" to="." method="_on_player_config_panel_mouth_change_triggered"]
+[connection signal="color_changed" from="ConfigPanel/LeftPanel/Mouth/Mouth/MouthColorPickerButton" to="." method="_on_player_config_panel_mouth_color_changed"]
+[connection signal="pressed" from="ConfigPanel/LeftPanel/EliminationText/EliminationtextButton" to="." method="_on_player_config_panel_elimination_text_change_triggered"]
+[connection signal="pressed" from="ConfigPanel/RightPanel/Primary" to="." method="_on_primary_weapon_pressed"]

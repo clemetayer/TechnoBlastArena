@@ -40,4 +40,5 @@ placeholder_text = "Preset description"
 layout_mode = 2
 text = "OK"
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="VBoxContainer/OkButton" to="." method="_on_confirmed"]

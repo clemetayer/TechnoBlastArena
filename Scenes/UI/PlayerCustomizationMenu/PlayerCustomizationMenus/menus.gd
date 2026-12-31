@@ -13,11 +13,7 @@ signal menu_closed
 
 ##### VARIABLES #####
 #---- STANDARD -----
-#==== PRIVATE ====
-var _is_small
-
-#==== ONREADY ====
-@onready var full_menus_close_buttons := {
+@onready var menus_close_buttons := {
 	"preset_selection": $"PresetSelectionFull/PresetSelectionCloseButton",
 	"primary_weapon": $"PrimaryWeaponGridFull/PrimaryWeaponCloseButton",
 	"elimination_text": $"EliminationTextEditFull/EliminationTextCloseButton",
@@ -27,7 +23,7 @@ var _is_small
 	"override_preset": $"OverridePresetFull/OverridePresetCloseButton",
 }
 
-@onready var full_menus := {
+@onready var menus := {
 	"preset_selection": $"PresetSelectionFull",
 	"primary_weapon": $"PrimaryWeaponGridFull",
 	"elimination_text": $"EliminationTextEditFull",
@@ -37,28 +33,6 @@ var _is_small
 	"override_preset": $"OverridePresetFull",
 }
 
-@onready var menus_in_popups := {
-	"preset_selection": $"PresetSelectionPopup/PresetSelection",
-	"primary_weapon": $"PrimaryWeaponGridPopup/PrimaryWeaponGrid",
-	"elimination_text": $"EliminationTextEditPopup/EliminationTextEdit",
-	"eyes_selection": $"EyesSelectionPopup/EyesSelection",
-	"mouth_selection": $"MouthSelectionPopup/MouthSelection",
-	"save_preset": $"SavePresetPopup/SavePreset",
-	"override_preset": $"OverridePresetPopup/OverridePreset",
-}
-
-@onready var popup_menus_root := {
-	"preset_selection": $"PresetSelectionPopup",
-	"primary_weapon": $"PrimaryWeaponGridPopup",
-	"elimination_text": $"EliminationTextEditPopup",
-	"eyes_selection": $"EyesSelectionPopup",
-	"mouth_selection": $"MouthSelectionPopup",
-	"save_preset": $"SavePresetPopup",
-	"override_preset": $"OverridePresetPopup",
-}
-
-@onready var popup_background := $"BackgroundPopup"
-
 
 ##### PROCESSING #####
 # Called when the node enters the scene tree for the first time.
@@ -67,13 +41,8 @@ func _ready():
 
 
 ##### PUBLIC METHODS #####
-func toggle_is_small(is_small: bool) -> void:
-	_is_small = is_small
-
-
 func refresh_presets() -> void:
-	full_menus.preset_selection.refresh()
-	menus_in_popups.preset_selection.refresh()
+	menus.preset_selection.refresh()
 
 
 func open_preset_selection() -> void:
@@ -103,24 +72,17 @@ func open_save_preset() -> void:
 ##### PROTECTED METHODS #####
 func _set_primary_weapon_data() -> void:
 	var data = StaticItemDescriptions.get_primary_weapons_descriptions()
-	full_menus.primary_weapon.set_items(data)
-	menus_in_popups.primary_weapon.set_items(data)
+	menus.primary_weapon.set_items(data)
 
 
 func _common_open_menu(menu_name: String) -> void:
 	show()
-	if _is_small:
-		full_menus[menu_name].show()
-		return
-	popup_background.show()
-	popup_menus_root[menu_name].show()
+	menus[menu_name].show()
 
 
 func _common_close_menu(menu_name: String) -> void:
 	hide()
-	popup_background.hide()
-	popup_menus_root[menu_name].hide()
-	full_menus[menu_name].hide()
+	menus[menu_name].hide()
 	menu_closed.emit()
 
 
@@ -171,7 +133,6 @@ func _on_mouth_selection_close_button_pressed() -> void:
 
 
 func _on_save_preset_popup_canceled() -> void:
-	popup_background.hide()
 	hide()
 
 
@@ -185,27 +146,15 @@ func _on_save_preset_close_button_pressed() -> void:
 
 
 func _on_save_preset_open_override_popup() -> void:
-	popup_menus_root.save_preset.hide()
-	full_menus.save_preset.hide()
-	if _is_small:
-		full_menus.override_preset.show()
-		return
-	popup_menus_root.override_preset.show()
+	menus.save_preset.hide()
+	menus.override_preset.show()
 
 
 func _on_override_preset_close_button_pressed() -> void:
-	popup_menus_root.override_preset.hide()
-	full_menus.override_preset.hide()
-	if _is_small:
-		full_menus.save_preset.show()
-		return
-	popup_menus_root.save_preset.show()
+	menus.override_preset.hide()
+	menus.save_preset.show()
 
 
 func _on_override_preset_ok_button_pressed() -> void:
-	popup_menus_root.override_preset.hide()
-	full_menus.override_preset.hide()
-	if _is_small:
-		full_menus.save_preset.save_preset()
-		return
-	menus_in_popups.save_preset.save_preset()
+	menus.override_preset.hide()
+	menus.save_preset.save_preset()
